@@ -93,11 +93,12 @@ Then `render_cards` (or a text summary) to show the result.
 
 The user keeps cards as compact study notes, not prose. Write this way unless Space Instructions say otherwise.
 
+- **Write for an outside reader.** Cards are conceptual reviews: what the concept is, why it matters, how it works in general terms, and its common pitfall. Someone who never saw the project or course must be able to follow them. Leave out implementation names (members, call sequences, file paths) and never mention lesson or stage numbers, even when the source material is an implementation-level outline from another session.
 - **Nested bullets, one point each.** Short items with sub-items. Drop connective filler (「這就叫…」「所以…」) and trailing periods.
 - **Half-width parentheses** with a space before them: `寫入墓碑 (tombstone)`, never `（）`.
 - **Side notes go in a quote block** (`> 補充：…`), so the main bullets stay the core idea.
 - **No source or reference line** at the bottom of a card.
-- **End with an arrow mention** instead of a "see X" sentence: `→ <hepta-mention …>Related card</hepta-mention>`.
+- **End with an arrow mention only when it adds something.** When a related card is the natural next read, end with `→ <hepta-mention …>Related card</hepta-mention>` instead of a "see X" sentence. Skip it when it would only point back to a parent card or repeat a mention already in the body; not every card needs one.
 - **Mention every keyword that has its own card**, wherever it appears (WAL, fsync, B tree …). Before writing, list the cards on the same whiteboard or section (`read_whiteboard` in structure mode) so you know which keywords have cards; a keyword left as plain text is a broken link in her knowledge base. The same list tells you which cards to connect on the whiteboard.
 - **No duplicated content across cards.** Each idea lives in the one card it is most about; other cards mention that card instead of re-explaining it. When a new card takes over a topic, replace the old explanation elsewhere with a mention.
 - **Brief.** Cover the core ideas, not every detail; a lesson or topic is usually 2–3 cards.
@@ -107,7 +108,7 @@ The user keeps cards as compact study notes, not prose. Write this way unless Sp
 
 When you place a new card on a whiteboard, connect it in the same run to the cards there it is closely related to: a card it extends, a card whose problem it solves, or a card it is a step of (e.g. SSTable → Compaction, SSTable → Bloom Filter). A mention in the text is not enough; the whiteboard should show the relationship too.
 
-- Give each connection a short label for the relationship ("滿了寫出", "讀取時跳過"), matching the labels already on that whiteboard.
+- Give each connection a short label for the relationship ("滿了寫出", "讀取時跳過"), matching the labels already on that whiteboard. The label must say how the two cards relate, so a reader can follow it without context: never a lesson or stage number ("1-5") or an implementation term from the code.
 - Only connect close relationships; don't connect every card that mentions another.
 - Use `routeType: "curve"` by default. The `whiteboards` skill keeps its own straight-line grid style.
 
