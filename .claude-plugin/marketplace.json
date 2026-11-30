@@ -17,6 +17,12 @@
       "source": "./plugins/develop",
       "description": "Everyday development skills: take a feature from idea to slices (gogogo), explain anything top-down (explain), answer aloud (voice-reply), review a finished feature's workflow through poteto's lens (poteto-review), hand the current session's progress to a new session (handoff), and troubleshoot by measuring along the path (troubleshooting).",
       "version": "0.5.0"
+    },
+    {
+      "name": "article",
+      "source": "./plugins/article",
+      "description": "Article-writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment).",
+      "version": "0.1.0"
     }
   ]
 }

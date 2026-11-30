@@ -8,6 +8,7 @@ Claude Code plugins by [june-in-exile](https://github.com/june-in-exile), publis
 claude plugin marketplace add june-in-exile/claude-plugins
 claude plugin install heptabase@june-in-exile
 claude plugin install develop@june-in-exile
+claude plugin install article@june-in-exile
 ```
 
 Install only the plugins you want. Inside Claude Code you can run the same commands as `/plugin marketplace add june-in-exile/claude-plugins` and `/plugin install heptabase@june-in-exile`.
@@ -18,6 +19,7 @@ To get later versions:
 claude plugin marketplace update june-in-exile
 claude plugin update heptabase@june-in-exile
 claude plugin update develop@june-in-exile
+claude plugin update article@june-in-exile
 ```
 
 ## Plugins
@@ -49,6 +51,12 @@ Skills I use while developing.
 - the OpenSpec CLI and its Claude skills (`openspec init --tools claude`), which provide `openspec-propose`, `openspec-update-change`, and `/opsx:archive`
 
 `/develop:voice-reply` needs macOS: replies are spoken with the built-in `say` command and the Taiwanese Mandarin voice Meijia.
+
+### article
+
+Skills for writing articles.
+
+- `/article:experiment` — co-write an article whose claims are backed by experiments you run yourself. Start it once your draft is finished. Claude maps each claim to an experiment, numbers the experiments in article order, builds and runs it twice in a local lab folder, puts only the commands into the article as evidence blocks (a lead-in sentence plus a `bash` block), and writes a one- or two-sentence caption for each screenshot you send back. For concept figures (diagrams that explain an idea rather than prove it), it suggests where one would help and writes an image-generation prompt under each placeholder. When a measurement contradicts the text, it tells you and suggests new wording instead of rewriting your sentences. Claude also uses it on its own when you ask to add experiments or screenshot evidence to an article.
 
 ## License
 
