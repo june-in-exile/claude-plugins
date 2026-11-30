@@ -95,6 +95,7 @@ The user keeps cards as compact study notes, not prose. Write this way unless Sp
 
 - **Write for an outside reader.** Cards are conceptual reviews: what the concept is, why it matters, how it works in general terms, and its common pitfall. Someone who never saw the project or course must be able to follow them. Leave out implementation names (members, call sequences, file paths) and never mention lesson or stage numbers, even when the source material is an implementation-level outline from another session.
 - **Nested bullets, one point each.** Short items with sub-items. Drop connective filler (「這就叫…」「所以…」) and trailing periods.
+- **Indent nested bullets with 2 spaces.** Heptabase reads a 4-space indent as literal text, so the line shows up as "- text" instead of a sub-bullet.
 - **Half-width parentheses** with a space before them: `寫入墓碑 (tombstone)`, never `（）`.
 - **Code names in inline code**: wrap identifiers, functions, keywords, and values in backticks (`set_num_threads`, `join`, `nullptr`) so they render as code. Card titles stay plain.
 - **Side notes go in a quote block** (`> 補充：…`), so the main bullets stay the core idea.
