@@ -7,7 +7,7 @@ description: Use when the user asks to draw an architecture, data-flow, user-flo
 
 ## Overview
 
-An overview diagram is a small flow of whiteboard shapes (text elements), one per component, joined by labeled arrows. It does not explain anything on its own: each shape names its component in a line or two and mentions the cards, sections, or sub-whiteboards that do the explaining. It sits at the entry of a whiteboard, so the reader sees how the parts fit together before reading any card.
+An overview diagram is a small flow of whiteboard shapes (text elements), usually one per component, joined by labeled arrows. It does not explain anything on its own: each shape names its component in a line or two and, when there are any, mentions the cards, sections, or sub-whiteboards that explain it. It sits at the entry of a whiteboard, so the reader sees how the parts fit together before reading any card.
 
 How it differs from the `whiteboards` skill: `whiteboards` writes new explanation cards and lays them out. This skill draws a navigation diagram over notes that already exist. Use it when the content is already there and only the whole picture is missing.
 
@@ -37,7 +37,7 @@ A sequence of calls over time is a fifth kind the user can type in through "Othe
 - The kind picks the components, never the board's card list. Cards are what the shapes mention. On a system architecture diagram, the cards that describe parts of one system (its entry point, its run loop, its database) collapse into that system's one shape.
 - When one inner part of a system is what the diagram is about, draw the system as a section (the container) with that part as a shape inside it, and keep the other parts out.
 - Every shape is the same kind of thing as its neighbours. A part that lives inside another shape (a database's write-ahead log) gets no shape of its own on a systems map.
-- Exception: an internal detail that is the interface between two systems goes on the connection label, not in a shape. For example, the edge from a database to a change-data-capture service is labeled "reads the WAL".
+- Exception: an internal detail that is the interface between two systems goes on the connection label, not in a shape. For example, on a data-flow map, the edge from a database to a change-data-capture service is labeled "reads the WAL".
 - Each level gets its own diagram. The map shows systems and links each one to its sub-whiteboard; the sub-whiteboard carries its own diagram of the internals. Never draw the same detail at two levels.
 
 ## Mentions: largest scope first
@@ -63,7 +63,7 @@ A shape kind tells the reader what a component is before they read its text, so 
 | Client or external caller | `roundedRectangle` | an app, a browser, another team's service |
 | Service, process, or step that does work | `rectangle` | an API server, a router, a query executor, a worker, a CDN |
 | Persistent data store | `cylinder` | a database, an object store, a data warehouse, a replica |
-| In-memory structure | `internalStorage` | a buffer pool, a cache, a memtable |
+| In-memory structure | `internalStorage` | a buffer pool, an in-process cache, a memtable |
 | Queue or event stream | `horizontalCylinder` | a message queue, an event log broker |
 | A single log or file | `document` | a write-ahead log, a config file |
 | A set of files | `multipleDocuments` | sorted segment files, partitioned data files |
@@ -72,25 +72,25 @@ A shape kind tells the reader what a component is before they read its text, so 
 
 - One role, one shape kind, across the whole diagram and across sibling diagrams on related whiteboards. When a board already uses a kind for a role, follow it.
 - When nothing in the table fits, use `rectangle`. Don't use a shape for decoration.
-- Pick the kind by the component's role in this diagram, not by its brand image. A CDN is a caching service between clients and the store, so it is a `rectangle`, not a `cloud`.
+- Pick the kind by the component's role in this diagram, not by its brand image. A CDN is a caching service between clients and the store, so it is a `rectangle`, not a `cloud`. A standalone cache service (Redis) is likewise a `rectangle`; `internalStorage` is only for memory inside a component.
 - `cloud`, `diamond`, and other irregular outlines waste much of their box: text near the edges gets clipped. Use them only when their meaning is needed, and give them extra width and height.
 - A component that lives in memory and on disk gets two shapes when the diagram is about where data sits (a buffer pool and the data files), and one shape otherwise.
-- The table is standard flowchart vocabulary, so the diagram needs no legend. Add one only for a kind outside the table.
+- The table is standard flowchart vocabulary, so the diagram needs no shape-kind legend. Add one only for a kind outside the table.
 
 ## Color by path
 
 Shape kind says what a component is; color says which flow it belongs to.
 
-- Pick 2 or 3 flows the diagram is really about, for example the metadata path, the data (bytes) path, and events or jobs. Give each one color from the tool's set (`update_whiteboard_objects_color`).
-- Color every shape on a flow and every connection on that flow the same color. A component outside all the flows (the client) stays uncolored.
+- Pick 2 to 4 flows the diagram is really about, for example the metadata path, the data (bytes) path, and events or jobs. Event flows and ahead-of-time flows (see "Connections") count toward that number. Give each one color from the tool's set (`update_whiteboard_objects_color`).
+- Color every connection its flow's color. A shape only one flow passes through takes that flow's color; a shape several flows pass through (including the client that starts them) stays uncolored, and its connections carry the colors.
 - Events, jobs, and other asynchronous hand-offs are their own flow with their own color. The tool cannot draw dashed connections, so color is the only way to tell an event from a request; don't leave event edges in the default color.
-- Add a one-line legend as a text element inside the section, writing each color name in that color.
+- Add a one-line color legend as a text element inside the Overview section, writing each color name in that color.
 
 ## Shape size and layout
 
-- Width 280–300 for every shape.
+- Width 280–300 for every shape except `cloud`, `diamond`, and other irregular outlines, which need more (see "Shape kinds" and the heights below).
 - Starting heights, because some kinds lose room to their outline: `rectangle` and `roundedRectangle` 260, `cylinder` 300 (the caps take space), `document` 240 (the wavy bottom takes space), `internalStorage` 260–320, `cloud` at least 340×320.
-- When text outgrows a shape, raise its height with `setSize`, then re-center it on its row with `align_whiteboard_objects` (`centerVertically`) so straight edges stay straight. Shapes in one row line up on their centers, not their tops.
+- When text outgrows a shape, raise its height with `setSize`, then re-center it with `align_whiteboard_objects` so straight edges stay straight: on a row with `centerVertically`, on a column with `centerHorizontally`. Shapes in one row or column line up on their centers, not their edges.
 - The main path runs in the direction the chosen kind gives (the table in "Diagram kind: ask first"). On a left-to-right diagram, a branch (a log, a replica) goes on a second row under the shape it leaves from, centered on it. On a top-to-bottom diagram, a peer the main path consults (an identity service) sits beside it, and dependencies fan out on the bottom row.
 - Leave 120–160 between shapes so labels don't cover arrowheads. Widen only the gap that lint flags.
 - Wrap the diagram in a section titled "Overview" (or the user's own term) instead of adding a separate heading text.
@@ -98,16 +98,16 @@ Shape kind says what a component is; color says which flow it belongs to.
 
 ## Connections
 
-- Draw every hand-off the notes describe, including the asynchronous ones (an upload-complete event back to the server). A missing event edge hides how state moves on.
+- Draw every hand-off the notes describe between shapes at this diagram's level, including the asynchronous ones (an upload-complete event back to the server). A missing event edge hides how state moves on.
 
 - Neighbours: `straight`, with the facing sides set (`right` → `left`, `bottom` → `top`).
 - One long route: `elbow`, with control points along an empty gutter.
 - The label says what passes or happens, in a few words: "writes first", "reads/writes pages", "ships the log", "flushed at checkpoint". On a system architecture diagram it says what crosses the boundary (protocol and credential), not a processing step such as "starts a run". Labels copied from the board's existing connections usually name steps, so rewrite them for the chosen kind.
 - A hand-off that happens ahead of time, outside the request (a service handing over a token to keep), is its own flow: give it its own color (see "Color by path").
 - Labels you create with `create_connections` are plain text and cannot hold a mention. When a label names something that has notes, also mention it in the source shape's text.
-- An existing label can link to a card. A read returns it as `<hepta-mention>` markup, and the app shows the card's title. The label is not broken, so leave it as it is.
-- Links to notes: place the sub-whiteboard shortcut directly under its shape, centered, and connect them with `direction: "none"` and the label the board already uses for such links.
+- An existing connection elsewhere on the board (outside the diagram you draw) can have a label that links to a card. A read returns it as `<hepta-mention>` markup, and the app shows the card's title. The label is not broken, so don't edit or remove it. When you reuse its wording inside the diagram, write it as plain text (the card's title, or a rewrite for the chosen kind), and mention the card in the source shape's text.
+- Links to notes: place the sub-whiteboard shortcut under its shape on a left-to-right diagram, or beside it (on the side away from the main path) on a top-to-bottom diagram, centered on the shape either way, and connect them with `direction: "none"` and the label the board already uses for such links.
 
 ## Check and report
 
-Call `screenshot_whiteboard`, then `lint_whiteboard`. Fix any label covering an arrowhead, any shape partly inside a section, any row whose centers don't line up, and any off-center shortcut, then check again. Report in a few lines what was added and where. Leave out coordinates and IDs.
+Call `screenshot_whiteboard`, then `lint_whiteboard`. Fix any label covering an arrowhead, any shape partly inside a section, any row or column whose centers don't line up, and any off-center shortcut, then check again. Report in a few lines what was added and where. Leave out coordinates and IDs.
