@@ -9,8 +9,8 @@
     {
       "name": "heptabase",
       "source": "./plugins/heptabase",
-      "description": "Heptabase skills: create or update note cards, find and summarize a card, section, or whiteboard, explain concepts on whiteboards, and log today's work in the journal.",
-      "version": "0.4.1"
+      "description": "Heptabase skills: create or update note cards, find and summarize a card, section, or whiteboard, explain concepts on whiteboards, draw overview diagrams over existing notes, and log today's work in the journal.",
+      "version": "0.5.0"
     },
     {
       "name": "develop",
