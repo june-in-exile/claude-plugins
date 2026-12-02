@@ -45,24 +45,26 @@ A shape kind tells the reader what a component is before they read its text, so 
 | Component | Shape kind | Examples |
 |---|---|---|
 | Client or external caller | `roundedRectangle` | an app, a browser, another team's service |
-| Service, process, or step that does work | `rectangle` | an API server, a router, a query executor, a worker |
+| Service, process, or step that does work | `rectangle` | an API server, a router, a query executor, a worker, a CDN |
 | Persistent data store | `cylinder` | a database, an object store, a data warehouse, a replica |
 | In-memory structure | `internalStorage` | a buffer pool, a cache, a memtable |
 | Queue or event stream | `horizontalCylinder` | a message queue, an event log broker |
 | A single log or file | `document` | a write-ahead log, a config file |
 | A set of files | `multipleDocuments` | sorted segment files, partitioned data files |
-| Network edge or third-party platform | `cloud` | a CDN, an external SaaS |
+| The internet or an outside party you don't model | `cloud` | "the internet", a third-party API shown as one box |
 | Decision in a flow | `diamond` | only in a step-by-step flow; a component that routes requests is a `rectangle` |
 
 - One role, one shape kind, across the whole diagram and across sibling diagrams on related whiteboards. When a board already uses a kind for a role, follow it.
 - When nothing in the table fits, use `rectangle`. Don't use a shape for decoration.
+- Pick the kind by the component's role in this diagram, not by its brand image. A CDN is a caching service between clients and the store, so it is a `rectangle`, not a `cloud`.
+- `cloud`, `diamond`, and other irregular outlines waste much of their box: text near the edges gets clipped. Use them only when their meaning is needed, and give them extra width and height.
 - A component that lives in memory and on disk gets two shapes when the diagram is about where data sits (a buffer pool and the data files), and one shape otherwise.
 - The table is standard flowchart vocabulary, so the diagram needs no legend. Add one only for a kind outside the table.
 
 ## Shape size and layout
 
 - Width 280–300 for every shape.
-- Starting heights, because some kinds lose room to their outline: `rectangle` and `roundedRectangle` 260, `cylinder` 300 (the caps take space), `document` 240 (the wavy bottom takes space), `internalStorage` 260–320.
+- Starting heights, because some kinds lose room to their outline: `rectangle` and `roundedRectangle` 260, `cylinder` 300 (the caps take space), `document` 240 (the wavy bottom takes space), `internalStorage` 260–320, `cloud` at least 340×320.
 - When text outgrows a shape, raise its height with `setSize`, then re-center it on its row with `align_whiteboard_objects` (`centerVertically`) so straight edges stay straight. Shapes in one row line up on their centers, not their tops.
 - The main path runs left to right in the order a request or data moves. A branch (a log, a replica) goes on a second row under the shape it leaves from, centered on it.
 - Leave 120–160 between shapes so labels don't cover arrowheads. Widen only the gap that lint flags.
