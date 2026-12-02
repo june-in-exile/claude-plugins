@@ -104,7 +104,8 @@ Shape kind says what a component is; color says which flow it belongs to.
 - One long route: `elbow`, with control points along an empty gutter.
 - The label says what passes or happens, in a few words: "writes first", "reads/writes pages", "ships the log", "flushed at checkpoint". On a system architecture diagram it says what crosses the boundary (protocol and credential), not a processing step such as "starts a run". Labels copied from the board's existing connections usually name steps, so rewrite them for the chosen kind.
 - A hand-off that happens ahead of time, outside the request (a service handing over a token to keep), is its own flow: give it its own color (see "Color by path").
-- Labels are plain text and cannot hold a mention. When a label names something that has notes, also mention it in the source shape's text.
+- Labels you create with `create_connections` are plain text and cannot hold a mention. When a label names something that has notes, also mention it in the source shape's text.
+- An existing label can link to a card. A read returns it as `<hepta-mention>` markup, and the app shows the card's title. The label is not broken, so leave it as it is.
 - Links to notes: place the sub-whiteboard shortcut directly under its shape, centered, and connect them with `direction: "none"` and the label the board already uses for such links.
 
 ## Check and report
