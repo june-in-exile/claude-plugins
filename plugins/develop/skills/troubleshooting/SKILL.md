@@ -66,7 +66,7 @@ If someone else, another session or another process, is changing the same system
 
 ## Reply
 
-Load the `develop:explain` skill before you write the reply, and follow its top-down shape: the smallest complete answer first, details only when the user asks, one level at a time.
+Load the `develop:top-down` skill before you write the reply, and follow its top-down shape: the smallest complete answer first, details only when the user asks, one level at a time.
 
 The first reply covers only the top level:
 
