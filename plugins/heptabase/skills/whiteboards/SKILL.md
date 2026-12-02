@@ -86,6 +86,8 @@ The overview card states:
 - the color legend
 - the reason for any second instance of a component
 
+Each item covers only what the board cannot show by itself. The reader already sees every card's title and every labeled connection, so the overview names a region or a path and leaves its content to the cards and connections. Cut any sentence that retells a card's explanation or a flow the connections already draw ("the pipeline writes tables into the catalog"): it goes stale when the card changes, and it makes the overview long enough that readers skip it.
+
 A grounded card, for reference:
 
 ```
