@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Use when the user asks to draw an architecture or overview diagram on a Heptabase whiteboard out of shapes that link to existing cards, sections, and sub-whiteboards, such as a map of systems across whiteboards or an entry diagram at the top of a topic whiteboard.
+description: Use when the user asks to draw an architecture, data-flow, user-flow, or overview diagram on a Heptabase whiteboard out of shapes that link to existing cards, sections, and sub-whiteboards, such as a map of systems across whiteboards or an entry diagram at the top of a topic whiteboard.
 ---
 
 # Overview Diagram on a Heptabase Whiteboard
@@ -11,18 +11,34 @@ An overview diagram is a small flow of whiteboard shapes (text elements), one pe
 
 How it differs from the `whiteboards` skill: `whiteboards` writes new explanation cards and lays them out. This skill draws a navigation diagram over notes that already exist. Use it when the content is already there and only the whole picture is missing.
 
-## One altitude per diagram
-
-- A diagram shows one level. A map across whiteboards shows systems; a topic whiteboard shows that one system's internals.
-- Every shape is the same kind of thing as its neighbours. A part that lives inside another shape (a database's write-ahead log) gets no shape of its own on a systems map.
-- Exception: an internal detail that is the interface between two systems goes on the connection label, not in a shape. For example, the edge from a database to a change-data-capture service is labeled "reads the WAL".
-- Each level gets its own diagram. The map shows systems and links each one to its sub-whiteboard; the sub-whiteboard carries its own diagram of the internals. Never draw the same detail at two levels.
-
 ## Before planning
 
 1. Read the manual pages `concepts`, `whiteboard_layout`, and `hepta_markdown`, and call `read_space_instructions`.
 2. Call `read_whiteboard` (structure mode) on the target whiteboard and on each of its sub-whiteboards. Collect the title and ID of every card, section, and sub-whiteboard you may mention.
-3. Call `read_whiteboard_layout` on the target and find free space at its entry (usually top-left, or beside the existing content). Don't move existing content to make room unless the user agreed. The user may rearrange the board between turns, so read the layout again before every later change.
+3. Pick the diagram kind (next section). This step is done when the user has chosen a kind, or named one in their request.
+4. Call `read_whiteboard_layout` on the target and find free space at its entry (usually top-left, or beside the existing content). Don't move existing content to make room unless the user agreed. The user may rearrange the board between turns, so read the layout again before every later change.
+
+## Diagram kind: ask first
+
+The kind decides which components get a shape, what the arrows say, and which way the diagram reads. When the request names no kind ("draw a diagram for this board"), ask before drawing anything: one `AskUserQuestion` whose options each name the kind and, in one line, what it would show for this board's topic.
+
+| Kind | Shapes are | Arrows say | Reads |
+|---|---|---|---|
+| System architecture (Recommended, the user's usual choice) | whole systems and services; the board's own system as one container | the protocol and the credential that cross the boundary ("MCP + user token", "own API key", "verifies JWT") | top to bottom: caller, entry, the system, its dependencies |
+| Data flow | where data is stored and transformed | what data moves ("rows", "ships the log") | left to right, source to sink |
+| User flow | what the person sees and decides, step by step | the action that moves them on ("approves the plan") | top to bottom |
+| Internals of one system | that system's parts | calls and hand-offs between the parts | left to right along the request |
+
+A sequence of calls over time is a fifth kind the user can type in through "Other".
+
+## One altitude per diagram
+
+- A diagram shows one level, the one the chosen kind sets. A map across whiteboards shows systems; a topic whiteboard can show that one system's internals.
+- The kind picks the components, never the board's card list. Cards are what the shapes mention. On a system architecture diagram, the cards that describe parts of one system (its entry point, its run loop, its database) collapse into that system's one shape.
+- When one inner part of a system is what the diagram is about, draw the system as a section (the container) with that part as a shape inside it, and keep the other parts out.
+- Every shape is the same kind of thing as its neighbours. A part that lives inside another shape (a database's write-ahead log) gets no shape of its own on a systems map.
+- Exception: an internal detail that is the interface between two systems goes on the connection label, not in a shape. For example, the edge from a database to a change-data-capture service is labeled "reads the WAL".
+- Each level gets its own diagram. The map shows systems and links each one to its sub-whiteboard; the sub-whiteboard carries its own diagram of the internals. Never draw the same detail at two levels.
 
 ## Mentions: largest scope first
 
@@ -34,7 +50,7 @@ How it differs from the `whiteboards` skill: `whiteboards` writes new explanatio
 Write in the user's language.
 
 - First line: the component's name in bold, or the mention itself when its title is the name.
-- Then one or two short lines saying what it does, in plain words.
+- Then one or two short lines saying what it does, in plain words. On a system architecture diagram, the second line is a few keywords for the role the system plays here ("signs JWTs, publishes JWKS"), not a sentence.
 - When a line names a mechanism, say what it decides and give a concrete example: "shard: picks the node by key (user 42 → shard C), using @consistent hashing so adding a node moves little data", not "key → node: @consistent hashing". A bare arrow between two abstractions is too vague to read.
 - No implementation names (functions, fields, config keys).
 
@@ -75,7 +91,7 @@ Shape kind says what a component is; color says which flow it belongs to.
 - Width 280–300 for every shape.
 - Starting heights, because some kinds lose room to their outline: `rectangle` and `roundedRectangle` 260, `cylinder` 300 (the caps take space), `document` 240 (the wavy bottom takes space), `internalStorage` 260–320, `cloud` at least 340×320.
 - When text outgrows a shape, raise its height with `setSize`, then re-center it on its row with `align_whiteboard_objects` (`centerVertically`) so straight edges stay straight. Shapes in one row line up on their centers, not their tops.
-- The main path runs left to right in the order a request or data moves. A branch (a log, a replica) goes on a second row under the shape it leaves from, centered on it.
+- The main path runs in the direction the chosen kind gives (the table in "Diagram kind: ask first"). On a left-to-right diagram, a branch (a log, a replica) goes on a second row under the shape it leaves from, centered on it. On a top-to-bottom diagram, a peer the main path consults (an identity service) sits beside it, and dependencies fan out on the bottom row.
 - Leave 120–160 between shapes so labels don't cover arrowheads. Widen only the gap that lint flags.
 - Wrap the diagram in a section titled "Overview" (or the user's own term) instead of adding a separate heading text.
 - Split regions by meaning (for example "source of truth" and "derived data") with sections, and keep every shape fully inside or fully outside each one.
@@ -86,7 +102,8 @@ Shape kind says what a component is; color says which flow it belongs to.
 
 - Neighbours: `straight`, with the facing sides set (`right` → `left`, `bottom` → `top`).
 - One long route: `elbow`, with control points along an empty gutter.
-- The label says what passes or happens, in a few words: "writes first", "reads/writes pages", "ships the log", "flushed at checkpoint".
+- The label says what passes or happens, in a few words: "writes first", "reads/writes pages", "ships the log", "flushed at checkpoint". On a system architecture diagram it says what crosses the boundary (protocol and credential), not a processing step such as "starts a run". Labels copied from the board's existing connections usually name steps, so rewrite them for the chosen kind.
+- A hand-off that happens ahead of time, outside the request (a service handing over a token to keep), is its own flow: give it its own color (see "Color by path").
 - Labels are plain text and cannot hold a mention. When a label names something that has notes, also mention it in the source shape's text.
 - Links to notes: place the sub-whiteboard shortcut directly under its shape, centered, and connect them with `direction: "none"` and the label the board already uses for such links.
 
