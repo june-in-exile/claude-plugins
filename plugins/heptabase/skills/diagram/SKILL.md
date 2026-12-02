@@ -61,6 +61,15 @@ A shape kind tells the reader what a component is before they read its text, so 
 - A component that lives in memory and on disk gets two shapes when the diagram is about where data sits (a buffer pool and the data files), and one shape otherwise.
 - The table is standard flowchart vocabulary, so the diagram needs no legend. Add one only for a kind outside the table.
 
+## Color by path
+
+Shape kind says what a component is; color says which flow it belongs to.
+
+- Pick 2 or 3 flows the diagram is really about, for example the metadata path, the data (bytes) path, and events or jobs. Give each one color from the tool's set (`update_whiteboard_objects_color`).
+- Color every shape on a flow and every connection on that flow the same color. A component outside all the flows (the client) stays uncolored.
+- Events, jobs, and other asynchronous hand-offs are their own flow with their own color. The tool cannot draw dashed connections, so color is the only way to tell an event from a request; don't leave event edges in the default color.
+- Add a one-line legend as a text element inside the section, writing each color name in that color.
+
 ## Shape size and layout
 
 - Width 280–300 for every shape.
@@ -72,6 +81,8 @@ A shape kind tells the reader what a component is before they read its text, so 
 - Split regions by meaning (for example "source of truth" and "derived data") with sections, and keep every shape fully inside or fully outside each one.
 
 ## Connections
+
+- Draw every hand-off the notes describe, including the asynchronous ones (an upload-complete event back to the server). A missing event edge hides how state moves on.
 
 - Neighbours: `straight`, with the facing sides set (`right` → `left`, `bottom` → `top`).
 - One long route: `elbow`, with control points along an empty gutter.
