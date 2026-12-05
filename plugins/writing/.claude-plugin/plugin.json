@@ -1,6 +1,6 @@
 {
   "name": "writing",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Writing skills: /writing:experiment backs an article's claims with experiments you run yourself, putting the commands into the article as evidence blocks and captioning your screenshots; /writing:resume rewrites resume bullets around the evidence you already have, without inventing any.",
   "author": {
     "name": "june-in-exile",

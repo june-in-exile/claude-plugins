@@ -7,7 +7,7 @@ description: Co-write an article whose claims are backed by experiments the user
 
 The user is writing an article and wants its key claims backed by experiments they run on their own machine. You build each experiment, prove it works, put its commands into the article as **evidence blocks**, and write a short **caption** for every screenshot the user sends back. The user owns the prose; you write only each evidence block's lead-in and caption, plus image prompts, and you own that every command runs and every caption matches the numbers.
 
-Write article text in the article's language and in the user's voice.
+Write article text in the article's language and in the user's voice (see Editing the article).
 
 ## The article shape
 
@@ -23,7 +23,7 @@ Every piece of evidence in the article has the same three parts:
 
 1. **Lead-in**: one sentence saying what is set up, ending with a colon.
 2. **Commands**: a `bash` block holding only the commands, each group with a short `#` comment saying what it does. The user's screenshot carries the output, so the block stays commands-only. Start the block with the experiment's `reset` when its result depends on a clean state.
-3. **Caption** (added once the screenshot arrives): one or two sentences under it, stating what it proves with the concrete numbers, tied back to the claim above.
+3. **Caption** (added once the screenshot arrives): one or two sentences under it, short enough to fit in three lines, stating what it proves with the concrete numbers, tied back to the claim above.
 
 One block, one claim: when a run proves two things, split it into two blocks.
 
@@ -104,6 +104,7 @@ Besides experiment screenshots, the article can carry **concept figures**: pictu
 - The user edits the article while you work: re-read the region right before each edit.
 - Fill exactly what the user asked to fill. Every change to the user's own sentences, typo fixes included, waits for approval: point out the problem and propose the fix.
 - Keep one name per concept in the passages you write.
+- Learn the user's voice from their rewrites. When the user rewrites a sentence you drafted, compare the two and name what changed, such as the connectives, whether the reason comes before the conclusion, or which terms get explained on first use. Write every later lead-in and caption that way. When the user asks you to keep it, save it as a personal rule outside the plugin and the lab repo (in Claude Code, a file under `~/.claude/rules/`), and add to that file as you learn more.
 
 ## Publishing the lab
 
