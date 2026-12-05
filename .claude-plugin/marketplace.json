@@ -22,7 +22,7 @@
       "name": "writing",
       "source": "./plugins/writing",
       "description": "Writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment), and rewrite resume bullets around real evidence (resume).",
-      "version": "0.2.0"
+      "version": "0.2.1"
     }
   ]
 }
