@@ -21,8 +21,8 @@
     {
       "name": "article",
       "source": "./plugins/article",
-      "description": "Article-writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment).",
-      "version": "0.1.0"
+      "description": "Writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment), and rewrite resume bullets around real evidence (resume).",
+      "version": "0.2.0"
     }
   ]
 }

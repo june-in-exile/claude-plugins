@@ -1,7 +1,7 @@
 {
   "name": "article",
-  "version": "0.1.0",
-  "description": "Skills for writing articles: /article:experiment backs an article's claims with experiments you run yourself, putting the commands into the article as evidence blocks and captioning your screenshots.",
+  "version": "0.2.0",
+  "description": "Skills for writing articles and resumes: /article:experiment backs an article's claims with experiments you run yourself, putting the commands into the article as evidence blocks and captioning your screenshots; /article:resume rewrites resume bullets around the evidence you already have, without inventing any.",
   "author": {
     "name": "june-in-exile",
     "url": "https://github.com/june-in-exile"
