@@ -98,12 +98,13 @@ The user keeps cards as compact study notes, not prose. Write this way unless Sp
 - **Indent nested bullets with 2 spaces.** Heptabase reads a 4-space indent as literal text, so the line shows up as "- text" instead of a sub-bullet.
 - **Half-width parentheses** with a space before them: `寫入墓碑 (tombstone)`, never `（）`.
 - **Code names in inline code**: wrap identifiers, functions, keywords, and values in backticks (`set_num_threads`, `join`, `nullptr`) so they render as code. Card titles stay plain.
-- **Side notes go in a quote block** (`> 補充：…`), so the main bullets stay the core idea.
+- **Side notes are bullets too.** Put a side note as a sub-bullet under the point it adds to, or as its own bullet, never as a quote block with a 「補充：」 label (`> 補充：…`): plain bullets keep the card scannable.
+- **De-identify examples.** When a card gives an example, replace real company, client, product, project, and people names (and internal URLs, account IDs, figures that only make sense inside one organization) with generic ones (「某電商」「服務 A」「使用者 X」), so the example teaches the concept without exposing who it came from.
 - **No source or reference line** at the bottom of a card.
 - **End with an arrow mention only when it adds something.** When a related card is the natural next read, end with `→ <hepta-mention …>Related card</hepta-mention>` instead of a "see X" sentence. Skip it when it would only point back to a parent card or repeat a mention already in the body; not every card needs one.
 - **Mention every keyword that has its own card**, wherever it appears (WAL, fsync, B tree …). Before writing, list the cards on the same whiteboard or section (`read_whiteboard` in structure mode) so you know which keywords have cards; a keyword left as plain text is a broken link in her knowledge base. The same list tells you which cards to connect on the whiteboard.
 - **No duplicated content across cards.** Each idea lives in the one card it is most about; other cards mention that card instead of re-explaining it. When a new card takes over a topic, replace the old explanation elsewhere with a mention.
-- **One name per concept.** When sources call one thing by different names, pick one term and use it throughout; list the other names once in a side note (`> 補充：A 也叫 B、C`). Put parallel variants of one idea under one parent heading and compare them side by side, often in a table. Check this before writing: a card that names one idea three ways reads as three ideas.
+- **One name per concept.** When sources call one thing by different names, pick one term and use it throughout; list the other names once as a sub-bullet (`- 也叫 B、C`). Put parallel variants of one idea under one parent heading and compare them side by side, often in a table. Check this before writing: a card that names one idea three ways reads as three ideas.
 - **Brief.** Cover the core ideas, not every detail; a lesson or topic is usually 2–3 cards.
 - **Diagrams help.** When a mechanism is easier to see than to read (a data structure, a flow between memory and disk), offer a diagram to go in the card.
 
