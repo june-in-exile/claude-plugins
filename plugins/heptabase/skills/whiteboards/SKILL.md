@@ -7,14 +7,15 @@ description: Use when the user asks to explain, map, or visualize a complex conc
 
 ## Overview
 
-A whiteboard explanation is one card per component, placed on a uniform grid so every important relationship is a short, straight, labeled arrow between grid neighbours, with color encoding each card's role. The Heptabase manual owns the general layout rules. This skill is a house style that overrides four of the manual's defaults on purpose:
+A whiteboard explanation is one card per component, laid out the way an architecture diagram of the subject would draw it, so every important relationship is a short, straight, labeled arrow between neighbours, with sections framing each boundary and color marking which flow each connection belongs to. A good board explains itself through section titles, card titles, edge labels, and one color legend; it has no overview card. The Heptabase manual owns the general layout rules. This skill is a house style that overrides some of the manual's defaults on purpose:
 
 | Manual default | This style | Why |
 |---|---|---|
-| `fitToContent` cards | Uniform `setSize` cards | Equal cards make a grid where every neighbour edge is straight. |
-| Build one region at a time | Build all cards in one pass (up to about 20 cards) | The grid plan already fixes every position. Above about 20 cards, build region by region. |
-| Use `point` only for the first anchor | One `point` move per card | The grid plan gives exact top-left corners. |
+| `fitToContent` cards | Entity cards a fixed 520×520; concept cards folded | Equal entity boxes keep the main path straight; folded concepts sit on the links they explain, like labels on a diagram. |
+| Build one region at a time | Build all cards in one pass (up to about 20 cards) | The layout plan already fixes every position. Above about 20 cards, build region by region. |
+| Use `point` only for the first anchor | One `point` move per card | The layout plan gives exact top-left corners. |
 | Labels are uncommon | Label every edge | The labels carry the explanation: what passes from A to B. |
+| An Orientation Card anchors the board | No overview card | The layout, sections, and labels already show the reading path; an overview card only retells them and goes stale. |
 
 ## Before planning
 
@@ -36,19 +37,25 @@ An "and" in a label (與、和) is the signal to check each half on its own:
 - One half belongs to another pair: drop it from this label. That pair gets its own edge, or already has one.
 - The halves run in opposite directions: one `twoWay` edge whose label names both.
 
-## Plan on a grid before creating anything
+## Plan the layout like an architecture diagram
 
-Write the plan as a table: each card with its column and row, and each edge with its endpoints, sides, and route.
+Lay the cards out the way an architecture diagram of the subject would draw it, so the board's shape is the system's shape. If the board already has an overview diagram (for example one drawn with the `diagram` skill), copy its relative positions: each card goes where its component sits in that diagram. Every shape in that diagram gets a card, including the ones that seem obvious (the outside network, the final server a request reaches); a shape with no card is a gap the reader notices. Once every shape and every edge label is covered by the cards and connections, offer to remove the diagram, since the board now says the same thing. Write the plan as a table first: each card with its kind, position, and size, and each edge with its endpoints, sides, and route.
 
-- **Entry.** The overview card goes at the far left of the main row. Nothing goes below it, so its height can grow freely.
-- **Main path.** The middle row runs left to right, in the order that data or control flows.
-- **Support.** A supporting card goes directly above or below the card it serves.
-- **Edge direction.** An arrow points the way the thing it names moves: data, a call, a token, a dependency. A support card points to the card it serves.
-- **Edges join grid neighbours.** If an edge would cross other cards, move cards first: put a card that talks to two others where both are its neighbours, for example one row above and between them.
+- **Entities and concepts.** An entity is a thing that exists on its own and that data or requests pass through: a client, a gateway, a service, a database. A concept is an idea that lives on or around entities: a protocol, an addressing scheme, a rule, a failure mode.
+  - Entity: an open card, `setSize` 520×520.
+  - Concept that is itself the link between two entities (the protocol a client uses to reach a gateway, when that protocol is the whole connection): folded (`setFolded`) and placed on that link, between the two entities, so the main-path edges run entity → concept → entity. The reader sees the chain at a glance and opens the concept when needed.
+  - Not every concept near a link is the link. When the link is a physical medium or a port, or the diagram labels it with one (a cable, a bus, a port), keep that as the edge label and join the two entities directly. A concept that explains a boundary (inside versus outside) goes beside the section edge it explains, not on the link: inserted on the link, it reads as a device the data passes through.
+  - Concept that supports one card (a rule the gateway enforces, a cause that slows one link): folded, placed one column out beside that card and centered on it, joined by one labeled edge. A concept that supports another concept chains further out on the same side.
+- **Legend.** One text element above the top-left corner of the board lists the connection colors (see Color by flow).
+- **Main path.** It runs in the direction of the diagram kind: top to bottom for a system architecture (the caller first, dependencies last), left to right for a data flow. Entities and link concepts alternate along one column (or one row).
+- **Fan-out.** When the path splits at its end (one hop that reaches several backends), put the targets on one row under the last main card: the middle one straight below it, the others one column to each side, reached with `elbow` edges.
+- **Sections for boundaries.** Wrap every boundary the diagram draws as a container (a private network, a subsystem, a trust zone) in a section titled with the region's name, using `create_section`. Every member sits fully inside. A concept that is the crossing itself (the link that leaves the private network) sits just outside the section edge, on the edge that crosses it. When the diagram has a container and the board has no matching section, the two read as different models.
+- **Edge direction.** An arrow points the way the thing it names moves: data, a call, a token, a dependency. A support card points to the card it serves. An edge into or out of a folded link concept may go unlabeled: the concept's title is the label.
+- **Edges join neighbours.** If an edge would cross other cards, move cards first: put a card that talks to two others where both are its neighbours.
 - **One instance per component.** A second instance makes a component read as a second step or a second system, so the reader sees the flow pass through it twice. A shared component (a registry, a store, a scheduler) goes in the middle as a hub, with one edge per relationship.
-- **Edges that cannot be neighbours.** Three mutually connected cards cannot all be grid neighbours, and neither can a card with more partners than sides. In order of preference:
+- **Edges that cannot be neighbours.** Three mutually connected cards cannot all be neighbours, and neither can a card with more partners than sides. In order of preference:
   1. Route the extra edge as an `elbow` with control points along an empty gutter around the cards in the way, for example under a row and up the next column gap.
-  2. Place a second instance of the component, and say why in the overview card.
+  2. Place a second instance of the component, and say why in that card's text.
   3. Drop the edge and state the relationship in the card text.
 - **Links to other boards.** A component that hands off to a system explained on another board gets an edge to that board: place a whiteboard shortcut (`create_whiteboard_shortcut`) beside the component, then connect the card to the shortcut with a labeled edge.
 
@@ -56,12 +63,14 @@ Write the plan as a table: each card with its column and row, and each edge with
 
 | Setting | Value |
 |---|---|
-| Card | 520×720, `setSize` |
-| Overview | `fitToContent`. A single resize call can mix this with `setSize`. |
-| Column x | 240 + 880·n, so 240, 1120, 2000, 2880, … (gap 360) |
-| Row y | -20 + 920·n, so -20, 900, 1820, … (gap 200) |
+| Entity card | 520×520, `setSize` |
+| Concept card | folded with `setFolded`; 520 wide, about 62 high |
+| Column x | 240 + 880·n, so 240, 1120, 2000, 2880, … (gap 360). The main path takes one column; support concepts go one or two columns out. |
+| Gap along the main path | 118 between an entity and a folded link concept; about 240 between two entities joined by a labeled edge |
+| Fan-out row | about 360 below the last card on the main path |
+| Side concept y | the served card's center minus 31, so the edge is level |
 
-The gaps leave room for labels: at 160 the labels cover the arrowheads. If a label still covers an arrowhead, widen that column gap with a `delta` move and keep the label. If a card's content does not fit in 720, split it into two cards, or raise the height of every card in that row.
+The gaps leave room for labels: at 160 the labels cover the arrowheads. If a label still covers an arrowhead, widen that gap with a `delta` move and keep the label. `screenshot_whiteboard` may draw folded cards at an estimated height ("unmeasured"); plan with the height `read_whiteboard_layout` reports for a folded card, and ask the user to glance at short edges in the app.
 
 ## Card content
 
@@ -76,17 +85,17 @@ Cards stay **conceptual**: architecture and ideas, the altitude a person explain
 
 Every card is **grounded**: each term it uses is either defined on this card or is the title of another card on the board. Mention that card (syntax in `hepta_markdown`) instead of re-explaining it, which also shortens the sentence: "it only says where to send; sending is @Delivery's job". A term that is neither, cut, together with the sentence that needs it. An implementation detail the reader cannot place (an internal cache table, a field path whose parent was never introduced) is noise, however true.
 
+**Mention pass after creating.** Cards made in the same run cannot mention each other while you write them, because their ids do not exist yet. A keyword left as plain text when it has a card is a broken link in the user's knowledge base. So once every card exists:
+
+1. List every card title on the board, the existing cards and the ones just made, with every name each goes by (abbreviation, full name, other spellings).
+2. Read each card and find every place one of those names appears in another card's body.
+3. Turn each into a mention: one `edit_note_card_content` call per card, with `replace` edits. Skip the card's own title, and a term already mentioned earlier in the same sentence. Where the sentence would read oddly with the mention inline, add `(see @Card)` after the term instead.
+4. When a card with the same title also exists elsewhere in the space, mention the one on this board.
+5. A term that recurs across cards but has no card stays plain text. List it in the report as a candidate for a card of its own.
+
+Run the same pass when you add cards to an existing board: a new card's title may already sit as plain text in the old cards.
+
 Grow detail progressively: introduce a concept in a sentence first, then expand it in sub-bullets under that sentence. A sub-bullet may also define a term the sentence above just used, when no card on the board defines it.
-
-The overview card states:
-
-- the central question
-- the regions
-- the reading path
-- the color legend
-- the reason for any second instance of a component
-
-Each item covers only what the board cannot show by itself. The reader already sees every card's title and every labeled connection, so the overview names a region or a path and leaves its content to the cards and connections. Cut any sentence that retells a card's explanation or a flow the connections already draw ("the pipeline writes tables into the catalog"): it goes stale when the card changes, and it makes the overview long enough that readers skip it.
 
 A grounded card, for reference:
 
@@ -107,27 +116,23 @@ Webhook 本質上是一筆「事件發生時要通知誰」的設定，例如訂
 ## Build order
 
 1. `create_object` for every card. Keep the ids.
-2. One `place_whiteboard_objects` call that puts all cards at one point.
-3. One `resize_whiteboard_objects` call.
-4. One `move_whiteboard_objects` call, with a `point` destination per card taken from the plan.
-5. `create_connections` in batches of at most 6. Each connection sets the facing `from.position` and `to.position` and the label from the plan. It uses `routeType: "straight"`, except the `elbow` edges in the plan, which get their gutter control points.
-6. `update_whiteboard_objects_color` for the cards and the connections, using the connection ids returned in step 5.
-7. Call `screenshot_whiteboard`, then `lint_whiteboard`. Repair and check again until lint reports no issues and the screenshot shows no edge crossing a card and no label covering an arrowhead.
-8. Call `render_cards` on the overview card if the client supports it. Otherwise describe the reading path in text.
+2. The mention pass (see Card content) over every card on the board.
+3. One `place_whiteboard_objects` call that puts all cards at one point.
+4. One `resize_whiteboard_objects` call: `setSize` for entities, `setFolded` for concepts.
+5. One `move_whiteboard_objects` call, with a `point` destination per card taken from the plan.
+6. `create_section` for each boundary in the plan, around its members.
+7. `create_connections` in batches of at most 6. Each connection sets the facing `from.position` and `to.position` and the label from the plan. It uses `routeType: "straight"`, except the `elbow` edges in the plan, which get their gutter control points.
+8. `update_whiteboard_objects_color` for the cards and the connections, using the connection ids returned in step 7, then `create_text_elements` for the color legend.
+9. Call `screenshot_whiteboard`, then `lint_whiteboard`. Repair and check again until lint reports no issues and the screenshot shows no edge crossing a card and no label covering an arrowhead, and every section fits its members.
+10. Describe the reading path in your reply in one or two lines.
 
 Create and place calls are not idempotent: each place call adds a new instance. After a failure or timeout, call `read_whiteboard_layout` before you retry.
 
-## Color by role
+## Color by flow
 
-Pick 3 or 4 roles from the table below, or define your own that fit the subject. Give each role one color from the tool's set: yellow, red, blue, green, black, orange, purple, white. Write the legend in the overview card; a card whose role is not in the legend stays uncolored.
+Open versus folded already says entity versus concept, and sections already say which region a card sits in, so color by role would only repeat them. Color marks the one thing the layout cannot show: which flow a connection belongs to. This is the same rule the `diagram` skill uses, so a board and its diagram share one legend.
 
-| Role | Color |
-|---|---|
-| Entry or overview | yellow |
-| Main path | blue |
-| Core mechanism, or state and storage | green |
-| Guards, constraints, failure | orange |
-| Context outside the subject (motivation, results, external systems) | purple |
-| A card reused from another explanation | none |
-
-A connection takes the color of the flow it belongs to.
+- Pick 2 to 4 flows the board is really about (for example the request path, a lookup path, an encrypted tunnel, an admin path). Give each one color from the tool's set: yellow, red, blue, green, black, orange, purple, white.
+- Color every connection with its flow's color. A connection between concepts that is not part of any flow (one concept causes or limits another) is black.
+- Cards stay white. The exception is a card that only one flow passes through (the server only the lookup path reaches): it takes that flow's color.
+- Put the legend in one text element above the top-left corner of the board, naming each color and its flow.
