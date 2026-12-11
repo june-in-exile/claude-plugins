@@ -45,7 +45,8 @@ Lay the cards out the way an architecture diagram of the subject would draw it, 
   - Entity: an open card, `setSize` 520×520.
   - Concept that is itself the link between two entities (the protocol a client uses to reach a gateway, when that protocol is the whole connection): folded (`setFolded`) and placed on that link, between the two entities, so the main-path edges run entity → concept → entity. The reader sees the chain at a glance and opens the concept when needed.
   - Not every concept near a link is the link. When the link is a physical medium or a port, or the diagram labels it with one (a cable, a bus, a port), keep that as the edge label and join the two entities directly. A concept that explains a boundary (inside versus outside) goes beside the section edge it explains, not on the link: inserted on the link, it reads as a device the data passes through.
-  - Concept that supports one card (a rule the gateway enforces, a cause that slows one link): folded, placed one column out beside that card and centered on it, joined by one labeled edge. A concept that supports another concept chains further out on the same side.
+  - Concept that supports one card (a rule the gateway enforces, a cause that slows one link): an open card, `setSize` 520×520, placed one column out beside that card and centered on it, joined by one labeled edge. A concept that supports another concept chains further out on the same side.
+  - Fold a card only when it sits on a link. Folded, it reads as that link's label, and the reader can still open it to learn the concept. Beside the path it is not standing in for a label, so it stays open.
 - **Legend.** One text element above the top-left corner of the board lists the connection colors (see Color by flow).
 - **Main path.** It runs in the direction of the diagram kind: top to bottom for a system architecture (the caller first, dependencies last), left to right for a data flow. Entities and link concepts alternate along one column (or one row).
 - **Fan-out.** When the path splits at its end (one hop that reaches several backends), put the targets on one row under the last main card: the middle one straight below it, the others one column to each side, reached with `elbow` edges.
@@ -64,11 +65,12 @@ Lay the cards out the way an architecture diagram of the subject would draw it, 
 | Setting | Value |
 |---|---|
 | Entity card | 520×520, `setSize` |
-| Concept card | folded with `setFolded`; 520 wide, about 62 high |
+| Link concept | folded with `setFolded`; 520 wide, about 62 high, midway along its link |
+| Side concept | open, 520×520, `setSize` |
 | Column x | 240 + 880·n, so 240, 1120, 2000, 2880, … (gap 360). The main path takes one column; support concepts go one or two columns out. |
-| Gap along the main path | 118 between an entity and a folded link concept; about 240 between two entities joined by a labeled edge |
+| Gap along the main path | about 240 between two entities joined by a labeled edge. When side cards on the same side of two neighbouring main-path cards would come closer than 240, lengthen the main-path gap (a folded link concept stays midway) rather than shifting a side card off center. |
 | Fan-out row | about 360 below the last card on the main path |
-| Side concept y | the served card's center minus 31, so the edge is level |
+| Side concept y | the served card's center minus 260, so the edge is level |
 
 The gaps leave room for labels: at 160 the labels cover the arrowheads. If a label still covers an arrowhead, widen that gap with a `delta` move and keep the label. `screenshot_whiteboard` may draw folded cards at an estimated height ("unmeasured"); plan with the height `read_whiteboard_layout` reports for a folded card, and ask the user to glance at short edges in the app.
 
@@ -118,7 +120,7 @@ Webhook 本質上是一筆「事件發生時要通知誰」的設定，例如訂
 1. `create_object` for every card. Keep the ids.
 2. The mention pass (see Card content) over every card on the board.
 3. One `place_whiteboard_objects` call that puts all cards at one point.
-4. One `resize_whiteboard_objects` call: `setSize` for entities, `setFolded` for concepts.
+4. One `resize_whiteboard_objects` call: `setSize` for entities and side concepts, `setFolded` for link concepts.
 5. One `move_whiteboard_objects` call, with a `point` destination per card taken from the plan.
 6. `create_section` for each boundary in the plan, around its members.
 7. `create_connections` in batches of at most 6. Each connection sets the facing `from.position` and `to.position` and the label from the plan. It uses `routeType: "straight"`, except the `elbow` edges in the plan, which get their gutter control points.
@@ -134,5 +136,6 @@ Open versus folded already says entity versus concept, and sections already say 
 
 - Pick 2 to 4 flows the board is really about (for example the request path, a lookup path, an encrypted tunnel, an admin path). Give each one color from the tool's set: yellow, red, blue, green, black, orange, purple, white.
 - Color every connection with its flow's color. A connection between concepts that is not part of any flow (one concept causes or limits another) is black.
-- Cards stay white. The exception is a card that only one flow passes through (the server only the lookup path reaches): it takes that flow's color.
+- Entity cards on the main path, which every request passes through, take the main flow's color, so the path reads as one colored spine. After the path splits, each entity takes the color of the flow that reaches it (the server only the lookup path reaches).
+- Concept cards stay white.
 - Put the legend in one text element above the top-left corner of the board, naming each color and its flow.
