@@ -116,6 +116,14 @@ When you place a new card on a whiteboard, connect it in the same run to the car
 - Keep progress visible: if the section has an entry or overview card, or the whiteboard has a roadmap or progress card, update them in the same run (the new step with its main cards and key concepts, and the current status). Do this even when another session asked to leave them alone; otherwise the user loses track of where the work stands.
 - Use `routeType: "curve"` by default. The `whiteboards` skill keeps its own straight-line grid style.
 
+### When the whiteboard has an overview card
+
+Many whiteboards carry an overview card (導覽、Overview、總覽) that explains the reading path, the layout, and a color legend. A new card that ignores it breaks the whiteboard for the next reader, so in the same run:
+
+- **Update the overview card.** Add the new card where it fits in the reading path or layout description (which row or column it sits in, and why), and any key fact the overview lists. Use `replace` edits; don't rewrite the rest.
+- **Color the new card by the overview's legend.** Pick the color whose meaning matches the card's role (e.g. 藍 = mainline mechanism, 紫 = background, 橘 = limits) and set it with `update_whiteboard_objects_color`. This overrides "no color unless the user asks": the legend is the user's standing request for that whiteboard.
+- **Lay it out deliberately, not with `auto`.** `auto` drops the card past the right edge, far from its related cards, so connections cross other cards. Read `whiteboard_layout` and `read_whiteboard_layout` first, then put the card next to the cards it connects to, in the row or column the overview says it belongs to, moving neighbors if needed to open space. Then `lint_whiteboard` and `screenshot_whiteboard`, and fix crossings until the connections read cleanly. If the overview describes the layout, keep the description and the actual positions in agreement.
+
 ## Growing this skill
 
 This skill should grow from real use. The copy you are reading is an installed plugin copy that every plugin update overwrites, so never edit it, and keep the log outside it:
