@@ -99,7 +99,7 @@ Every card is **grounded**: each term it uses is either defined on this card or 
 
 **Mention pass after creating.** Cards made in the same run cannot mention each other while you write them, because their ids do not exist yet. A keyword left as plain text when it has a card is a broken link in the user's knowledge base. So once every card exists:
 
-1. List every card title on the board, the existing cards and the ones just made, with every name each goes by (abbreviation, full name, other spellings).
+1. List every card title on the board, the existing cards and the ones just made, with every name each goes by (abbreviation, full name, other spellings). Add the titles of whiteboards in the space (`list_whiteboards`): a product or topic named in a card often has a board of its own, and a whiteboard mention (`type="whiteboard"`) links to it.
 2. Read each card and find every place one of those names appears in another card's body.
 3. Turn each into a mention: one `edit_note_card_content` call per card, with `replace` edits. Skip the card's own title, and a term already mentioned earlier in the same paragraph or bullet. The summary line counts: a name in a card's opening is the first place a reader meets it, so it gets the mention. Where the sentence would read oddly with the mention inline, add `(see @Card)` after the term instead.
 4. When a card with the same title also exists elsewhere in the space, mention the one on this board.
