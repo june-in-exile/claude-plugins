@@ -101,11 +101,11 @@ Every card is **grounded**: each term it uses is either defined on this card or 
 
 1. List every card title on the board, the existing cards and the ones just made, with every name each goes by (abbreviation, full name, other spellings).
 2. Read each card and find every place one of those names appears in another card's body.
-3. Turn each into a mention: one `edit_note_card_content` call per card, with `replace` edits. Skip the card's own title, and a term already mentioned earlier in the same sentence. Where the sentence would read oddly with the mention inline, add `(see @Card)` after the term instead.
+3. Turn each into a mention: one `edit_note_card_content` call per card, with `replace` edits. Skip the card's own title, and a term already mentioned earlier in the same paragraph or bullet. The summary line counts: a name in a card's opening is the first place a reader meets it, so it gets the mention. Where the sentence would read oddly with the mention inline, add `(see @Card)` after the term instead.
 4. When a card with the same title also exists elsewhere in the space, mention the one on this board.
 5. A term that recurs across cards but has no card stays plain text. List it in the report as a candidate for a card of its own.
 
-Run the same pass when you add cards to an existing board: a new card's title may already sit as plain text in the old cards.
+Run the same pass when you add cards to an existing board, because a new card's title may already sit as plain text in the old cards. Run it again on any card whose text you rewrite (a new opening, a merged card, a reworded paragraph), because the rewrite can move a term's first appearance onto plain text.
 
 Grow detail progressively: introduce a concept in a sentence first, then expand it in sub-bullets under that sentence. A sub-bullet may also define a term the sentence above just used, when no card on the board defines it.
 
