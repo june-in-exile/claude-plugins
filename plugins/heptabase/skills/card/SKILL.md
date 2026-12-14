@@ -115,7 +115,7 @@ When you place a new card on a whiteboard, connect it in the same run to the car
 - Give each connection a short label for the relationship ("滿了寫出", "讀取時跳過"), matching the labels already on that whiteboard. The label must say how the two cards relate, so a reader can follow it without context: never a lesson or stage number ("1-5") or an implementation term from the code.
 - Only connect close relationships; don't connect every card that mentions another.
 - Keep progress visible: if the section has an entry or overview card, or the whiteboard has a roadmap or progress card, update them in the same run (the new step with its main cards and key concepts, and the current status). Do this even when another session asked to leave them alone; otherwise the user loses track of where the work stands.
-- Use `routeType: "curve"` by default. The `whiteboards` skill keeps its own straight-line grid style.
+- Use `routeType: "curve"` by default. The `flow-whiteboard` skill keeps its own straight-line grid style.
 
 ### When the whiteboard has an overview card
 
