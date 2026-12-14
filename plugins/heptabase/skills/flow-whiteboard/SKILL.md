@@ -31,7 +31,7 @@ A label is a verb phrase of 12 characters or fewer naming what passes between th
 
 A label is a claim of its own: read it as "<target> gets <label> from <source>" and find that in the target's code. An edge can be real while half its label belongs to a different pair.
 
-An "and" in a label (與、和) is the signal to check each half on its own:
+An "and" in a label (or its equivalent in the user's language) is the signal to check each half on its own:
 
 - Both halves hold at the target: keep one edge and keep both in the label. Two straight edges between the same pair overlap, so never split them into two.
 - One half belongs to another pair: drop it from this label. That pair gets its own edge, or already has one.
@@ -57,10 +57,12 @@ Lay the cards out the way an architecture diagram of the subject would draw it, 
 - **Edge direction.** An arrow points the way the thing it names moves: data, a call, a token, a dependency. A support card points to the card it serves. An edge into or out of a folded link concept may go unlabeled: the concept's title is the label.
 - **Edges join neighbours.** If an edge would cross other cards, move cards first: put a card that talks to two others where both are its neighbours.
 - **One instance per component.** A second instance makes a component read as a second step or a second system, so the reader sees the flow pass through it twice. A shared component (a registry, a store, a scheduler) goes in the middle as a hub, with one edge per relationship.
-- **Edges that cannot be neighbours.** Three mutually connected cards cannot all be neighbours, and neither can a card with more partners than sides. In order of preference:
-  1. Route the extra edge as an `elbow` with control points along an empty gutter around the cards in the way, for example under a row and up the next column gap.
-  2. Place a second instance of the component, and say why in that card's text.
-  3. Drop the edge and state the relationship in the card text.
+- **A card has more than four partners.** A card's four sides do not cap how many cards it connects to. Never merge independent concepts into one card, or leave one out, to stay within four edges: each concept that a reader could ask "what is this?" about gets its own card. Branch instead:
+  - Put the partners that share a side in one row (or column) beside that side, centered on the card.
+  - Connect them all from that one side with `elbow` edges. The edges leave the side together and split toward each partner, like the branches of a tree, so the reader sees one trunk fanning out.
+  - Use `curve` instead when one clean arc per partner reads better than right angles, for example two or three partners at different distances.
+  - Group partners by relationship: the ones that feed the card on one side, the ones it hands off to on the opposite side, the ones that constrain it on a third.
+- **Edges that cannot be neighbours.** Three mutually connected cards cannot all be neighbours. Route the extra edge as an `elbow` with control points along an empty gutter around the cards in the way, for example under a row and up the next column gap. A second instance of a component is a last resort; say why in that card's text.
 - **Links to other boards.** A component that hands off to a system explained on another board gets an edge to that board: place a whiteboard shortcut (`create_whiteboard_shortcut`) beside the component, then connect the card to the shortcut with a labeled edge.
 
 **Default geometry (no reference board).** A `point` destination is the card's top-left corner.
@@ -87,12 +89,12 @@ Write every card in the user's language. The title is an H1 with the thing's own
      ```
      # CDN
 
-     Content Delivery Network，內容傳遞網路
+     Content Delivery Network
 
-     散在各地、替網站就近送出檔案的伺服器群，例如…
+     A fleet of servers spread around the world that serve a site's files from the one nearest the user, for example…
      ```
    - These opening lines carry no trailing period.
-2. **Naming caveat**, when the code name misleads or the thing goes by another name elsewhere: map every name the reader will meet (UI label, code name, the card title) and say what the thing really is, as a sub-bullet under the summary. For example, a Webhook card the UI lists under INTEGRATIONS, or a Delivery card whose UI tab is Activity. A reader who knows the product from its UI cannot place a card titled with a code name until the UI name is on it.
+2. **Naming caveat**, when the code name misleads or the thing goes by another name elsewhere: map every name the reader will meet (UI label, code name, the card title) and say what the thing really is, as a short paragraph right after the summary. For example, a Webhook card the UI lists under INTEGRATIONS, or a Delivery card whose UI tab is Activity. A reader who knows the product from its UI cannot place a card titled with a code name until the UI name is on it.
 3. **Relationships**: how this card relates to its neighbours, stated with cardinality and trigger. Cardinality: "one webhook has many deliveries; each delivery sends one event to one URL." Trigger: what sets it in motion (a scheduler, a button, another card). This is the part the reader came for; the edges show that a relationship exists, the card says what shape it has.
 4. **Detail**: what it holds or does, as bullets in the reader's words, each one placed under the sentence that introduces it.
 
@@ -110,22 +112,29 @@ Every card is **grounded**: each term it uses is either defined on this card or 
 
 Run the same pass when you add cards to an existing board, because a new card's title may already sit as plain text in the old cards. Run it again on any card whose text you rewrite (a new opening, a merged card, a reworded paragraph), because the rewrite can move a term's first appearance onto plain text.
 
-Grow detail progressively: introduce a concept in a sentence first, then expand it in sub-bullets under that sentence. A sub-bullet may also define a term the sentence above just used, when no card on the board defines it.
+Grow detail progressively: introduce a concept in a sentence first, then expand it in bullets right after that sentence. A bullet may also define a term the sentence above just used, when no card on the board defines it.
+
+**Nest a list only under another list item, never under a paragraph.** Heptabase cannot hang a list under a plain paragraph: an indented `  - ` line after a paragraph shows its `- ` as literal text instead of a bullet. A side note to a paragraph is its own paragraph. To nest, make the parent a bullet first, then indent the child bullet by 2 spaces under it.
 
 A grounded card, for reference:
 
 ```
 # Webhook
 
-一筆「事件發生時要通知誰」的設定，例如訂單成立時通知倉庫系統
-  - 名字容易誤會：介面上它列在 INTEGRATIONS 底下，不叫 Webhook。
-一筆設定可以產生多筆 @Delivery，每筆把一個事件送到它的網址。
-  - 事件是系統裡發生的一件事，例如訂單成立。
-按下 Add webhook 會建立一筆設定，記三件事：
-- 要通知的網址
-- 勾選了哪些事件
-- 簽章用的密鑰，加密存放
-它只描述要送去哪裡，自己不送。
+A setting that says who to notify when an event happens, for example telling the warehouse system when an order is placed
+
+The name misleads: the UI lists it under INTEGRATIONS, not as Webhook.
+
+- One setting can produce many @Delivery records, each sending one event to its URL.
+  - An event is something that happens in the system, such as an order being placed.
+
+Clicking Add webhook creates a setting that records three things:
+
+- the URL to notify
+- which events are selected
+- the signing secret, stored encrypted
+
+It only describes where to send; it does not send anything itself.
 ```
 
 ## Build order

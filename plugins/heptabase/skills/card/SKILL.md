@@ -1,6 +1,6 @@
 ---
 name: card
-description: Create a new Heptabase note card from what the user describes (summarize an article, write up notes, capture a decision), or update an existing card by title to reflect current progress from this conversation. Use whenever the user types /heptabase:card, or asks to write, save, summarize, or record something "into a card" / "到卡片" / "寫成卡片", or to update/sync a named card ("更新 \"Working Schedule\" 至當前進度", "把進度同步到某某卡"), even if they don't say Heptabase explicitly.
+description: Create a new Heptabase note card from what the user describes (summarize an article, write up notes, capture a decision), or update an existing card by title to reflect current progress from this conversation. Use whenever the user types /heptabase:card, or asks to write, save, summarize, or record something "into a card" (in any language), or to update/sync a named card ("update \"Working Schedule\" to current progress", "sync the progress into that card"), even if they don't say Heptabase explicitly.
 ---
 
 # Heptabase Card
@@ -15,14 +15,14 @@ Two jobs: **create** a note card from the user's description, or **update** an e
 
 ## Pick the mode
 
-- **Update** when the request names an existing card, usually in quotes, or says 更新 / 同步 / update / sync a card: `更新 "Working Schedule" 至當前進度`.
-- **Create** otherwise: `摘要這篇文章`, `把剛剛的討論寫成卡片`.
+- **Update** when the request names an existing card, usually in quotes, or says update / sync a card (in any language): `update "Working Schedule" to current progress`.
+- **Create** otherwise: `summarize this article`, `turn the discussion we just had into a card`.
 - If it could be either (the request names a title that may or may not exist), search for the title first: a match means update, no match means create. Say which you chose in one line.
 
 ## Create a card
 
-1. **Get the source.** Use what the request points at: an article or text in the conversation, a URL (fetch and read the page), a local file, or a Heptabase object (find it with `search_by_keyword`, then `read_object` / `read_pdf`). If "這篇文章" has no clear referent, ask which one; don't guess.
-2. **Write the card** in the card style below. Start with an H1 title that names the subject, not the task ("Rust 的所有權模型", not "文章摘要"). Exception: a card that summarizes a single article takes the article's URL as its title, written as a link: `# [<URL>](<URL>)`. Then:
+1. **Get the source.** Use what the request points at: an article or text in the conversation, a URL (fetch and read the page), a local file, or a Heptabase object (find it with `search_by_keyword`, then `read_object` / `read_pdf`). If "this article" has no clear referent, ask which one; don't guess.
+2. **Write the card** in the card style below. Start with an H1 title that names the subject, not the task ("Rust's ownership model", not "Article summary"). Exception: a card that summarizes a single article takes the article's URL as its title, written as a link: `# [<URL>](<URL>)`. Then:
    - the body the user asked for. For a summary, the default shape is: a one-line core idea, then the key points as nested bullets (each a claim, not a topic label), then any concrete numbers or examples worth keeping. For a concept card: structure, its defining trait, pros and cons, the flow if there is one, then examples. Adapt the shape when the material calls for it (a table for comparisons, steps for a procedure).
    - Cite Heptabase sources after each paragraph or bullet they support, using the citation syntax in `hepta_markdown`. Don't add a source or reference line for web pages or the conversation.
    - When the material spans several topics, split it into 2–3 focused cards rather than one long card or one card per detail.
@@ -42,8 +42,8 @@ Search with `search_by_keyword` (the quoted title, `objectTypes: ["card"]`), the
 
   | # | Whiteboard(s) | Last updated | Starts with |
   |---|---|---|---|
-  | 1 | Projects / Q4 Launch | 2026-11-14 | "## 本週 - [x] API spec …" |
-  | 2 | (not on a whiteboard) | 2026-06-02 | "舊版排程：…" |
+  | 1 | Projects / Q4 Launch | 2026-11-14 | "## This week - [x] API spec …" |
+  | 2 | (not on a whiteboard) | 2026-06-02 | "Old schedule: …" |
 
   Then wait for the answer.
 
@@ -63,11 +63,11 @@ Don't invent progress, and don't touch parts the conversation says nothing about
 Before writing, show the planned changes in chat, grouped by the card's sections:
 
 ```
-## 本週
-- [ ] 完成 API spec  →  - [x] 完成 API spec
-+ - [ ] 寫 migration script（新增）
-## 風險
-- 「Staging 環境未就緒」→ 刪除（已於 11/15 解決）
+## This week
+- [ ] Finish API spec  →  - [x] Finish API spec
++ - [ ] Write migration script (new)
+## Risks
+- "Staging environment not ready" → delete (resolved on 11/15)
 ```
 
 That code block is for plain-text clients (a terminal). In a graphical client that can render widgets, such as the Claude desktop app, draw the diff as a widget instead, because a monospace diff of long Chinese lines is hard to read there:
@@ -78,7 +78,7 @@ That code block is for plain-text clients (a terminal). In a graphical client th
 
 An unchecked change is not written. A change the user didn't touch counts as allowed.
 
-In a plain-text client, ask "要照這樣寫入嗎？" and wait. After a yes (or, with the widget, after the submitted selection), apply every allowed change in one `edit_note_card_content` call, using `replace` edits anchored on short, unique spans copied from the read (not `overwrite`, so the parts you didn't touch, including protected regions, stay byte-identical). Keep the card's existing structure, wording style, and language. If the user adjusts the diff, apply their version.
+In a plain-text client, ask, in the user's language, whether to write it like this, and wait. After a yes (or, with the widget, after the submitted selection), apply every allowed change in one `edit_note_card_content` call, using `replace` edits anchored on short, unique spans copied from the read (not `overwrite`, so the parts you didn't touch, including protected regions, stay byte-identical). Keep the card's existing structure, wording style, and language. If the user adjusts the diff, apply their version.
 
 Then `render_cards` (or a text summary) to show the result.
 
@@ -94,17 +94,17 @@ Then `render_cards` (or a text summary) to show the result.
 The user keeps cards as compact study notes, not prose. Write this way unless Space Instructions say otherwise.
 
 - **Write for an outside reader.** Cards are conceptual reviews: what the concept is, why it matters, how it works in general terms, and its common pitfall. Someone who never saw the project or course must be able to follow them. Leave out implementation names (members, call sequences, file paths) and never mention lesson or stage numbers, even when the source material is an implementation-level outline from another session.
-- **Nested bullets, one point each.** Short items with sub-items. Drop connective filler (「這就叫…」「所以…」) and trailing periods.
+- **Nested bullets, one point each.** Short items with sub-items. Drop connective filler ("this is called…", "so…") and trailing periods.
 - **Indent nested bullets with 2 spaces.** Heptabase reads a 4-space indent as literal text, so the line shows up as "- text" instead of a sub-bullet.
-- **Half-width parentheses** with a space before them: `寫入墓碑 (tombstone)`, never `（）`.
+- **Half-width parentheses** with a space before them: `<term in the user's language> (write-ahead log)`, never full-width `（）`.
 - **Code names in inline code**: wrap identifiers, functions, keywords, and values in backticks (`set_num_threads`, `join`, `nullptr`) so they render as code. Card titles stay plain.
-- **Side notes are bullets too.** Put a side note as a sub-bullet under the point it adds to, or as its own bullet, never as a quote block with a 「補充：」 label (`> 補充：…`): plain bullets keep the card scannable.
-- **De-identify examples.** When a card gives an example, replace real company, client, product, project, and people names (and internal URLs, account IDs, figures that only make sense inside one organization) with generic ones (「某電商」「服務 A」「使用者 X」), so the example teaches the concept without exposing who it came from.
+- **Side notes are bullets too.** Put a side note as a sub-bullet under the point it adds to, or as its own bullet, never as a quote block with a "Note:" label (`> Note: …`): plain bullets keep the card scannable.
+- **De-identify examples.** When a card gives an example, replace real company, client, product, project, and people names (and internal URLs, account IDs, figures that only make sense inside one organization) with generic ones ("an e-commerce company", "service A", "user X"), so the example teaches the concept without exposing who it came from.
 - **No source or reference line** at the bottom of a card.
 - **End with an arrow mention only when it adds something.** When a related card is the natural next read, end with `→ <hepta-mention …>Related card</hepta-mention>` instead of a "see X" sentence. Skip it when it would only point back to a parent card or repeat a mention already in the body; not every card needs one.
 - **Mention every keyword that has its own card**, wherever it appears (WAL, fsync, B tree …). Before writing, list the cards on the same whiteboard or section (`read_whiteboard` in structure mode) so you know which keywords have cards; a keyword left as plain text is a broken link in her knowledge base. The same list tells you which cards to connect on the whiteboard.
 - **No duplicated content across cards.** Each idea lives in the one card it is most about; other cards mention that card instead of re-explaining it. When a new card takes over a topic, replace the old explanation elsewhere with a mention.
-- **One name per concept.** When sources call one thing by different names, pick one term and use it throughout; list the other names once as a sub-bullet (`- 也叫 B、C`). Put parallel variants of one idea under one parent heading and compare them side by side, often in a table. Check this before writing: a card that names one idea three ways reads as three ideas.
+- **One name per concept.** When sources call one thing by different names, pick one term and use it throughout; list the other names once as a sub-bullet (`- also called B, C`). Put parallel variants of one idea under one parent heading and compare them side by side, often in a table. Check this before writing: a card that names one idea three ways reads as three ideas.
 - **Brief.** Cover the core ideas, not every detail; a lesson or topic is usually 2–3 cards.
 - **Diagrams help.** When a mechanism is easier to see than to read (a data structure, a flow between memory and disk), offer a diagram to go in the card.
 
@@ -112,17 +112,17 @@ The user keeps cards as compact study notes, not prose. Write this way unless Sp
 
 When you place a new card on a whiteboard, connect it in the same run to the cards there it is closely related to: a card it extends, a card whose problem it solves, or a card it is a step of (e.g. SSTable → Compaction, SSTable → Bloom Filter). A mention in the text is not enough; the whiteboard should show the relationship too.
 
-- Give each connection a short label for the relationship ("滿了寫出", "讀取時跳過"), matching the labels already on that whiteboard. The label must say how the two cards relate, so a reader can follow it without context: never a lesson or stage number ("1-5") or an implementation term from the code.
+- Give each connection a short label for the relationship ("flush when full", "skipped on read"), matching the labels already on that whiteboard. The label must say how the two cards relate, so a reader can follow it without context: never a lesson or stage number ("1-5") or an implementation term from the code.
 - Only connect close relationships; don't connect every card that mentions another.
 - Keep progress visible: if the section has an entry or overview card, or the whiteboard has a roadmap or progress card, update them in the same run (the new step with its main cards and key concepts, and the current status). Do this even when another session asked to leave them alone; otherwise the user loses track of where the work stands.
 - Use `routeType: "curve"` by default. The `flow-whiteboard` skill keeps its own straight-line grid style.
 
 ### When the whiteboard has an overview card
 
-Many whiteboards carry an overview card (導覽、Overview、總覽) that explains the reading path, the layout, and a color legend. A new card that ignores it breaks the whiteboard for the next reader, so in the same run:
+Many whiteboards carry an overview card (often titled Overview, or its equivalent in the user's language) that explains the reading path, the layout, and a color legend. A new card that ignores it breaks the whiteboard for the next reader, so in the same run:
 
 - **Update the overview card.** Add the new card where it fits in the reading path or layout description (which row or column it sits in, and why), and any key fact the overview lists. Use `replace` edits; don't rewrite the rest.
-- **Color the new card by the overview's legend.** Pick the color whose meaning matches the card's role (e.g. 藍 = mainline mechanism, 紫 = background, 橘 = limits) and set it with `update_whiteboard_objects_color`. This overrides "no color unless the user asks": the legend is the user's standing request for that whiteboard.
+- **Color the new card by the overview's legend.** Pick the color whose meaning matches the card's role (e.g. blue = mainline mechanism, purple = background, orange = limits) and set it with `update_whiteboard_objects_color`. This overrides "no color unless the user asks": the legend is the user's standing request for that whiteboard.
 - **Lay it out deliberately, not with `auto`.** `auto` drops the card past the right edge, far from its related cards, so connections cross other cards. Read `whiteboard_layout` and `read_whiteboard_layout` first, then put the card next to the cards it connects to, in the row or column the overview says it belongs to, moving neighbors if needed to open space. Then `lint_whiteboard` and `screenshot_whiteboard`, and fix crossings until the connections read cleanly. If the overview describes the layout, keep the description and the actual positions in agreement.
 
 ## Growing this skill
