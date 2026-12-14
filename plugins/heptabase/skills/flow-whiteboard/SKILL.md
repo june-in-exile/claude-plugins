@@ -31,7 +31,7 @@ A label is a verb phrase of 12 characters or fewer naming what passes between th
 
 A label is a claim of its own: read it as "<target> gets <label> from <source>" and find that in the target's code. An edge can be real while half its label belongs to a different pair.
 
-An "and" in a label (與、和) is the signal to check each half on its own:
+An "and" in a label (or its equivalent in the user's language) is the signal to check each half on its own:
 
 - Both halves hold at the target: keep one edge and keep both in the label. Two straight edges between the same pair overlap, so never split them into two.
 - One half belongs to another pair: drop it from this label. That pair gets its own edge, or already has one.
@@ -87,9 +87,9 @@ Write every card in the user's language. The title is an H1 with the thing's own
      ```
      # CDN
 
-     Content Delivery Network，內容傳遞網路
+     Content Delivery Network
 
-     散在各地、替網站就近送出檔案的伺服器群，例如…
+     A fleet of servers spread around the world that serve a site's files from the one nearest the user, for example…
      ```
    - These opening lines carry no trailing period.
 2. **Naming caveat**, when the code name misleads or the thing goes by another name elsewhere: map every name the reader will meet (UI label, code name, the card title) and say what the thing really is, as a short paragraph right after the summary. For example, a Webhook card the UI lists under INTEGRATIONS, or a Delivery card whose UI tab is Activity. A reader who knows the product from its UI cannot place a card titled with a code name until the UI name is on it.
@@ -119,20 +119,20 @@ A grounded card, for reference:
 ```
 # Webhook
 
-一筆「事件發生時要通知誰」的設定，例如訂單成立時通知倉庫系統
+A setting that says who to notify when an event happens, for example telling the warehouse system when an order is placed
 
-名字容易誤會：介面上它列在 INTEGRATIONS 底下，不叫 Webhook。
+The name misleads: the UI lists it under INTEGRATIONS, not as Webhook.
 
-- 一筆設定可以產生多筆 @Delivery，每筆把一個事件送到它的網址。
-  - 事件是系統裡發生的一件事，例如訂單成立。
+- One setting can produce many @Delivery records, each sending one event to its URL.
+  - An event is something that happens in the system, such as an order being placed.
 
-按下 Add webhook 會建立一筆設定，記三件事：
+Clicking Add webhook creates a setting that records three things:
 
-- 要通知的網址
-- 勾選了哪些事件
-- 簽章用的密鑰，加密存放
+- the URL to notify
+- which events are selected
+- the signing secret, stored encrypted
 
-它只描述要送去哪裡，自己不送。
+It only describes where to send; it does not send anything itself.
 ```
 
 ## Build order
