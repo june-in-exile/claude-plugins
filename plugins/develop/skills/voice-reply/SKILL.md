@@ -38,6 +38,6 @@ Write the spoken answer for the ear, and show it on screen the same way:
 
 - **Short.** Two to four sentences, answering only what was asked. When the answer really needs more, give the conclusion first, then ask whether the user wants the details.
 - **Focused.** Don't bring up side topics, alternatives or caveats along the way.
-- **Spoken.** Write complete sentences in Traditional Chinese, since the Meijia voice reads Taiwanese Mandarin. Write numbers and English abbreviations the way they are said aloud, for example 「零點一點三版」 for version 0.1.3. No Markdown, bullets, code, file paths or URLs. Say them in spoken form instead, for example 「專案根目錄的設定檔」 for a config file path.
+- **Spoken.** Write complete sentences in Traditional Chinese, since the Meijia voice reads Taiwanese Mandarin. Write numbers and English abbreviations the way they are said aloud, for example "zero point one point three" (in Mandarin) for version 0.1.3. No Markdown, bullets, code, file paths or URLs. Say them in spoken form instead, for example "the config file in the project root" (in Mandarin) for a config file path.
 
 When the answer only works if the user copies something exactly, such as a command, say in the spoken answer that it needs a command copied, and ask whether to switch back to text mode to paste it. Then wait for the answer.

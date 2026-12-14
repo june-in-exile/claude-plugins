@@ -1,6 +1,6 @@
 ---
 name: find
-description: Find a Heptabase card, section, or whiteboard by name or topic and summarize it in the conversation: digest its content (including linked cards, images, tables, PDFs, and web links) into a clear explanation, with a diagram when the concept is complex. Use whenever the user types /heptabase:find, or asks to find, look up, open, read, or summarize a card / section / whiteboard ("找一下 \"Raft\" 那張卡", "幫我看 System Design 白板在講什麼", "摘要某某 section"), even if they don't say Heptabase explicitly.
+description: Find a Heptabase card, section, or whiteboard by name or topic and summarize it in the conversation: digest its content (including linked cards, images, tables, PDFs, and web links) into a clear explanation, with a diagram when the concept is complex. Use whenever the user types /heptabase:find, or asks to find, look up, open, read, or summarize a card / section / whiteboard ("find the \"Raft\" card", "what is the System Design whiteboard about", "summarize that section"), in any language, even if they don't say Heptabase explicitly.
 ---
 
 # Heptabase Find
@@ -14,11 +14,11 @@ Find one object (card, section, or whiteboard) and explain it in chat. The outpu
 
 ## 1. Find exactly one object
 
-- Work out the target type from the request: 卡片 / card → `card` (plus `pdfCard`, `webCard`, `imageCard` if the name may be one of those); section → `section`; 白板 / whiteboard → `whiteboard`. If unstated, search all three.
+- Work out the target type from the request: card → `card` (plus `pdfCard`, `webCard`, `imageCard` if the name may be one of those); section → `section`; whiteboard → `whiteboard`. If unstated, search all three.
 - Search with `search_by_keyword` (the quoted name, `objectTypes` set as above). Compare titles after removing Markdown escapes.
 - **One clear match**: use it.
 - **No match**: try `search_by_semantic`, and for whiteboards also `list_whiteboards`. Show up to 3 candidates and ask which.
-- **Several matches** (same title, or a card and a whiteboard sharing a name): don't pick silently. Show a short table (# / type / whiteboard or parent / opening line) and ask. If one match is clearly what the user means from context (e.g. they said 白板), use it and say which in one line.
+- **Several matches** (same title, or a card and a whiteboard sharing a name): don't pick silently. Show a short table (# / type / whiteboard or parent / opening line) and ask. If one match is clearly what the user means from context (e.g. they said whiteboard), use it and say which in one line.
 
 ## 2. Read it completely
 
@@ -51,7 +51,7 @@ Rules:
 - Digest, don't quote. Rewrite in plain terms; quote only a phrase whose exact wording matters.
 - Keep it short: a single card is usually 5–10 lines; a whiteboard rarely needs more than one screen.
 - Explain jargon the content uses but never defines, in a clause.
-- Don't add facts the content doesn't contain. When you add context of your own, mark it as such ("補充：").
+- Don't add facts the content doesn't contain. When you add context of your own, mark it as such ("Note:", in the user's language).
 
 ## 4. Draw when it helps
 
