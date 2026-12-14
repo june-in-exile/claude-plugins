@@ -57,10 +57,12 @@ Lay the cards out the way an architecture diagram of the subject would draw it, 
 - **Edge direction.** An arrow points the way the thing it names moves: data, a call, a token, a dependency. A support card points to the card it serves. An edge into or out of a folded link concept may go unlabeled: the concept's title is the label.
 - **Edges join neighbours.** If an edge would cross other cards, move cards first: put a card that talks to two others where both are its neighbours.
 - **One instance per component.** A second instance makes a component read as a second step or a second system, so the reader sees the flow pass through it twice. A shared component (a registry, a store, a scheduler) goes in the middle as a hub, with one edge per relationship.
-- **Edges that cannot be neighbours.** Three mutually connected cards cannot all be neighbours, and neither can a card with more partners than sides. In order of preference:
-  1. Route the extra edge as an `elbow` with control points along an empty gutter around the cards in the way, for example under a row and up the next column gap.
-  2. Place a second instance of the component, and say why in that card's text.
-  3. Drop the edge and state the relationship in the card text.
+- **A card has more than four partners.** A card's four sides do not cap how many cards it connects to. Never merge independent concepts into one card, or leave one out, to stay within four edges: each concept that a reader could ask "what is this?" about gets its own card. Branch instead:
+  - Put the partners that share a side in one row (or column) beside that side, centered on the card.
+  - Connect them all from that one side with `elbow` edges. The edges leave the side together and split toward each partner, like the branches of a tree, so the reader sees one trunk fanning out.
+  - Use `curve` instead when one clean arc per partner reads better than right angles, for example two or three partners at different distances.
+  - Group partners by relationship: the ones that feed the card on one side, the ones it hands off to on the opposite side, the ones that constrain it on a third.
+- **Edges that cannot be neighbours.** Three mutually connected cards cannot all be neighbours. Route the extra edge as an `elbow` with control points along an empty gutter around the cards in the way, for example under a row and up the next column gap. A second instance of a component is a last resort; say why in that card's text.
 - **Links to other boards.** A component that hands off to a system explained on another board gets an edge to that board: place a whiteboard shortcut (`create_whiteboard_shortcut`) beside the component, then connect the card to the shortcut with a labeled edge.
 
 **Default geometry (no reference board).** A `point` destination is the card's top-left corner.
