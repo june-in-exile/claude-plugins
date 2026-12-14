@@ -162,4 +162,17 @@ Open versus folded already says entity versus concept, and sections already say 
 - Color every connection with its flow's color. A connection between concepts that is not part of any flow (one concept causes or limits another) is black.
 - Entity cards on the main path, which every request passes through, take the main flow's color, so the path reads as one colored spine. After the path splits, each entity takes the color of the flow that reaches it (the server only the lookup path reaches).
 - Concept cards stay white.
-- Put the legend in one text element above the top-left corner of the board, naming each color and its flow.
+- Put the legend in one text element above the top-left corner of the board, naming each color and its flow. The legend lives on the board even when the board has an overview card: a reader looking at the colors should not have to open a card to decode them. An overview card may restate the legend, but never replaces the text element.
+- Write every legend line as a level-1 heading (`# `), one color per line, with a blank line between lines. Split the legend into two groups, card colors and then connection colors, each opened by its own heading line. Write each color as the color name, a space, and what it marks, with a short parenthetical when the meaning needs one; no colon after the color. When a sibling board already has a legend, copy its wording and order so the boards read alike. Body text in a text element is too small to read at the zoom where the whole board fits, and a legend is read from that zoom. For example:
+
+  ```
+  # Card colors:
+
+  # Blue entities on the main path (what requests pass through)
+
+  # Green mechanisms
+
+  # Connection colors:
+
+  # Black relations between concepts
+  ```
