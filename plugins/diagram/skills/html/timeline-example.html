@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>Cache Consistency</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060607;--card:#131317;--line:rgba(255,255,255,.12);--txt:#ececf1;--mut:#80808c;--teal:#34d8a8;--violet:#a78bfa;--blue:#5ea8ff;--amber:#f2a552;--red:#f07a7a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang TC",sans-serif;padding:30px 36px;width:1480px}
+.callout{width:fit-content;margin:0 auto 26px;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:9px 18px;font-weight:700;font-size:18px}
+h2{font-size:18px;margin:0 0 6px;display:flex;gap:12px;align-items:center}
+h2 span{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px}
+.panel{position:relative;margin-bottom:30px}
+svg.w{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.abs{position:absolute}
+.req{left:0;width:230px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;transform:translateY(-50%)}
+.req .k{font-size:12px;color:var(--mut)}
+.req .v{font-size:19px;font-weight:700;margin-top:3px}
+.chip{transform:translate(-50%,-50%);white-space:nowrap;display:flex;gap:7px;align-items:center;font-size:14px;font-weight:600;padding:7px 12px;border-radius:9px;background:#111114;border:1px solid var(--line)}
+.db{border-color:rgba(52,216,168,.6);color:#bff5e3}
+.rd{border-color:rgba(167,139,250,.6);color:#ddd2ff}
+.wc{border-color:rgba(242,165,82,.8);color:#ffd3a3;box-shadow:0 0 18px rgba(242,165,82,.3)}
+.cw{border-color:rgba(94,168,255,.55);color:#cfe2ff}
+.del{border-color:rgba(255,255,255,.3)}
+.fix{border-color:rgba(52,216,168,.8);color:#bff5e3;box-shadow:0 0 18px rgba(52,216,168,.25)}
+.note{transform:translate(-50%,-50%);font-size:13.5px;font-weight:700;padding:5px 11px;border-radius:8px;white-space:nowrap}
+.n-amber{color:var(--amber);border:1px solid rgba(242,165,82,.6);background:rgba(242,165,82,.07)}
+.n-teal{color:var(--teal);border:1px solid rgba(52,216,168,.6);background:rgba(52,216,168,.07)}
+.store{left:1100px;width:330px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.store .t{display:flex;justify-content:space-between;font-weight:700;font-size:15px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.store .t span{font-size:13px}
+.store .k{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);margin-top:9px}
+.store .v{font-size:38px;font-weight:800;margin-top:2px}
+.glow-a{border-color:rgba(242,165,82,.8);box-shadow:0 0 30px rgba(242,165,82,.2)}
+.glow-t{border-color:rgba(52,216,168,.7);box-shadow:0 0 30px rgba(52,216,168,.15)}
+.axis{font-size:12px;color:var(--mut);transform:translateY(-50%)}
+.foot{color:#5d5d68;font-size:12.5px;display:flex;justify-content:space-between}
+</style></head><body>
+
+<div class="callout">兩個請求同時改 user 4：更新快取會留下舊值，刪快取不會</div>
+
+<h2>寫完資料庫，再更新快取<span style="color:var(--red);border:1px solid rgba(240,122,122,.5)">快取卡在舊值</span></h2>
+<div class="panel" id="p1" style="height:330px">
+  <svg class="w"></svg>
+  <div class="abs req" style="top:88px"><div class="k">請求 W1 · 寫入</div><div class="v">改成 <span style="color:var(--blue)">Bob</span></div></div>
+  <div class="abs req" style="top:218px"><div class="k">請求 W2 · 寫入</div><div class="v">改成 <span style="color:var(--teal)">Carol</span></div></div>
+  <div class="abs chip db" id="p1a" style="left:340px;top:88px">寫資料庫 Bob</div>
+  <div class="abs chip db" id="p1b" style="left:480px;top:218px">寫資料庫 Carol</div>
+  <div class="abs chip cw" id="p1c" style="left:650px;top:218px">寫快取 Carol</div>
+  <div class="abs chip wc" id="p1d" style="left:880px;top:88px">⚡ 寫快取 Bob</div>
+  <div class="abs note n-amber" style="left:880px;top:38px">先寫資料庫的，後寫到快取</div>
+  <div class="abs store glow-t" id="p1db" style="top:18px"><div class="t">MySQL · 資料庫<span style="color:var(--teal)">最後寫入的是 W2</span></div><div class="k">user 4 · name</div><div class="v" style="color:var(--teal)">Carol</div></div>
+  <div class="abs store glow-a" id="p1ca" style="top:178px"><div class="t">Cache · 快取<span style="color:var(--amber)">≠ 資料庫</span></div><div class="k">user:4:name</div><div class="v" style="color:var(--amber)">Bob</div></div>
+  <div class="abs axis" style="left:1050px;top:300px">時間</div>
+</div>
+
+<h2>寫完資料庫，改成刪快取<span style="color:var(--teal);border:1px solid rgba(52,216,168,.5)">下一次讀取才從資料庫載入</span></h2>
+<div class="panel" id="p2" style="height:420px">
+  <svg class="w"></svg>
+  <div class="abs req" style="top:80px"><div class="k">請求 W1 · 寫入</div><div class="v">改成 <span style="color:var(--blue)">Bob</span></div></div>
+  <div class="abs req" style="top:200px"><div class="k">請求 W2 · 寫入</div><div class="v">改成 <span style="color:var(--teal)">Carol</span></div></div>
+  <div class="abs req" style="top:320px"><div class="k">請求 R · 讀取</div><div class="v">讀 user:4</div></div>
+  <div class="abs chip db" id="p2a" style="left:340px;top:80px">寫資料庫 Bob</div>
+  <div class="abs chip db" id="p2b" style="left:470px;top:200px">寫資料庫 Carol</div>
+  <div class="abs chip del" id="p2c" style="left:620px;top:200px">✕ 刪快取</div>
+  <div class="abs chip del" id="p2d" style="left:760px;top:80px">✕ 刪快取</div>
+  <div class="abs note n-teal" style="left:760px;top:34px">晚到也沒關係：刪兩次結果一樣</div>
+  <div class="abs chip rd" id="p2e" style="left:830px;top:320px">未命中 → 讀資料庫 Carol</div>
+  <div class="abs chip fix" id="p2f" style="left:1000px;top:320px">寫快取 Carol</div>
+  <div class="abs store glow-t" id="p2db" style="top:24px"><div class="t">MySQL · 資料庫<span style="color:var(--teal)">最後寫入的是 W2</span></div><div class="k">user 4 · name</div><div class="v" style="color:var(--teal)">Carol</div></div>
+  <div class="abs store glow-t" id="p2ca" style="top:224px"><div class="t">Cache · 快取<span style="color:var(--teal)">= 資料庫</span></div><div class="k">user:4:name</div><div class="v" style="color:var(--teal)">Carol</div></div>
+  <div class="abs axis" style="left:1050px;top:395px">時間</div>
+</div>
+
+<div class="foot"><span>刪快取也不是萬無一失：R 若在刪除前讀到舊值、刪除後才寫回，快取又會變舊，這時要用延遲雙刪</span><span>時間順序為示意</span></div>
+
+<script>
+function draw(pid,lanes,axisY,links){
+ const p=document.getElementById(pid),pb=p.getBoundingClientRect(),svg=p.querySelector('svg');
+ const box=id=>{const b=document.getElementById(id).getBoundingClientRect();return{l:b.left-pb.left,r:b.right-pb.left,y:b.top-pb.top+b.height/2,t:b.top-pb.top}};
+ let h='';
+ lanes.forEach(y=>h+=`<line x1="245" y1="${y}" x2="1060" y2="${y}" stroke="rgba(255,255,255,.12)" stroke-dasharray="3 5"/>`);
+ h+=`<line x1="245" y1="${axisY}" x2="1040" y2="${axisY}" stroke="rgba(255,255,255,.3)"/><path d="M1034 ${axisY-5} L1042 ${axisY} L1034 ${axisY+5}" fill="none" stroke="rgba(255,255,255,.4)"/>`;
+ links.forEach(([a,b,c,dash,anchor])=>{const A=box(a),B=box(b);const by=B.t+anchor,x1=A.r+4,x2=B.l-2,dx=(x2-x1)*.55;
+  h+=`<path d="M${x1} ${A.y} C${x1+dx} ${A.y},${x2-dx} ${by},${x2} ${by}" fill="none" stroke="${c}" stroke-width="${dash?1.3:1.8}" ${dash?'stroke-dasharray="5 5"':`style="filter:drop-shadow(0 0 4px ${c})"`}/><circle cx="${x2}" cy="${by}" r="4" fill="#060607" stroke="${c}"/>`});
+ svg.innerHTML=h}
+function all(){
+ draw('p1',[88,218],300,[['p1a','p1db','rgba(255,255,255,.3)',1,50],['p1b','p1db','#34d8a8',0,85],['p1c','p1ca','rgba(94,168,255,.5)',1,60],['p1d','p1ca','#f2a552',0,100]]);
+ draw('p2',[80,200,320],395,[['p2a','p2db','rgba(255,255,255,.3)',1,50],['p2b','p2db','#34d8a8',0,85],['p2c','p2ca','rgba(255,255,255,.3)',1,45],['p2d','p2ca','rgba(255,255,255,.3)',1,70],['p2f','p2ca','#34d8a8',0,100]]);
+}
+addEventListener('load',all);addEventListener('resize',all);document.fonts&&document.fonts.ready.then(all);
+</script>
+</body></html>
