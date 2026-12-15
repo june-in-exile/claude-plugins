@@ -1,6 +1,6 @@
 {
   "name": "diagram",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Diagram skills that draw how a system works: every component shows its insides (a B+ tree in the index, memory slots in the cache) and one real example walks through them. Pick the style by command: /diagram:html for a polished dark page, /diagram:excalidraw for an editable hand-drawn scene.",
   "author": {
     "name": "june-in-exile",
