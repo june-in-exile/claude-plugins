@@ -6,7 +6,7 @@ A component drawn as a labeled box leaves the reader to imagine the concept from
 
 Write every label in the user's language.
 
-**Show, don't write.** Text in the picture is labels only: a name, a value, a count, a tag of a few words. Explanations, reasons, trade-offs and other fixes go in the card or the reply around the picture, never as a sentence box inside it. When a point seems to need a sentence, draw it (a dimmed card for what cannot run, a pin for where it runs, a chart for how it changes) or leave it to the text.
+**Show, don't write.** The drawing carries the point; text stays a small share of the picture. Labels, a short callout, and a necessary note or an unobtrusive one-line footnote are fine. Explanations, reasons and trade-offs that would take a box of sentences go in the card or the reply instead. When a point seems to need a sentence, draw it first (a dimmed card for what cannot run, a pin for where it runs, a chart for how it changes).
 
 ## Steps
 
@@ -44,4 +44,4 @@ Write every label in the user's language.
 
 6. **Render** in the style's own way (its SKILL.md).
 
-7. **Check.** Screenshot the result and confirm, item by item: the thesis is in the heading, every card shows insides, the specimen is the same in every card, exactly one path (or, on a timeline, the culprit and its wrong result) is lit, nothing overlaps or clips, illustrative numbers are marked, and no sentence explains what the drawing should show. Fix and re-screenshot until every item holds, then send it.
+7. **Check.** Screenshot the result and confirm, item by item: the thesis is in the heading, every card shows insides, the specimen is the same in every card, exactly one path (or, on a timeline, the culprit and its wrong result) is lit, nothing overlaps or clips, illustrative numbers are marked, and text takes only a small share of the picture. Fix and re-screenshot until every item holds, then send it.
