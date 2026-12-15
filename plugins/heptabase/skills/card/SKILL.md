@@ -117,6 +117,7 @@ When you place a new card on a whiteboard, connect it in the same run to the car
 - Only connect close relationships; don't connect every card that mentions another.
 - Keep progress visible: if the section has an entry or overview card, or the whiteboard has a roadmap or progress card, update them in the same run (the new step with its main cards and key concepts, and the current status). Do this even when another session asked to leave them alone; otherwise the user loses track of where the work stands.
 - Use `routeType: "curve"` by default. The `flow-whiteboard` skill keeps its own straight-line grid style.
+- Size every card you place to a 520×520 square (`resize_whiteboard_objects` with `setSize`), in the same run as the placement. Equal squares keep rows and columns aligned and edges straight; the reader opens a card to read all of it.
 
 ### When the whiteboard has an overview card
 
