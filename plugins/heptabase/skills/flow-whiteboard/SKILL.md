@@ -84,6 +84,7 @@ The gaps leave room for labels: at 160 the labels cover the arrowheads. If a lab
 Write every card in the user's language. The title is an H1 with the thing's own name: the term the team actually uses. No parenthetical translation; explain the term in the summary instead. Use a translated title only when no such term exists. The body runs from summary to detail, in this order, and ends on the last detail bullet:
 
 1. **Summary**: one or two sentences saying what entity or concept this card IS, with one concrete example from the subject. The reader should be able to stop here and still place the card.
+   - Define the concept on its own terms, not from one viewpoint: what it is, and what sets it apart from its alternatives. "An open-source VPN protocol and software, faster, leaner and easier to set up than OpenVPN or IPsec", not "the layer X runs on". The card must make sense away from this board; how the board's system uses the concept is only one of its uses.
    - Don't repeat the title. The reader has just read it, so start straight with what it is: "a record of who to notify when an event happens, …", not "A webhook is a record of …".
    - When the title is an abbreviation, the first line is its full name alone, and the definition follows on the next line:
      ```
@@ -96,7 +97,11 @@ Write every card in the user's language. The title is an H1 with the thing's own
    - These opening lines carry no trailing period.
 2. **Naming caveat**, when the code name misleads or the thing goes by another name elsewhere: map every name the reader will meet (UI label, code name, the card title) and say what the thing really is, as a short paragraph right after the summary. For example, a Webhook card the UI lists under INTEGRATIONS, or a Delivery card whose UI tab is Activity. A reader who knows the product from its UI cannot place a card titled with a code name until the UI name is on it.
 3. **Relationships**: how this card relates to its neighbours, stated with cardinality and trigger. Cardinality: "one webhook has many deliveries; each delivery sends one event to one URL." Trigger: what sets it in motion (a scheduler, a button, another card). This is the part the reader came for; the edges show that a relationship exists, the card says what shape it has.
-4. **Detail**: what it holds or does, as bullets in the reader's words, each one placed under the sentence that introduces it.
+4. **Detail**: what it holds or does, as bullets in the reader's words, each one placed under the sentence that introduces it. List the common uses first; the board's specific use goes last, as a nested *e.g.* sub-bullet:
+   ```
+   - wrapped in a management tool that hands out keys and exchanges addresses automatically
+     - *e.g.*, @Tailscale
+   ```
 
 Cards stay **conceptual**: architecture and ideas, the altitude a person explains at a whiteboard. Each sentence says what a part is, why it exists, or how it relates to another part. The evidence behind a card (file paths, line numbers, ADR and issue numbers, commit hashes, function, field and config names, environment variables, exact table counts) stays in your working notes: it goes stale with every commit, and the reader never opens it. When a detail matters to the idea, say it as a concept: "the secret is stored encrypted", not the field that stores it.
 

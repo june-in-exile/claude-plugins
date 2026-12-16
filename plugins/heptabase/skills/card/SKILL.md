@@ -23,7 +23,7 @@ Two jobs: **create** a note card from the user's description, or **update** an e
 
 1. **Get the source.** Use what the request points at: an article or text in the conversation, a URL (fetch and read the page), a local file, or a Heptabase object (find it with `search_by_keyword`, then `read_object` / `read_pdf`). If "this article" has no clear referent, ask which one; don't guess.
 2. **Write the card** in the card style below. Start with an H1 title that names the subject, not the task ("Rust's ownership model", not "Article summary"). Exception: a card that summarizes a single article takes the article's URL as its title, written as a link: `# [<URL>](<URL>)`. Then:
-   - the body the user asked for. For a summary, the default shape is: a one-line core idea, then the key points as nested bullets (each a claim, not a topic label), then any concrete numbers or examples worth keeping. For a concept card: structure, its defining trait, pros and cons, the flow if there is one, then examples. Adapt the shape when the material calls for it (a table for comparisons, steps for a procedure).
+   - the body the user asked for. For a summary, the default shape is: a one-line core idea, then the key points as nested bullets (each a claim, not a topic label), then any concrete numbers or examples worth keeping. For a concept card: what it is on its own terms (see "Card style"), structure, its defining trait, pros and cons, the flow if there is one, then examples, with the common uses first and the whiteboard's own use last. Adapt the shape when the material calls for it (a table for comparisons, steps for a procedure).
    - Cite Heptabase sources after each paragraph or bullet they support, using the citation syntax in `hepta_markdown`. Don't add a source or reference line for web pages or the conversation.
    - When the material spans several topics, split it into 2–3 focused cards rather than one long card or one card per detail.
 3. **Create it** with `create_object` (`objectType: "card"`).
@@ -94,6 +94,11 @@ Then `render_cards` (or a text summary) to show the result.
 The user keeps cards as compact study notes, not prose. Write this way unless Space Instructions say otherwise.
 
 - **Write for an outside reader.** Cards are conceptual reviews: what the concept is, why it matters, how it works in general terms, and its common pitfall. Someone who never saw the project or course must be able to follow them. Leave out implementation names (members, call sequences, file paths) and never mention lesson or stage numbers, even when the source material is an implementation-level outline from another session.
+- **Define the concept on its own terms, not from one viewpoint.** Open with what the concept itself is and what sets it apart from its alternatives ("WireGuard: an open-source VPN protocol and software, faster, leaner and easier to set up than OpenVPN or IPsec"), never "X is the layer Y runs on". The card must make sense away from the whiteboard it sits on; how that whiteboard or system uses the concept is one use among many. List the common uses first and put the whiteboard's specific use last, as a nested *e.g.* sub-bullet:
+  ```
+  - wrapped in a management tool that hands out keys and exchanges addresses automatically
+    - *e.g.*, @Tailscale
+  ```
 - **Nested bullets, one point each.** Short items with sub-items. Drop connective filler ("this is called…", "so…") and trailing periods.
 - **Indent nested bullets with 2 spaces.** Heptabase reads a 4-space indent as literal text, so the line shows up as "- text" instead of a sub-bullet.
 - **Half-width parentheses** with a space before them: `<term in the user's language> (write-ahead log)`, never full-width `（）`.
