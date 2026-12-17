@@ -24,7 +24,7 @@ The kind decides which components get a shape, what the arrows say, and which wa
 
 | Kind | Shapes are | Arrows say | Reads |
 |---|---|---|---|
-| System architecture (Recommended, the user's usual choice) | whole systems and services; the board's own system as one container | the protocol and the credential that cross the boundary ("MCP + user token", "own API key", "verifies JWT") | top to bottom: caller, entry, the system, its dependencies |
+| System architecture (Recommended) | whole systems and services; the board's own system as one container | the protocol and the credential that cross the boundary ("MCP + user token", "own API key", "verifies JWT") | top to bottom: caller, entry, the system, its dependencies |
 | Data flow | where data is stored and transformed | what data moves ("rows", "ships the log") | left to right, source to sink |
 | User flow | what the person sees and decides, step by step | the action that moves them on ("approves the plan") | top to bottom |
 | Internals of one system | that system's parts | calls and hand-offs between the parts | left to right along the request |

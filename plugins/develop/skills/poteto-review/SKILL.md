@@ -1,6 +1,6 @@
 ---
 name: poteto-review
-description: Review a feature the user just finished through poteto's (Lauren Tan's) agent-first development philosophy, and find where the workflow keeps trust from scaling. Use only when the user explicitly types /poteto-review or explicitly asks to "review this from poteto's perspective"; do not trigger it just because the user finished a feature, mentioned code review, or mentioned agents.
+description: Review a feature the user just finished through poteto's (Lauren Tan's) agent-first development philosophy, and find where the workflow keeps trust from scaling. Use only when the user explicitly types /develop:poteto-review or explicitly asks to "review this from poteto's perspective"; do not trigger it just because the user finished a feature, mentioned code review, or mentioned agents.
 ---
 
 # poteto-review
@@ -35,7 +35,7 @@ If key information is missing, ask at most one question, for example: "During th
 
 ### 2. Review along six dimensions
 
-For each dimension, find concrete evidence; don't speak in generalities:
+For each dimension, point to a specific file, commit, or piece of conversation; if you can't find evidence, don't make it up:
 
 | Dimension | Question to ask |
 |-----------|-----------------|
@@ -84,6 +84,5 @@ Reply in the user's language, concisely, concretely, and encouragingly. Use this
 
 ## Principles
 
-- Evidence first: every problem must point to a specific file, commit, or piece of conversation. If you can't find evidence, don't make it up.
 - Less is more: 3 real problems beat 10 generic suggestions.
 - Don't write code the user didn't ask for. You may describe what a rule should check, and implement it once the user agrees.
