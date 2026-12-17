@@ -9,7 +9,7 @@ description: Use when the user asks to draw an architecture, data-flow, user-flo
 
 An overview diagram is a small flow of whiteboard shapes (text elements), usually one per component, joined by labeled arrows. It does not explain anything on its own: each shape names its component in a line or two and, when there are any, mentions the cards, sections, or sub-whiteboards that explain it. It sits at the entry of a whiteboard, so the reader sees how the parts fit together before reading any card.
 
-How it differs from the `flow-whiteboard` skill: `flow-whiteboard` writes new explanation cards and lays them out. This skill draws a navigation diagram over notes that already exist. Use it when the content is already there and only the whole picture is missing.
+How it differs from the `flow-whiteboard` and `map-whiteboard` skills: they write new explanation cards and lay them out. This skill draws a navigation diagram over notes that already exist. Use it when the content is already there and only the whole picture is missing.
 
 ## Before planning
 
