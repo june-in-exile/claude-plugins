@@ -24,6 +24,7 @@ When the topic is mostly a flow (cross-links would outnumber half the hierarchy 
 3. Work out the reader from the conversation. Ask at most one question, and only if the reader's goal would change which concepts exist or how they group.
 4. Find the target with `list_whiteboards`. For a new board, call `create_whiteboard` under the parent that holds related boards, titled with the topic. If a sibling board already maps something, call `read_whiteboard_layout` on it and copy its geometry and color meanings.
 5. Gather evidence for every cross-link: the source passage, or the code, that states the relationship. Draw only the cross-links you can cite.
+6. Search the space (`search_by_keyword`, `search_by_semantic`) for every planned concept, and for related cards the new ones will lean on. A concept that already has a card goes on the board as that card, never as a second one; if its content falls short of the plan, ask before editing it. Keep the related cards' ids for the mention pass: a mention may point to a card on another board.
 
 ## Plan the hierarchy
 
@@ -44,11 +45,15 @@ A cross-link joins two cards that are not parent and child, and says what the hi
 - Give each relationship kind one color, 2 to 4 kinds per board. A link that fits no kind is black.
 - `oneWay` when the relation has a direction; `twoWay` when it holds both ways (a contrast); one edge per pair, both halves in its label if both hold.
 - Skip a link to a card's own ancestor or descendant unless it says something the hierarchy does not.
-- Route with `curve`. When a curve would cross a card, use `elbow` with control points along the row gutters, as `flow-whiteboard` does.
+- Route with `curve`, or `straight` when the two ends face each other across one gap. When a curve would cross a card, use `elbow` with control points.
+- The gutters between rows belong to the hierarchy edges. A cross-link that spans several subtrees runs below the bottom row instead: down from its source, along a line 120 under the lowest cards, then up to its target.
+- No cross-link passes through another edge's label, which sits at that edge's midpoint. Move the control points until the screenshot shows it clear.
 
 ## Layout
 
 Top to bottom, one row per level, each parent centered over its children.
+
+Order the first-level branches so that branches joined by cross-links sit next to each other: most cross-links then span one gap instead of the whole board.
 
 | Setting | Value |
 |---|---|
@@ -67,13 +72,13 @@ Hierarchy edges: `elbow`, from the parent's bottom to the child's top (its outer
 ## Color
 
 - Cards stay white, except the root, which takes one color to mark the entry.
-- Hierarchy edges are black; cross-links take the color of their kind.
+- Hierarchy edges are black, the default, so they need no color call; cross-links take the color of their kind.
 - One legend text element above the top-left corner, in `flow-whiteboard`'s heading-line format: what a hierarchy edge means, then one line per cross-link color.
 
 ## Build order
 
-1. `create_object` for every card. Keep the ids.
-2. The mention pass over every card on the board.
+1. `create_object` for every new card with its title only. Keep the ids.
+2. Write each card's full content in one `edit_note_card_content` overwrite, with its mentions already in place (the mention pass, done once per card): with every id known up front, no card needs a second edit.
 3. One `place_whiteboard_objects` call that puts all cards at one point.
 4. One `resize_whiteboard_objects` call: `setSize` 520×520 for every card.
 5. One `move_whiteboard_objects` call with a `point` destination per card from the plan.
