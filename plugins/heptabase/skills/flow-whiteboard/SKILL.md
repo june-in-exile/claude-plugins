@@ -1,6 +1,6 @@
 ---
 name: flow-whiteboard
-description: Use when the user asks to explain, map, or visualize a complex concept (a software system, codebase, architecture, paper, protocol, process) on a Heptabase whiteboard using cards, connections, and colors.
+description: Use when the user asks to explain or visualize how something works (a software system, codebase, architecture, protocol, process, or a paper's mechanism) on a Heptabase whiteboard: its components and what flows between them, using cards, connections, and colors. For breaking a topic down by level, use map-whiteboard instead.
 ---
 
 # Explaining a Concept on a Heptabase Whiteboard
