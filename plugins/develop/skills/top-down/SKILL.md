@@ -56,7 +56,6 @@ Choose the drawing tool by the rules the user's environment already has.
 
 - Write in the user's language, the way you'd explain it to a colleague face to face. Be tight, but keep the sentence that makes it click.
 - One idea per sentence. Split a sentence when its clauses pile up.
-- Give each concept one name and keep it throughout.
 - Avoid mirror sentences ("no A without B, and no B without A") and tidy closers ("the rest falls into place").
 - The reply is the explanation itself, not a report on what you explained.
 - **Translate before you relay.** When you explain someone else's review, report or message, put it in the person's words, not the source's. A term from the source that the person has not used themselves gets a plain-words definition the first time, or is replaced by what it does.

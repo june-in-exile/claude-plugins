@@ -9,7 +9,7 @@ Two jobs: **create** a note card from the user's description, or **update** an e
 
 ## Before any Heptabase call
 
-1. Read the manual pages `concepts`, `knowledge_base_organization`, and `hepta_markdown` with `read_system_manual_page` (once per conversation). The Heptabase connection requires `concepts`; the other two hold the placement rules and the syntax you write in.
+1. Read the manual pages `concepts`, `knowledge_base_organization`, and `hepta_markdown` with `read_system_manual_page` (once per conversation).
 2. Call `read_space_instructions` once and follow it. The user's Space Instructions beat this skill's defaults.
 3. Read the observations log (path under "Growing this skill"), if it exists. It lists situations earlier runs hit that this skill doesn't cover yet (see "Growing this skill").
 
@@ -87,7 +87,7 @@ Then `render_cards` (or a text summary) to show the result.
 - Follow the Hepta Markdown syntax; links to other cards use mentions with IDs from a tool result, never invented IDs.
 - No color unless the user asks for it.
 - A write that fails or times out may already be applied: read the card again before retrying, and never repeat `create_object` blindly, because each success makes another card.
-- After writing, say it's done in one line. Don't recap what changed; the user reads the card herself.
+- After writing, say it's done in one line. Don't recap what changed; the user reads the card.
 
 ## Card style
 
@@ -107,7 +107,7 @@ The user keeps cards as compact study notes, not prose. Write this way unless Sp
 - **De-identify examples.** When a card gives an example, replace real company, client, product, project, and people names (and internal URLs, account IDs, figures that only make sense inside one organization) with generic ones ("an e-commerce company", "service A", "user X"), so the example teaches the concept without exposing who it came from.
 - **No source or reference line** at the bottom of a card.
 - **End with an arrow mention only when it adds something.** When a related card is the natural next read, end with `→ <hepta-mention …>Related card</hepta-mention>` instead of a "see X" sentence. Skip it when it would only point back to a parent card or repeat a mention already in the body; not every card needs one.
-- **Mention every keyword that has its own card**, wherever it appears (WAL, fsync, B tree …). Before writing, list the cards on the same whiteboard or section (`read_whiteboard` in structure mode) so you know which keywords have cards; a keyword left as plain text is a broken link in her knowledge base. The same list tells you which cards to connect on the whiteboard.
+- **Mention every keyword that has its own card**, wherever it appears (WAL, fsync, B tree …). Before writing, list the cards on the same whiteboard or section (`read_whiteboard` in structure mode) so you know which keywords have cards; a keyword left as plain text is a broken link in the user's knowledge base. The same list tells you which cards to connect on the whiteboard. When you create several cards in one run, mention each other after they all exist (the `flow-whiteboard` skill's mention pass).
 - **One concept per card.** When a card explains a second concept that stands on its own (a named tech stack, a term with its own definition), split it into its own card even if it is only a few lines, and mention it from the original card. Small cards can be linked and reused from other cards; a concept buried inside another card cannot.
 - **No duplicated content across cards.** Each idea lives in the one card it is most about; other cards mention that card instead of re-explaining it. When a new card takes over a topic, replace the old explanation elsewhere with a mention.
 - **One name per concept.** When sources call one thing by different names, pick one term and use it throughout; list the other names once as a sub-bullet (`- also called B, C`). Put parallel variants of one idea under one parent heading and compare them side by side, often in a table. Check this before writing: a card that names one idea three ways reads as three ideas.

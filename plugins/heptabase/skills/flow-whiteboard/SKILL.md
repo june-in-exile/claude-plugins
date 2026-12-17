@@ -48,7 +48,7 @@ Lay the cards out the way an architecture diagram of the subject would draw it, 
   - Concept that supports one card (a rule the gateway enforces, a cause that slows one link): an open card, `setSize` 520×520, placed one column out beside that card and centered on it, joined by one labeled edge. A concept that supports another concept chains further out on the same side.
   - A concept that sits between two cards as the step that joins them (a transformation applied on the way from one to the other, a policy the hop must pass) is a link too: fold it and place it on that link.
   - A concept that supports a folded link concept (a sub-detail of the link, such as a setting the link depends on) is folded too, beside the link concept and joined to it. Open, it would outweigh the link it belongs to.
-  - Fold a card only when it sits on a link or hangs off a folded one. Folded, it reads as that link's label, and the reader can still open it to learn the concept. Beside an entity it is not standing in for a label, so it stays open.
+  - Fold a card only when it sits on a link or hangs off a folded one. Beside an entity it stands in for no label, so it stays open.
   - Why fold: the main path should read as a chain of stops. When every link is a full card, the path alternates stop, link, stop, link, looks twice as long, and the reader can no longer tell where data stops from where it only passes.
 - **Legend.** One text element above the top-left corner of the board lists the connection colors (see Color by flow).
 - **Main path.** It runs in the direction of the diagram kind: top to bottom for a system architecture (the caller first, dependencies last), left to right for a data flow. Entities and link concepts alternate along one column (or one row).
@@ -84,7 +84,7 @@ The gaps leave room for labels: at 160 the labels cover the arrowheads. If a lab
 Write every card in the user's language. The title is an H1 with the thing's own name: the term the team actually uses. No parenthetical translation; explain the term in the summary instead. Use a translated title only when no such term exists. The body runs from summary to detail, in this order, and ends on the last detail bullet:
 
 1. **Summary**: one or two sentences saying what entity or concept this card IS, with one concrete example from the subject. The reader should be able to stop here and still place the card.
-   - Define the concept on its own terms, not from one viewpoint: what it is, and what sets it apart from its alternatives. "An open-source VPN protocol and software, faster, leaner and easier to set up than OpenVPN or IPsec", not "the layer X runs on". The card must make sense away from this board; how the board's system uses the concept is only one of its uses.
+   - Define the concept on its own terms, as the `card` skill's Card style says (`../card/SKILL.md`): what it is and what sets it apart from its alternatives, never "the layer X runs on". The card must make sense away from this board.
    - Don't repeat the title. The reader has just read it, so start straight with what it is: "a record of who to notify when an event happens, …", not "A webhook is a record of …".
    - When the title is an abbreviation, the first line is its full name alone, and the definition follows on the next line:
      ```
@@ -95,19 +95,15 @@ Write every card in the user's language. The title is an H1 with the thing's own
      A fleet of servers spread around the world that serve a site's files from the one nearest the user, for example…
      ```
    - These opening lines carry no trailing period.
-2. **Naming caveat**, when the code name misleads or the thing goes by another name elsewhere: map every name the reader will meet (UI label, code name, the card title) and say what the thing really is, as a short paragraph right after the summary. For example, a Webhook card the UI lists under INTEGRATIONS, or a Delivery card whose UI tab is Activity. A reader who knows the product from its UI cannot place a card titled with a code name until the UI name is on it.
+2. **Naming caveat**, when the code name misleads or the thing goes by another name elsewhere: map every name the reader will meet (UI label, code name, the card title) and say what the thing really is, as a short paragraph right after the summary. For example, a Webhook card the UI lists under Notifications, or a Delivery card whose UI tab is History. A reader who knows the product from its UI cannot place a card titled with a code name until the UI name is on it.
 3. **Relationships**: how this card relates to its neighbours, stated with cardinality and trigger. Cardinality: "one webhook has many deliveries; each delivery sends one event to one URL." Trigger: what sets it in motion (a scheduler, a button, another card). This is the part the reader came for; the edges show that a relationship exists, the card says what shape it has.
-4. **Detail**: what it holds or does, as bullets in the reader's words, each one placed under the sentence that introduces it. List the common uses first; the board's specific use goes last, as a nested *e.g.* sub-bullet:
-   ```
-   - wrapped in a management tool that hands out keys and exchanges addresses automatically
-     - *e.g.*, @Tailscale
-   ```
+4. **Detail**: what it holds or does, as bullets in the reader's words, each one placed under the sentence that introduces it. List the common uses first; the board's specific use goes last, as a nested *e.g.* sub-bullet (example in the `card` skill's Card style).
 
 Cards stay **conceptual**: architecture and ideas, the altitude a person explains at a whiteboard. Each sentence says what a part is, why it exists, or how it relates to another part. The evidence behind a card (file paths, line numbers, ADR and issue numbers, commit hashes, function, field and config names, environment variables, exact table counts) stays in your working notes: it goes stale with every commit, and the reader never opens it. When a detail matters to the idea, say it as a concept: "the secret is stored encrypted", not the field that stores it.
 
 Every card is **grounded**: each term it uses is either defined on this card or is the title of another card on the board. Mention that card (syntax in `hepta_markdown`) instead of re-explaining it, which also shortens the sentence: "it only says where to send; sending is @Delivery's job". A term that is neither, cut, together with the sentence that needs it. An implementation detail the reader cannot place (an internal cache table, a field path whose parent was never introduced) is noise, however true.
 
-**Don't retell the board.** Any text on the board, the legend and any overview card the board already has included, says only what the board cannot show: what a part is, why it sits where it does, what a color means. A sentence that restates a connection already drawn ("BFF, linked down to @Architecture") or describes where something sits ("in the lower-right section") repeats what the reader sees at a glance; cut it. To point at a section, mention it (`type="section"`) instead of naming it in bold with its position: the mention lets the reader jump there.
+**Don't retell the board.** Any text on the board, the legend and any overview card the board already has included, says only what the board cannot show: what a part is, why it sits where it does, what a color means. A sentence that restates a connection already drawn ("Gateway, linked down to @Auth service") or describes where something sits ("in the lower-right section") repeats what the reader sees at a glance; cut it. To point at a section, mention it (`type="section"`) instead of naming it in bold with its position: the mention lets the reader jump there.
 
 **Mention pass after creating.** Cards made in the same run cannot mention each other while you write them, because their ids do not exist yet. A keyword left as plain text when it has a card is a broken link in the user's knowledge base. So once every card exists:
 
@@ -130,7 +126,7 @@ A grounded card, for reference:
 
 A setting that says who to notify when an event happens, for example telling the warehouse system when an order is placed
 
-The name misleads: the UI lists it under INTEGRATIONS, not as Webhook.
+The name misleads: the UI lists it under Notifications, not as Webhook.
 
 - One setting can produce many @Delivery records, each sending one event to its URL.
   - An event is something that happens in the system, such as an order being placed.
@@ -161,7 +157,7 @@ Create and place calls are not idempotent: each place call adds a new instance. 
 
 ## Color by flow
 
-Open versus folded already says entity versus concept, and sections already say which region a card sits in, so color by role would only repeat them. Color marks the one thing the layout cannot show: which flow a connection belongs to. This is the same rule the `diagram` skill uses, so a board and its diagram share one legend.
+Open versus folded already says entity versus concept, and sections already say which region a card sits in, so color by role would only repeat them. Color marks the one thing the layout cannot show: which flow a connection belongs to. When the board has an overview diagram, use its flow colors, so the two share one legend.
 
 - Pick 2 to 4 flows the board is really about (for example the request path, a lookup path, an encrypted tunnel, an admin path). Give each one color from the tool's set: yellow, red, blue, green, black, orange, purple, white.
 - Color every connection with its flow's color. A connection between concepts that is not part of any flow (one concept causes or limits another) is black.
