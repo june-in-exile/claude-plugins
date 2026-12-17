@@ -1,6 +1,6 @@
 {
   "name": "heptabase",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Heptabase skills: create or update note cards (/heptabase:card), find and summarize a card, section, or whiteboard (/heptabase:find), explain how a system works on a whiteboard (/heptabase:flow-whiteboard), map a topic by level on a whiteboard (/heptabase:map-whiteboard), draw overview diagrams over existing notes (/heptabase:diagram), and log today's work in the journal (/heptabase:journal).",
   "author": {
     "name": "june-in-exile",
