@@ -10,9 +10,13 @@ except (ValueError, AssertionError): sys.exit(f'--when 要寫成 2026-01-05 或 
 J = json.load(open(os.path.join(a.dir, 'segments.json'), encoding='utf-8')); S = J['segments']; by = {s['id']: s for s in S}
 C = json.load(open(os.path.join(a.dir, 'claims.json'), encoding='utf-8'))
 err = []; cited = set(); top = []; n = nq = nf = 0; ids = set()
+def flat(cs, l=0):
+    for c in cs:
+        yield l, c
+        yield from flat(c.get('children') or [], l + 1)
 for t in C:
     out = []
-    for c in t['claims']:
+    for l, c in flat(t['claims']):
         n += 1; w = f'第 {n} 點「{c.get("text", "")[:24]}」'
         if not c.get('text', '').strip(): err.append(f'{w}：沒有 text')
         if not c.get('cites') and not c.get('flag'): err.append(f'{w}：沒有出處，必須在 flag 說明')
@@ -28,7 +32,7 @@ for t in C:
         k = str(c.get('id') or hashlib.sha1(c.get('text', '').encode()).hexdigest()[:8])
         if k in ids: err.append(f'{w}：和另一點重複')
         ids.add(k)
-        out.append(dict(id=k, x=c.get('text'), c=c.get('cites', []), **({'f': c['flag']} if c.get('flag') else {})))
+        out.append(dict(id=k, x=c.get('text'), c=c.get('cites', []), **({'f': c['flag']} if c.get('flag') else {}), **({'l': l} if l else {})))
     if out: top.append(dict(topic=t['topic'], claims=out))
 if err: sys.exit(f'{len(err)} 個問題，沒有產出頁面：\n' + '\n'.join(err))
 if not n: sys.exit('claims.json 裡沒有重點')
