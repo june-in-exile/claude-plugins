@@ -50,5 +50,5 @@ h = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets'
 h = h.replace('__TITLE__', re.sub(r'[&<>"]', lambda m: f'&#{ord(m[0])};', a.title)).replace('/*DATA*/null', json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))
 open(a.out, 'w', encoding='utf-8').write(h)
 size = lambda ids: sum(len(by[i]['text']) for i in ids)
-print(f'{a.out}\n{n} points, all {nq} quotes match the transcript, {nf} to confirm, cited sentences cover {size(cov) / max(1, size(by)):.0%} of the transcript')
+print(f'{a.out}\n{n} points, all {nq} quotes match the transcript, {nf} flagged, cited sentences cover {size(cov) / max(1, size(by)):.0%} of the transcript')
 if blk: print(f'Conclusion: {sum(len(c["x"]) for c in top[0]["claims"])} characters, actions: {sum(1 for t in top if t.get("b") == "a" for c in t["claims"] if c["c"] or c.get("f"))}')
