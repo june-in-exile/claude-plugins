@@ -43,7 +43,7 @@ time,.t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--g);font-wei
 #fx{width:100%;margin:-6px 0 -2px -11px;outline:none;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:38px;border-color:var(--gfill);resize:none;field-sizing:content}.bd{flex:none;display:flex;align-items:center;height:1.6em}[hidden]{display:none!important}
 .act{display:flex;flex-wrap:wrap;gap:7px;font-size:14px}.act button{background:var(--card)}.act button[aria-pressed=true]{background:var(--mk)}
 .bar{position:sticky;top:0;background:var(--bg);z-index:2;padding:9px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
-#lw{display:flex;flex-direction:column;min-height:0}#list{flex:1;min-height:0}.bar.lb{position:static;margin-left:20px;justify-content:flex-end;gap:12px;flex:none}
+#lw{display:flex;flex-direction:column;min-height:0}#list{flex:1;min-height:0}.bar.lb{position:relative;z-index:3;margin-left:20px;justify-content:flex-end;gap:12px;flex:none}
 .bar input{flex:1 1 130px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:5px 10px;min-height:36px;font-size:16px}
 .s{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:6px 6px;border-radius:5px;font-size:15px;scroll-margin:120px}
 .s .t{background:none;border:0;padding:0;min-height:0;text-align:left;color:var(--mut);font-weight:500;align-self:start;line-height:1.6;white-space:normal}
@@ -71,7 +71,9 @@ mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;paddin
 .ic{position:relative;padding:0;width:38px;display:grid;place-items:center;flex:none}.ic svg{width:19px;height:19px}.ic[aria-pressed=true] path{fill:var(--gfill)}
 [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);right:0;background:var(--ink);color:#fff;font-size:14px;font-weight:500;line-height:1.4;border-radius:6px;padding:5px 10px;white-space:nowrap;pointer-events:none;visibility:hidden;z-index:5}[data-tip]:hover::after,[data-tip]:focus-visible::after{visibility:visible}@media(hover:none){[data-tip]::after{display:none}}
 .tabs{display:none}
-@media(max-width:1000px){header{padding:10px 14px}#list{padding-left:12px}#tx{padding:0 10px 40vh 8px}main{grid-template-columns:minmax(0,1fr) 54px 46px minmax(0,1fr)}.s{grid-template-columns:minmax(0,1fr);gap:0}.cl{padding-left:10px}}
+#rb::after{left:0;right:auto}#rs{margin-right:auto;color:var(--mut)}.top{box-shadow:-24px 0 var(--bg)}.rp{position:absolute;left:0;top:11px;width:22px;height:26px;min-height:0;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;opacity:0}.rp svg{width:17px;height:17px}.cl>.grip{left:-20px}.cl:hover>.rp,.rp.me{opacity:1}.rp:hover,.rp.me{color:var(--g)}.top .rp{display:none;left:-4px;top:12px}.top .rp.me{display:grid}.top:has(.rp.me) i{visibility:hidden}.rd .say,.top.rd>span:first-of-type{color:var(--g)}
+@media(hover:none){.cl>.grip{left:-24px}.rp{width:26px;height:34px;top:7px}.cl.on>.rp{opacity:1}}
+@media(max-width:1000px){header{padding:10px 14px}#tx{padding:0 10px 40vh 8px}main{grid-template-columns:minmax(0,1fr) 54px 46px minmax(0,1fr)}.s{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:640px){#pb{flex-wrap:wrap;padding:8px 14px;gap:8px}#sk{order:5;flex:1 0 100%}#sp{margin-left:auto}.tabs{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}.tabs button{flex:1;min-height:44px}main{grid-template-columns:minmax(0,1fr) 40px 44px}#tx{display:none;grid-column:1}main.tx{grid-template-columns:minmax(0,1fr) 44px}main.tx #lw,main.tx #links{display:none}main.tx #tx{display:block;order:-1}.tools{margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
@@ -79,7 +81,7 @@ mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;paddin
 <div class="tools"><button id="copy">複製會議記錄</button><label class="file" id="fl">載入錄音檔<input type="file" id="aud" accept="audio/*,video/*"></label></div></header>
 <div id="pb" hidden><button id="pp"></button><span id="now">0:00</span><input id="sk" type="range" min="0" max="1" step="1" value="0" aria-label="錄音播放位置"><span id="dur">0:00</span><div id="sp"><button id="sb" aria-expanded="false" aria-controls="sm">速度 1×</button><div id="sm" hidden></div></div><audio id="player"></audio></div>
 <div class="tabs"><button id="t1" aria-pressed="true">摘要</button><button id="t2" aria-pressed="false">逐字稿</button></div>
-<main id="m"><section id="lw" aria-label="摘要"><div class="bar lb"><span id="prog" role="status"></span><button id="fF" aria-pressed="false" title="只看待確認的重點"></button></div><div id="list"></div></section><svg id="links" aria-hidden="true"></svg><svg id="map" role="img" aria-label="會議時間軸，點擊或拖曳可移到該時間的逐字稿和錄音"></svg>
+<main id="m"><section id="lw" aria-label="摘要"><div class="bar lb"><button id="rb" class="ic"></button><span id="rs" role="status"></span><span id="prog" role="status"></span><button id="fF" aria-pressed="false" title="只看待確認的重點"></button></div><div id="list"></div></section><svg id="links" aria-hidden="true"></svg><svg id="map" role="img" aria-label="會議時間軸，點擊或拖曳可移到該時間的逐字稿和錄音"></svg>
 <section id="tx" aria-label="逐字稿"><div class="bar"><input id="find" type="search" placeholder="搜尋逐字稿" aria-label="搜尋逐字稿"><button id="fU" class="ic" aria-pressed="false" aria-label="只看沒進摘要的" data-tip="只看沒進摘要的"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="lk" hidden><span>點一句加為出處，再點一次取消。只要其中幾個字，就先選取那幾個字。</span><button id="lo">選好了</button></div></div><div id="seg"></div></section></main>
 <div id="dl" hidden></div><div id="dg" hidden></div>
 <div id="ud" role="status" hidden><span id="um"></span><button id="ub">復原</button></div>
@@ -106,7 +108,7 @@ const commit=()=>{if(ed||ren||C.some(c=>c.me&&!c.x.trim()&&!c.c.length))return;c
 const changed=c=>!c.me&&(!!fix(c)||JSON.stringify(c.c)!==ORIG[c.id]);
 const badge=c=>(!done(c)&&(c.f||old[V[c.id]])?'<span class="dot" role="img" aria-label="待確認"></span>':'')+(changed(c)?'<button class="rst" data-rst="1" aria-label="還原成原本整理的內容" title="還原成原本整理的內容"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+`<button class="ck" role="checkbox" data-ok="1" aria-checked="${done(c)}" aria-label="確認沒問題" title="確認沒問題（X）"></button>`,bk=c=>[done(c),changed(c)].join();
 const prog=()=>{$('prog').textContent=`已核對 ${C.filter(done).length} / ${C.length}`;$('fF').textContent=`待確認 (${C.filter(c=>c.f&&!done(c)).length})`};
-let rd=null,ts=null,open=new Set([D.top[0]?.id]),link=false,qs=false,sel=null,qi=0,flag=false,unc=false,find='';
+let rk=null,rd=null,ts=null,open=new Set([D.top[0]?.id]),link=false,qs=false,sel=null,qi=0,flag=false,unc=false,find='';
 
 function list(){
   const shown=C.filter(c=>!flag||c.f);
@@ -114,15 +116,18 @@ function list(){
   $('list').innerHTML=D.top.map((t,i)=>{const cs=shown.filter(c=>c.ti===i);if(!cs.length&&flag)return'';const o=flag||open.has(t.id);
    return `<div id="sec${i}">${head(t,i,o)}`+(o?cs.map(card).join('')+(flag?'':`<button class="add" data-add="${i}">＋ 新增重點</button>`):'')+'</div>'}).join('')+(flag?'':'<button class="add new" data-newtop="1">＋ 新增標題</button>');
   const x=$('tn');if(x&&document.activeElement!==x){x.focus();x.select()}
+  reading()
 }
 const DOTS='<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2.5 3h.01M7.5 3h.01M2.5 8h.01M7.5 8h.01M2.5 13h.01M7.5 13h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const grip=(k,i)=>flag?'':`<button class="grip" data-grip="${k}" data-gi="${i}" aria-label="拖曳調整順序，或按上下鍵移動">${DOTS}</button>`;
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+const rp=k=>`<button class="rp" tabindex="-1" data-read="${k}" aria-label="從這裡朗讀" title="從這裡朗讀">${PLAY}</button>`;
 const head=(t,i,o)=>ren===t.id?`<div class="top" id="top${i}" aria-expanded="${o}"><i aria-hidden="true">›</i><input id="tn" value="${E(t.topic)}" placeholder="標題" aria-label="標題"></div>`:
-  `<div class="top${ts===t.id?' on':''}" role="button" tabindex="0" id="top${i}" data-top="${i}" aria-expanded="${o}"${ts===t.id?' title="點兩下或按 Enter 改名，Delete 刪除"':''}>${grip('t',i)}<i aria-hidden="true">›</i><span>${E(t.topic)}</span><span class="ed tch"><button data-ren="${i}">改名</button><button data-deltop="${i}">刪除</button></span></div>`;
+  `<div class="top${ts===t.id?' on':''}" role="button" tabindex="0" id="top${i}" data-top="${i}" aria-expanded="${o}"${ts===t.id?' title="點兩下或按 Enter 改名，Delete 刪除"':''}>${grip('t',i)}${rp('t:'+t.id)}<i aria-hidden="true">›</i><span>${E(t.topic)}</span><span class="ed tch"><button data-ren="${i}">改名</button><button data-deltop="${i}">刪除</button></span></div>`;
 const BLANK='新的重點';
 const hh=(c,on)=>`<div class="h" role="button" tabindex="0" aria-expanded="${on}"${on?' title="點兩下或按 Enter 修改，Delete 刪除"':''}><span class="say${say(c).trim()?'':' nil'}">${E(say(c).trim()?say(c):BLANK)}</span></div>`;
 function card(c){const on=c===sel;
-  return `<article class="cl${on?' on':''}" id="c${c.id}" data-c="${c.id}">${grip('c',c.id)}${on&&ed?`<textarea id="fx" rows="1" aria-label="重點內容" placeholder="寫下這個重點">${E(say(c))}</textarea>`:hh(c,on)}<span class="bd" data-k="${bk(c)}">${badge(c)}</span>`+
+  return `<article class="cl${on?' on':''}" id="c${c.id}" data-c="${c.id}">${grip('c',c.id)}${rp('c:'+c.id)}${on&&ed?`<textarea id="fx" rows="1" aria-label="重點內容" placeholder="寫下這個重點">${E(say(c))}</textarea>`:hh(c,on)}<span class="bd" data-k="${bk(c)}">${badge(c)}</span>`+
   (on?`<div class="ev">${c.c.map(([i,q],n)=>`<div role="button" tabindex="0" class="q${qs&&n===qi?' cur':''}" title="按 Delete 移除這個出處" data-q="${n}"><span class="t">${tl(by[i])}</span><span>「${E(q)}」</span>${link?`<button class="x" data-x="${n}" aria-label="移除這個出處">移除</button>`:''}</div>`).join('')}${c.c.length?'':'<p class="tip">從右邊拖一句過來，就是出處；沒有也可以。</p>'}${c.f?`<p class="warn">${E(c.f)}</p>`:''}<div class="act tch"><button class="tch" data-fix="1">更正</button><button class="tch" data-link="1" aria-pressed="${link}">${link?'選好了':c.c.length?'改出處':'加出處'}</button><button class="tch" data-del="1">刪除</button></div></div>`:'')+'</article>'}
 
 function segs(){
@@ -185,7 +190,8 @@ let hit1=null;const aimed=e=>{if(e.target.closest('button,input,textarea,.ev'))r
 function twice(){const h=hit1;hit1=null;getSelection().removeAllRanges();if(h.t){const i=D.top.findIndex(t=>t.id===h.t);if(i<0)return;h.was?open.add(h.t):open.delete(h.t);ts=h.t;rename(i);return}
   const c=C.find(c=>c.id==h.c);if(!c)return;if(c!==sel)pick(c);startEdit()}
 $('list').addEventListener('mousedown',e=>{if(e.detail>1&&hit1&&!e.target.closest('input,textarea'))e.preventDefault()});
-$('list').onclick=e=>{clearTimeout(ct);if(!moved&&e.detail===2&&hit1){twice();return}hit1=e.detail===1&&!moved&&!String(getSelection())?aimed(e):null;if(e.target.id==='tn'||moved||e.target.closest('[data-grip]'))return;if(!e.target.closest('button,textarea')&&String(getSelection()))return;if(edit(e.target))return;const t=e.target.closest('[data-top]');if(t){const i=+t.dataset.top,b=$('list');if(sel)stay(()=>pick(null));ts=D.top[i].id;const y=Math.max(0,mid($('top'+i),b));{const d=D.top[i].id;open.has(d)?open.delete(d):open.add(d)}list();b.scrollTop+=mid($('sec'+i),b)-y;$('top'+i).focus({preventScroll:true});draw();return}
+$('list').onmousedown=e=>{if(e.target.closest('.rp'))e.preventDefault()};
+$('list').onclick=e=>{const R=e.target.closest('.rp');if(R){hit1=null;if(!moved)readAt(R);return}clearTimeout(ct);if(!moved&&e.detail===2&&hit1){twice();return}hit1=e.detail===1&&!moved&&!String(getSelection())?aimed(e):null;if(e.target.id==='tn'||moved||e.target.closest('[data-grip]'))return;if(!e.target.closest('button,textarea')&&String(getSelection()))return;if(edit(e.target))return;const t=e.target.closest('[data-top]');if(t){const i=+t.dataset.top,b=$('list');if(sel)stay(()=>pick(null));ts=D.top[i].id;const y=Math.max(0,mid($('top'+i),b));{const d=D.top[i].id;open.has(d)?open.delete(d):open.add(d)}list();b.scrollTop+=mid($('sec'+i),b)-y;$('top'+i).focus({preventScroll:true});draw();return}
   const a=e.target.closest('.cl');if(!a)return;const c=C.find(c=>c.id==a.dataset.c),q=e.target.closest('[data-q]');if(e.target.id==='fx')return;
   if(q){pick(c,+q.dataset.q,true);play(by[c.c[qi][0]]);if(!e.detail)$('c'+c.id).querySelectorAll('.q')[qi].focus({preventScroll:true});if(matchMedia('(max-width:640px)').matches)tab(1);return}
   if(e.target.closest('[data-ok]')){tick(c);return}if(e.target.closest('[data-rst]')){reset(c);return}
@@ -319,11 +325,11 @@ $('aud').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('player')
   const speeds=()=>{sm.innerHTML=R.map(r=>`<button data-r="${r}" aria-pressed="${r===rate}">${r}×</button>`).join('');$('sb').textContent=`速度 ${rate}×`};speeds();
   p.ondurationchange=()=>{if(isFinite(p.duration)){$('sk').max=Math.floor(p.duration);$('dur').textContent=T(p.duration|0)}};
   p.onloadedmetadata=()=>{p.playbackRate=rate;pos()};p.ontimeupdate=()=>{pos();track()};
-  const face=()=>{const l=p.paused?'播放':'暫停';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+'（空白鍵），← → 倒退／快轉 5 秒'};p.onplay=p.onpause=face;face();
+  const face=()=>{const l=p.paused?'播放':'暫停';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+'（空白鍵），← → 倒退／快轉 5 秒'};p.onpause=face;p.onplay=()=>{hush();face()};face();
   p.onerror=()=>$('dur').textContent='無法播放這個檔案';
   const flip=()=>p.paused?p.play().catch(()=>{}):p.pause();$('pp').onclick=flip;
   /* 空白鍵一律是播放／暫停，不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
-  for(const k of['keydown','keyup'])document.addEventListener(k,e=>{if(e.code!=='Space'||e.isComposing||!p.src||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#hd input'))return;e.preventDefault();e.stopPropagation();if(k==='keydown'&&!e.repeat)flip()},true);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;$('now').textContent=T(+e.target.value)};
+  for(const k of['keydown','keyup'])document.addEventListener(k,e=>{if(e.code!=='Space'||e.isComposing||!p.src&&!rk||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#hd input'))return;e.preventDefault();e.stopPropagation();if(k==='keydown'&&!e.repeat)rk?talk():flip()},true);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;$('now').textContent=T(+e.target.value)};
   $('sb').onclick=()=>menu(sm.hidden);sm.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rate=+b.dataset.r;p.playbackRate=rate;speeds();menu(false);$('sb').focus()};
   document.addEventListener('click',e=>{if(!e.target.closest('#sp'))menu(false)});$('sp').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('sb').focus()}}}
 /* 標題、時間、與會人員：值存在 V，和其他修改一樣可以復原。標題和名字點兩下或按 Enter 改；與會人員一個名字一格，選到按 Delete 刪除 */
@@ -376,6 +382,31 @@ H.addEventListener('keydown',e=>{const t=e.target,k=e.key;
   if(k==='Backspace'&&fe==='add'&&!t.value){e.preventDefault();unname(names().length-1,'#pi');return}
   if(k!=='Enter'&&k!=='Escape')return;e.preventDefault();const f=fe,ok=k==='Enter';if(f==='add'&&ok&&t.value.trim()){mdone(true);mopen('add');return}
   mdone(ok,f==='t'?'.tv':f==='w'?'[data-f=w] .mi':f==='add'?'.np':`[data-n="${f}"]`)});meta();
+/* 朗讀摘要：一次念一點，暫停後從同一點重念。只用電腦內建的語音（localService），雲端語音會把會議內容送出去 */
+const SY=window.speechSynthesis;let ut2=null,on2=false,vs=[];const load=()=>{vs=SY?SY.getVoices().filter(v=>v.localService):[]};if(SY){load();SY.addEventListener?.('voiceschanged',load)}
+/* rk 是念到的位置：標題或重點的 id；念完或改放錄音時清掉 */
+function spoken(){return D.top.flatMap(t=>{const c=t.claims.filter(c=>say(c).trim()&&(!flag||c.f));return flag&&!c.length?[]:[{k:'t:'+t.id,x:t.topic,t},...c.map(c=>({k:'c:'+c.id,x:say(c),t,c}))]})}
+function spot(){const l=rk&&spoken().find(l=>l.k===rk);return l?(l.c&&$('c'+l.c.id))||$('top'+D.top.indexOf(l.t)):null}
+function reading(){const s=spot();for(const e of $('list').querySelectorAll('.rd'))if(e!==s)e.classList.remove('rd');s?.classList.add('rd');
+  for(const b of $('list').querySelectorAll('.rp')){const me=!!s&&s.contains(b),p=me&&on2;b.classList.toggle('me',me);if((b.dataset.p==='1')!==p){b.dataset.p=+p;b.innerHTML=p?PAUSE:PLAY;const l=p?'暫停朗讀':'從這裡朗讀';b.title=l;b.setAttribute('aria-label',l)}}}
+/* 每一點左邊的播放鍵：念到的那一點是暫停／繼續，其他的是從那裡開始念 */
+function readAt(b){if(b.classList.contains('me')){on2?talk():speak(rk);return}ut2=null;SY?.cancel();speak(b.dataset.read)}
+const seen=e=>{if(!e)return true;const r=e.getBoundingClientRect(),b=$('list').getBoundingClientRect();return r.bottom>b.top+50&&r.top<b.bottom-20};
+function rface(){const l=on2?'暫停朗讀':'朗讀摘要';$('rb').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="${on2?3.6:1.9}"><path d="${on2?'M8 6v12M16 6v12':'M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6'}"/></svg>`;$('rb').setAttribute('aria-label',l);$('rb').dataset.tip=l;$('rb').setAttribute('aria-pressed',on2)}
+const voice=x=>{const g=/[\u3040-\u30ff]/.test(x)?'ja':/[\u4e00-\u9fff]/.test(x)?'zh':'en',n=v=>v.lang.replace('_','-').toLowerCase(),s=v=>(n(v)==='zh-tw'?4:0)+(/premium|enhanced|優質|增強|高品質/i.test(v.name)?2:0)-(/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/.test(v.name)?3:0);
+  return vs.filter(v=>n(v).startsWith(g)).sort((a,b)=>s(b)-s(a))[0]||(g==='en'?voice('中'):null)};
+function quiet(){on2=false;ut2=null;SY?.cancel();rface();reading()}
+function hush(){if(!rk)return;quiet();rk=null;reading()}
+let rt=0;function tell(m){$('rs').textContent=m;clearTimeout(rt);rt=setTimeout(()=>$('rs').textContent='',5000)}
+function speak(k){if(!SY){tell('這個瀏覽器沒有內建語音');return}load();$('player').pause();const l=spoken().find(l=>l.k===k);if(!l){hush();return}const v=voice(l.x);if(!v){hush();tell('這台裝置沒有可用的內建語音');return}
+  const was=seen(spot());rk=k;on2=true;rface();reading();if(was)spot()?.scrollIntoView({block:'nearest'});draw();
+  const u=ut2=new SpeechSynthesisUtterance(l.x);u.voice=v;u.lang=v.lang;
+  u.onend=()=>{if(ut2!==u)return;const a=spoken(),i=a.findIndex(l=>l.k===k),n=a[i+1];i>=0&&n?speak(n.k):hush()};
+  u.onerror=()=>{if(ut2===u){hush();tell('沒辦法朗讀')}};SY.speak(u)}
+/* 有選到重點或標題就從那裡開始；暫停後沒有另外選，就接著念 */
+let from=null;function talk(){if(on2){quiet();from=sel?'c:'+sel.id:ts?'t:'+ts:null;return}
+  const a=spoken(),h=k=>k&&a.some(l=>l.k===k),s=sel?'c:'+sel.id:ts?'t:'+ts:null;speak(h(s)&&(s!==from||!h(rk))?s:h(rk)?rk:a[0]?.k)}
+$('rb').onclick=talk;rface();addEventListener('pagehide',()=>SY?.cancel());
 $('copy').onclick=async()=>{
   const top=D.top.map(t=>({topic:t.topic,claims:t.claims.filter(c=>say(c).trim())})).filter(t=>t.claims.length);
   const pw=['w','p'].filter(val).map(f=>F[f].n+'：'+val(f)),txt=val('t')+'\n'+pw.map(l=>l+'\n').join('')+'\n'+top.map(t=>t.topic+'\n'+t.claims.map(c=>'• '+say(c)).join('\n')).join('\n\n');
