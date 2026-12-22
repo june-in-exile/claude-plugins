@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:light;--bg:#faf8f4;--card:#fff;--ink:#22211d;--mut:#67645e;--line:#e6e2d9;--g:#7d5f10;--gbg:#f3ecde;--gfill:#bc9527;--mk:#f3dfa3;--p:#8f4a1e;--pbg:#fbefe1;--soft:#f5f1e8;--on:#fff}
+/* The color button steps through these; the first theme is the default above */
+[data-look=blue]{--bg:#f5f8fb;--ink:#1b2430;--mut:#5a6675;--line:#dde5ee;--g:#1f5f95;--gbg:#e2edf7;--gfill:#4f93cc;--mk:#bcdcf6;--p:#a3410f;--pbg:#fdeee2;--soft:#edf3f8}
+[data-look=green]{--bg:#f6f9f4;--ink:#1d241c;--mut:#5b665a;--line:#dfe6da;--g:#3a6b35;--gbg:#e4efdf;--gfill:#74a862;--mk:#cfe6b8;--p:#9a431a;--pbg:#fbeee3;--soft:#eef4ea}
+[data-look=plum]{--bg:#faf7fa;--ink:#261f28;--mut:#6a606d;--line:#e8e0e9;--g:#7c3f82;--gbg:#f2e6f3;--gfill:#b379b8;--mk:#e9c9ec;--p:#9b4512;--pbg:#fbeee2;--soft:#f5eff6}
+[data-look=dark]{color-scheme:dark;--bg:#1c1b19;--card:#262522;--ink:#edeae3;--mut:#aaa59a;--line:#3b3934;--g:#e3bd5c;--gbg:#393220;--gfill:#bc9527;--mk:#5f4c17;--p:#f0a377;--pbg:#3d2a1e;--soft:#2a2825;--on:#1c1b19}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 11px;min-height:36px}
+button:hover{border-color:var(--g)}:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+[aria-pressed=true]{background:var(--gbg);color:var(--g);border-color:var(--gfill);font-weight:650}
+header{position:relative;z-index:11;background:var(--card);padding:14px 20px 12px 34px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+h1{font-size:22px;line-height:1.2;margin:0;font-weight:750}
+.hd{flex:1 1 300px;min-width:0}#pe{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:15px;line-height:28px;color:var(--mut)}.mf{display:flex;align-items:flex-start;gap:4px;min-width:0;max-width:100%}.ps{flex-wrap:wrap;align-items:center;gap:4px 6px}.mv{overflow-wrap:anywhere;min-width:0;cursor:text;border-radius:6px;padding:0 4px;margin:0 -4px}.mv:hover{background:var(--soft);color:var(--ink)}.mv:empty{display:none}
+#pe input{min-width:0;height:28px;border:1px solid var(--gfill);border-radius:6px;background:var(--card);color:var(--ink);padding:0 8px;font:inherit}#pe #pi{width:130px;height:28px;border-radius:14px;padding:0 12px}h1 input{width:100%;max-width:640px;font:inherit;border:1px solid var(--gfill);border-radius:6px;background:var(--card);color:var(--ink);padding:0 8px;margin:-1px 0 -1px -9px}
+.tv{overflow-wrap:anywhere;border-radius:6px;cursor:default;padding:1px 6px;margin-left:-6px}.tv:hover,.tv:focus{background:var(--soft)}.nm{position:relative;display:inline-flex;max-width:100%}.nt{user-select:none;-webkit-user-select:none;touch-action:none;line-height:26px;height:28px;border:1px solid var(--line);border-radius:14px;padding:0 11px;color:var(--ink);background:var(--bg);cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt:hover{border-color:var(--g)}.nt:focus{background:var(--gbg);border-color:var(--gfill)}
+.np{flex:none;width:28px;height:28px;min-height:0;padding:0;border:1px dashed var(--mut);border-radius:50%;background:none;color:var(--ink);font-size:19px;line-height:1;display:grid;place-items:center}.np:hover{color:var(--g)}.nx{position:absolute;top:-7px;right:-7px;width:18px;height:18px;min-height:0;border-radius:50%;padding:0;font-size:13px;line-height:1;color:var(--mut);visibility:hidden}.nm:hover .nx{visibility:visible}.nx:hover{color:var(--ink)}.drag .nx{visibility:hidden!important}@media(hover:none){.nx{display:none}}
+.mi{position:relative;flex:none;border:0;background:none;color:var(--mut);width:28px;min-height:28px;height:28px;padding:0;margin-left:-4px;display:grid;place-items:center}.mi:hover{color:var(--g);background:var(--soft)}.mi svg{width:19px;height:19px}.mi[data-tip]::after{left:0;right:auto}@media(max-width:640px){.mi[data-tip]::after{display:none}}@media(hover:none){.mi{width:40px;height:40px;margin-left:-10px}#pe{line-height:40px}#pe input{height:40px}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-items:center;font-size:14px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 11px;min-height:36px;cursor:pointer}.file:hover{border-color:var(--g)}.file:focus-within{outline:3px solid var(--g)}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+#tm{flex:none;border:0;background:none;padding:0 4px;text-align:left;color:var(--mut);white-space:nowrap}#tm b{color:var(--ink);font-weight:600}#tm:hover b{color:var(--g)}#pb{display:flex;align-items:center;gap:12px;padding:9px 20px 9px 34px;border-bottom:1px solid var(--line);background:var(--card);font-size:14px;font-variant-numeric:tabular-nums;position:relative;z-index:10}#pb[hidden]{display:none}
+#pb button{min-height:40px;background:var(--card)}#pp{width:40px;padding:0;display:grid;place-items:center;flex:none}#pp svg{width:20px;height:20px}#sk{flex:1;height:32px;margin:0;accent-color:var(--g);cursor:pointer}
+#kp{position:relative;flex:none;z-index:20}#kb[aria-expanded=true]{border-color:var(--g)}#kb[aria-expanded=true]::after{display:none}#kl{position:absolute;top:calc(100% + 6px);right:0;width:max-content;max-width:min(390px,calc(100vw - 40px));background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;box-shadow:0 8px 24px #343a3e26;display:grid;grid-template-columns:auto 1fr;gap:9px 16px;align-items:center;font-size:14px;line-height:1.4}#kl[hidden]{display:none}#kl kbd{display:inline-block;min-width:24px;text-align:center;font:600 13px/1.5 inherit;font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--soft)}#kl small{font-size:13px;color:var(--mut)}@media(hover:none){#kp{display:none}}
+#sp{position:relative;flex:none;z-index:20}#sb{position:relative}#sb[aria-expanded=true]::after{display:none}@media(hover:none){#sm::before{content:'For both the recording and reading aloud';font-size:13px;line-height:1.4;color:var(--mut);padding:5px 9px}}#sm{position:absolute;top:calc(100% + 6px);right:0;width:132px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;box-shadow:0 8px 24px #343a3e26;display:grid}#sm[hidden]{display:none}#sm button{border:0;text-align:left}#sm button:hover{background:var(--soft)}#sm button[aria-pressed=true]{background:var(--gbg)}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,11vw,170px) 58px minmax(0,1fr)}
+#list,#tx{overflow-y:auto;overscroll-behavior:contain;position:relative}
+#list{padding:8px 0 40vh 34px}
+#tx{padding:0 20px 40vh 16px}
+svg{width:100%;height:100%;display:block}#map{cursor:grab;touch-action:none}#map:active{cursor:grabbing}#map text{user-select:none;-webkit-user-select:none;pointer-events:none}
+.top{display:flex;width:100%;align-items:center;gap:10px;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:11px 8px 11px 0;text-align:left;font-weight:700;font-size:17px;background:var(--bg);position:sticky;top:-8px;z-index:2}
+.top i{font-style:normal;width:14px;color:var(--mut);transition:transform .15s}.top[aria-expanded=true] i{transform:rotate(90deg)}
+.cl{border-bottom:1px solid var(--line);padding:11px 12px 11px 24px;cursor:pointer}
+.cl:hover{background:var(--soft)}.cl.on{background:var(--gbg)}
+.cl .h{background:none;display:flex;gap:12px;justify-content:space-between;width:100%;border:0;padding:0;min-height:0;text-align:left;border-radius:3px}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.ev{grid-column:1/-1}.bd{gap:12px}.hit{stroke:transparent;stroke-width:9;pointer-events:stroke;cursor:pointer}.hit:hover{stroke:var(--gfill);stroke-opacity:.35}.rst{border:0;background:none;min-height:0;width:26px;height:26px;padding:3px;color:var(--mut)}.rst:hover{color:var(--g)}.rst svg{width:20px;height:20px}.ck{width:22px;height:22px;min-height:0;padding:0;border:1.5px solid #a39d90;border-radius:6px;background:var(--card);display:grid;place-items:center;position:relative}.ck::before{content:'';position:absolute;inset:-9px}.ck[aria-checked=true]{background:var(--g);border-color:var(--g)}.ck[aria-checked=true]::after{content:'';width:6px;height:11px;border:solid var(--on);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}.dot{width:8px;height:8px;border-radius:50%;background:var(--p);opacity:.75}
+.top,.h,.q{cursor:pointer;user-select:text;-webkit-user-select:text}.q{border-radius:8px}
+.ev{margin-top:10px;display:grid;gap:7px}
+.q{display:flex;gap:9px;align-items:baseline;border:0;background:var(--card);width:100%;text-align:left;font-size:15px;padding:7px 10px}
+.q.cur{box-shadow:inset 0 0 0 2px var(--gfill)}
+time,.t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--g);font-weight:650;white-space:nowrap;flex:none}
+.warn{background:var(--pbg);color:var(--p);border-radius:8px;padding:7px 10px;font-size:14px;margin:0}
+#fx{width:100%;margin:-6px 0 -2px -11px;outline:none;font:inherit;font-size:16px;line-height:1.5;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:38px;border-color:var(--gfill);resize:none;field-sizing:content}.bd{flex:none;display:flex;align-items:center;height:1.6em}[hidden]{display:none!important}
+.act{display:flex;flex-wrap:wrap;gap:7px;font-size:14px}.act button{background:var(--card)}.act button[aria-pressed=true]{background:var(--mk)}
+.bar{position:sticky;top:0;background:var(--bg);z-index:2;padding:9px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+#lw{display:flex;flex-direction:column;min-height:0}#list{flex:1;min-height:0}.bar.lb{position:relative;z-index:3;margin-left:34px;justify-content:flex-end;gap:12px;flex:none}
+.bar input{flex:1 1 130px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:5px 10px;min-height:36px;font-size:16px}
+.s{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:6px 6px;border-radius:5px;font-size:15px;scroll-margin:120px}
+.s .t{background:none;border:0;padding:0;min-height:0;text-align:left;color:var(--mut);font-weight:500;align-self:start;line-height:1.6;white-space:normal}
+.s .t:hover{color:var(--g);text-decoration:underline}
+.s p{margin:0;overflow-wrap:anywhere}.s.c p,.pl .s p{cursor:pointer}.pl .s:not(.on):hover{background:var(--soft)}
+.s.c .t{color:var(--g);font-weight:700}
+.s.now{box-shadow:inset 3px 0 var(--gfill)}.s.now .t{color:var(--g);font-weight:700}
+.s.on{background:var(--gbg)}.s.tw{background:var(--soft)}.s.tw p::before{content:"Other track: ";color:var(--mut);font-size:13px}
+.who{color:var(--mut);font-weight:600;font-size:13px}
+mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;padding:1px 2px}
+.gap{margin:8px 0;padding:7px 10px;background:var(--soft);font-size:13px;color:var(--mut);border-radius:5px}
+.none{color:var(--mut);padding:20px 0}
+.top.on{background:var(--gbg)}.top>.ed{margin-left:auto}.ed{display:flex;gap:2px;opacity:0}.top:hover .ed,.top:focus-within .ed,.top:focus .ed{opacity:1}@media(hover:none){.top[aria-expanded=true] .ed{opacity:1}}
+.ed button,.x{border:0;background:none;min-height:28px;padding:0 8px;font-size:14px;font-weight:500;color:var(--mut)}.ed button:hover,.x:hover,.add:hover{color:var(--g);text-decoration:underline}.x{margin-left:auto;flex:none}
+#tn{flex:1;font-weight:700;border:1px solid var(--gfill);border-radius:6px;background:var(--card);padding:0 8px;height:27px}
+.add{display:block;border:0;background:none;color:var(--mut);font-size:15px;padding:9px 0 9px 24px;min-height:40px}.add.new{padding-left:0;margin-top:8px;font-size:16px}.nil,.tip{color:var(--mut)}.tip{margin:0;font-size:14px}
+@media(hover:hover) and (min-width:641px){.tch{display:none}}@media(hover:none),(max-width:640px){.tip{display:none}}
+#lk{flex:1 0 100%;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--mk);border-radius:8px;padding:6px 6px 6px 12px}#lk button{flex:none}.lkg .s p{cursor:copy}.lkg .s:not(.on):hover{background:var(--soft)}
+.cl{position:relative}.grip{position:absolute;left:0;top:10px;width:22px;height:28px;min-height:0;padding:0;border:0;background:none;color:var(--mut);opacity:0;cursor:grab;touch-action:none;display:grid;place-items:center}.grip svg{width:10px;height:16px}.top .grip{left:-20px;top:11px}.cl:hover>.grip,.top:hover .grip,.grip:focus-visible{opacity:.8}.grip:hover{color:var(--g);opacity:1}
+@media(hover:none){.grip{opacity:.55}#list{padding-left:24px!important}.top .grip{left:-24px}}
+.pull{background:var(--mk)!important}#seg p::selection,#seg p *::selection{background:var(--mk);color:inherit}
+.drag,.drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.src{opacity:.4}.into{background:var(--mk)!important}
+#dl{position:fixed;height:3px;border-radius:2px;background:var(--gfill);z-index:15;pointer-events:none}#dg{position:fixed;left:0;top:0;z-index:16;pointer-events:none;background:var(--card);border:1px solid var(--gfill);border-radius:8px;padding:5px 12px;font-size:15px;box-shadow:0 8px 24px #343a3e33;white-space:nowrap}
+#ud{position:fixed;left:20px;bottom:20px;z-index:20;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--on);border-radius:8px;padding:7px 8px 7px 16px;font-size:15px;box-shadow:0 8px 24px #343a3e40;max-width:calc(100vw - 40px)}#ud button{background:none;border:0;color:var(--mk);font-weight:650;flex:none}
+.ic{position:relative;padding:0;width:38px;display:grid;place-items:center;flex:none}.ic svg{width:19px;height:19px}.ic[aria-pressed=true] path{fill:var(--gfill)}
+[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);right:0;background:var(--ink);color:var(--on);font-size:14px;font-weight:500;line-height:1.4;border-radius:6px;padding:5px 10px;white-space:nowrap;pointer-events:none;visibility:hidden;z-index:5}[data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip]:has(:focus-visible)::after{visibility:visible}@media(hover:none){[data-tip]::after{display:none}}
+.tabs{display:none}
+#ask{width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:30px 26px 26px;border:0;border-radius:14px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 18px 60px #22211d40}#ask::backdrop{background:#22211d73}#ask p{margin:4px 24px 20px;font-size:18px;font-weight:650;line-height:1.5}#ask .file{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--g);border-color:var(--g);color:var(--on);font-weight:600;position:relative}#ask .file:focus-within{outline-offset:2px}#ask .x{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center}#ask .x:hover{color:var(--ink)}#ask .x svg{width:20px;height:20px}
+#bt{position:absolute;right:0;top:calc(100% + 8px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);border:1px solid var(--gfill);border-radius:99px;padding:6px 16px;min-height:0;font-size:15px;box-shadow:0 4px 16px #343a3e26}#bt b{color:var(--g);margin-right:6px}.blk{margin:30px 0 0;padding:0 0 8px 24px;font-size:20px;line-height:1.4;border-bottom:2px solid var(--gfill)}.top.con{font-size:20px;border-bottom:2px solid var(--gfill)}.lab .say{font-weight:650}.sb{justify-content:flex-end}.sb{height:55px}.sb:has(#lk:not([hidden])){height:auto}#cw,#dw{position:relative;flex:none;z-index:21}#look{position:relative}#copy[aria-expanded=true]::after,#down[aria-expanded=true]::after{display:none}.said::after{visibility:visible}#cm,#dm{position:absolute;top:calc(100% + 6px);right:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;box-shadow:0 8px 24px #343a3e26;display:grid}#cm{width:190px}#dm{width:334px;white-space:nowrap;grid-template-columns:auto 1fr auto;gap:2px;align-items:center}#dm b{padding:0 6px 0 10px;font-weight:600}#dm small{grid-column:1/-1;white-space:normal;font-size:13px;line-height:1.4;color:var(--mut);padding:5px 10px 6px}#cm[hidden],#dm[hidden]{display:none}#cm button,#dm button{border:0;text-align:left;display:flex;justify-content:space-between;gap:10px}#cm button::after,#dm button::after{content:attr(data-n);color:var(--mut)}#cm button:hover:enabled,#dm button:hover:enabled{background:var(--soft)}#cm button:disabled,#dm button:disabled{opacity:.45;cursor:default}@media(max-width:640px){#cm,#dm{right:auto;left:0}#dm{left:-46px}}#dg::before{content:attr(data-do);font-weight:700;color:var(--g)}#gm{position:fixed;z-index:60;width:132px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;box-shadow:0 8px 24px #343a3e26;display:grid}#gm[hidden]{display:none}#gm button{border:0;text-align:left;display:flex;gap:10px}#gm button::before{content:attr(data-m);width:16px;text-align:center;color:var(--mut)}#gm button:hover{background:var(--soft)}#gm button[aria-pressed=true]{background:var(--gbg)}.grip[aria-expanded=true]{opacity:1!important;color:var(--g)}#rs{margin-right:auto;color:var(--mut)}.top{box-shadow:-24px 0 var(--bg)}.cl{--p:24px;--d:24px;padding-left:calc(var(--p) + min(var(--l,0)*var(--d),45%))!important}.cl[data-l]::before{content:'';position:absolute;left:calc(var(--p) + min(var(--l)*var(--d),45%) - 14px);top:21px;width:5px;height:5px;border-radius:50%;background:var(--mut);opacity:.7}.cl[data-n]{padding-left:calc(var(--p) + min(var(--l,0)*var(--d),45%) + 24px)!important}.cl[data-n]::before{content:attr(data-n)'.';position:absolute;left:calc(var(--p) + min(var(--l,0)*var(--d),45%));top:11px;width:auto;height:auto;border-radius:0;background:none;opacity:1;color:var(--mut);font-variant-numeric:tabular-nums}@media(hover:none){.cl{--p:26px;--d:18px}}.cl.on .h:focus-visible{outline:none}.rp{position:absolute;left:0;top:11px;width:22px;height:26px;min-height:0;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;opacity:0}.rp svg{width:17px;height:17px}.cl>.grip{left:-20px}.cl:hover>.rp,.top:hover>.rp,.rp.me{opacity:1}.rp:hover,.rp.me{color:var(--g)}.top{padding-left:24px}.top .rp{top:12px}.rd .say,.top.rd>span:first-of-type{color:var(--g)}
+@media(hover:none){.cl>.grip{left:-24px}.rp{width:26px;height:34px;top:7px}.cl.on>.rp{opacity:1}.top{padding-left:26px}.top>.rp{opacity:.55;top:7px}.top>.rp.me{opacity:1}}
+@media(max-width:1000px){header{padding:10px 14px 10px 34px}#tx{padding:0 10px 40vh 8px}main{grid-template-columns:minmax(0,1fr) 54px 46px minmax(0,1fr)}.s{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:640px){header{padding-left:14px}#list{padding-left:24px}.bar.lb{margin-left:24px}#pb{flex-wrap:wrap;padding:8px 14px;gap:8px}#sk{order:5;flex:1 0 100%}.tabs{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}.tabs button{flex:1;min-height:44px}main{grid-template-columns:minmax(0,1fr) 40px 44px}#tx{display:none;grid-column:1}main.tx{grid-template-columns:minmax(0,1fr) 44px}main.tx #lw,main.tx #links{display:none}main.tx #tx{display:block;order:-1}.tools{margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="hd" id="hd"><h1 id="tt">__TITLE__</h1><div id="pe"></div></div>
+<div class="tools"><div id="cw"><button id="copy" class="ic" aria-label="Copy minutes" data-tip="Copy minutes" aria-expanded="false" aria-controls="cm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.5 2.5 0 0 0 13 3.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><div id="cm" role="group" aria-label="What to copy" hidden><button data-w="all">All</button><button data-w="ok">Checked only</button></div></div><div id="dw"><button id="down" class="ic" aria-label="Download minutes" data-tip="Download minutes" aria-expanded="false" aria-controls="dm"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.8L12 15.3l4.5-4.5M4.5 19.5h15"/></svg></button><div id="dm" role="group" aria-label="What to download" hidden><b>Markdown</b><button data-f="md" data-w="all" aria-label="Markdown, all">All</button><button data-f="md" data-w="ok" aria-label="Markdown, checked only">Checked only</button><b>PDF</b><button data-f="pdf" data-w="all" aria-label="PDF, all">All</button><button data-f="pdf" data-w="ok" aria-label="PDF, checked only">Checked only</button><small>For PDF, choose “Save as PDF” in the print window.</small></div></div><label class="file ic" id="fl" data-tip="Load recording"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4M8 6.5v11M12 3.5v17M16 7.5v9M20 10v4"/></svg><input type="file" id="aud" aria-label="Load recording" accept="audio/*,video/*"></label><div id="sp"><button id="sb" data-tip="Speed for both the recording and reading aloud" aria-label="Speed 1×" aria-expanded="false" aria-controls="sm">1×</button><div id="sm" hidden></div></div><button id="look" class="ic" data-tip="Colors" aria-label="Colors"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-.9 2-1.9 0-1.3-1-1.6-1-2.7 0-.9.7-1.5 1.7-1.5h2.3a3.5 3.5 0 0 0 3.5-3.5C20.5 6.7 16.7 3.5 12 3.5z"/><path d="M7.8 12.5h.01M9.3 8.3h.01M13.7 7.3h.01M17 10h.01" stroke-width="2.6"/></svg></button><div id="kp"><button id="kb" class="ic" data-tip="Keyboard shortcuts (Shift ?)" aria-label="Keyboard shortcuts" aria-expanded="false" aria-controls="kl"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6.5 9.5h.01M10.2 9.5h.01M13.9 9.5h.01M17.5 9.5h.01M6.5 14.5h.01M17.5 14.5h.01M10 14.5h4"/></svg></button><div id="kl" role="group" aria-label="Keyboard shortcuts" hidden></div></div></div></header>
+<dialog id="ask" aria-labelledby="askt"><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><p id="askt">Load the recording to play it</p><label class="file">Load recording<input type="file" id="aud2" autofocus accept="audio/*,video/*"></label></dialog>
+<div id="pb" hidden><button id="pp"></button><button id="tm"></button><input id="sk" type="range" min="0" max="1" step="1" value="0" aria-label="Playback position"><audio id="player"></audio></div>
+<div class="tabs"><button id="t1" aria-pressed="true">Summary</button><button id="t2" aria-pressed="false">Transcript</button></div>
+<main id="m"><section id="lw" aria-label="Summary"><div class="bar lb"><span id="rs" role="status"></span><span id="prog" role="status"></span><button id="fF" aria-pressed="false" title="Show only points to confirm"></button></div><div id="list"></div></section><svg id="links" aria-hidden="true"></svg><svg id="map" role="img" aria-label="Meeting timeline. Click or drag to move the transcript and recording"></svg>
+<section id="tx" aria-label="Transcript"><div class="bar sb"><input id="find" type="search" placeholder="Search transcript" aria-label="Search transcript" hidden><button id="fs" class="ic" aria-label="Search transcript" data-tip="Search transcript"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button id="fU" class="ic" aria-pressed="false" aria-label="Only what the summary left out" data-tip="Only what the summary left out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="lk" hidden><span>Click a sentence to add it as a source, click again to remove it. To use only some words, select them first.</span><button id="lo">Done</button></div><button id="bt" hidden></button></div><div id="seg"></div></section></main>
+<div id="dl" hidden></div><div id="dg" hidden></div><div id="gm" role="group" aria-label="List style" hidden><button data-m="•" data-n="0">Bullet</button><button data-m="1." data-n="1">Number</button></div>
+<div id="ud" role="status" hidden><span id="um"></span><button id="ub">Undo</button></div>
+<script>{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=D.seg.map(a=>({id:a[0],t:a[1],ap:a[2],w:a[3],x:a[4],tw:a[5],cov:a[6],p:a[7]})),by={};S.forEach(s=>by[s.id]=s);
+const T=t=>{const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
+/* The interface is in English; content (summary, transcript, copied minutes) stays in its own language */
+const CX=D.top.map(t=>t.topic+t.claims.map(c=>c.x).join('')).join(''),CL=/[\u3040-\u30ff]/.test(CX)?'ja':/[\u4e00-\u9fff]/.test(CX)?'zh-Hant':'en';for(const i of['hd','list','seg','dg','um'])$(i).lang=CL;
+const tl=s=>D.timed?(s.ap?'~':'')+T(s.t):'#'+s.id;
+/* The user's edits to points and topics live in the browser, one copy per version of the content, so they never overwrite each other */
+const KEY=D.key,SIG=(s=>{let h=0;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return s.length+'.'+h})(JSON.stringify(D.top,(k,v)=>k==='l'?undefined:v)),DOC=KEY+':doc:'+SIG;
+/* Sources always go by time, and by position within the same sentence */
+const byTime=([a,p],[b,q])=>by[a].t-by[b].t||a-b||by[a].x.indexOf(p)-by[b].x.indexOf(q);
+/* Three blocks: conclusion (t.b='c', always first), actions ('a') and summary (no b). When D.blk is false there is only a summary, with no block titles */
+const LB={ja:{c:'結論',a:'アクション',s:'要約'},'zh-Hant':{c:'結論',a:'行動',s:'摘要'},en:{c:'Conclusion',a:'Actions',s:'Summary'}}[CL];
+D.top.forEach((t,i)=>{t.id='t'+i;if(t.b==='c')t.topic=LB.c});const ORIG={};D.top.forEach(t=>t.claims.forEach(c=>ORIG[c.id]=JSON.stringify(c.c.sort(byTime))));/* Sub-points: claims is a flat list in order and l is the level (0 or missing = main point). Everything below a point that is deeper than it belongs to it */
+const lv=c=>c.l||0,span=(a,k)=>{let n=1;while(a[k+n]&&lv(a[k+n])>lv(a[k]))n++;return n},level=(c,l)=>{if(l>0)c.l=l;else delete c.l},norm=a=>{let p=-1;for(const c of a){level(c,Math.min(lv(c),p+1));p=lv(c)}};
+/* Versions saved before levels existed: add this build's level when the same main point still comes before it */
+{const up={};D.top.forEach(t=>{norm(t.claims);const s=[];t.claims.forEach(c=>{s.length=lv(c);up[c.id]=s.at(-1);s.push(c.id)})});try{const o=JSON.parse(localStorage.getItem(DOC));if(o){D.top=o.top;if(!o.v)D.top.forEach(t=>t.claims.forEach((c,i)=>{const j=up[c.id]?t.claims.findIndex(p=>p.id===up[c.id]):-1;if(j>=0&&j<i&&j+span(t.claims,j)===i)level(c,lv(t.claims[j])+1)}))}}catch(e){}}
+/* labs: points with sub-points but no source of their own, such as an owner's name. They only group, so there is nothing to check */
+/* Each point chooses its own marker: c.n means 1 2 3, otherwise a bullet. Numbers run on only while they are adjacent; after a bullet they start at 1 again */
+const nums=a=>{const w=[];return a.map(c=>{const l=lv(c);w.length=l+1;return w[l]=c.n?(w[l]||0)+1:0})};let nos=new Map();
+let C=[],back={},labs=new Set();const index=()=>{C=[];nos=new Map();back={};labs=new Set();D.top.forEach((t,i)=>{norm(t.claims);const no=nums(t.claims);t.claims.forEach((c,k)=>{c.ti=i;if(t.b!=='c'&&no[k])nos.set(c,no[k]);C.push(c);if(!c.c.length&&!c.f&&t.claims[k+1]&&lv(t.claims[k+1])>lv(c))labs.add(c);c.c.sort(byTime).forEach(([s])=>{(back[s]=back[s]||[]).includes(c)||back[s].push(c)})})});const tw=new Set(S.filter(s=>back[s.id]).map(s=>s.tw));S.forEach(s=>s.cov=!!(back[s.id]||back[s.tw]||tw.has(s.id)))};index();
+const store=()=>{try{localStorage.setItem(DOC,JSON.stringify({top:D.top,v:2}))}catch(e){}},keep=()=>{index();store();commit()};let nid=0;const uid=()=>'u'+Date.now().toString(36)+(nid++),fresh=t=>({id:uid(),x:'',c:[],me:1,...(t.claims.findLast(c=>!lv(c))?.n?{n:1}:{})});
+let V={};try{V=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+for(const k in V){const v=V[k];if(v?.fix&&v.k===undefined)V[k]=v.ok?'ok':{fix:v.fix,k:1}}
+const fix=c=>V[c.id]?.fix,done=c=>V[c.id]==='ok'||!!V[c.id]?.k,say=c=>fix(c)||c.x;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
+/* One undo step per action, Ctrl+Z to undo and Ctrl+Shift+Z to redo. Typing, and a new point that is still empty, are not steps */
+let ed=false,ren=null;const state=()=>JSON.stringify([D.top,V]);let cur=state(),past=[],next=[];
+const commit=()=>{if(ed||ren||C.some(c=>c.me&&!c.x.trim()&&!c.c.length))return;const s=state();if(s===cur)return;past.push(cur);if(past.length>100)past.shift();next=[];cur=s;$('ud').hidden=true};
+const changed=c=>!c.me&&(!!fix(c)||JSON.stringify(c.c)!==ORIG[c.id]);
+const badge=c=>(!done(c)&&c.f?'<span class="dot" role="img" aria-label="To confirm"></span>':'')+(changed(c)?'<button class="rst" data-rst="1" aria-label="Restore original" title="Restore original"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+(labs.has(c)?'':`<button class="ck" role="checkbox" data-ok="1" aria-checked="${done(c)}" aria-label="Looks right" title="Looks right (/)"></button>`),bk=c=>[done(c),changed(c),labs.has(c)].join();
+const prog=()=>{$('prog').textContent=`Checked ${C.filter(c=>done(c)&&!labs.has(c)).length} / ${C.length-labs.size}`;$('fF').textContent=`To confirm (${C.filter(c=>c.f&&!done(c)).length})`};
+let rk=null,fast=false,rd=null,ts=null,open=new Set(D.blk?D.top.filter(t=>t.b).map(t=>t.id):[D.top[0]?.id]),link=false,qs=false,sel=null,qi=0,flag=false,unc=false,find='';
+
+function list(){
+  const shown=C.filter(c=>!flag||c.f);
+  prog();$('fF').setAttribute('aria-pressed',flag);
+  const sec=(t,i)=>{const cs=shown.filter(c=>c.ti===i);if(!cs.length&&flag)return'';const o=flag||open.has(t.id);
+   return `<div id="sec${i}">${head(t,i,o)}`+(o?cs.map(card).join('')+(flag?'':`<button class="add" data-add="${i}">+ New point</button>`):'')+'</div>'},plus=b=>flag?'':`<button class="add new" data-newtop="${b}">+ New topic</button>`;
+  $('list').innerHTML=D.blk?['c','a','s'].map(b=>{const h=D.top.map((t,i)=>(t.b||'s')===b?sec(t,i):'').join('');return b==='c'?h:h||!flag?`<h2 class="blk" id="blk${b}">${LB[b]}</h2>${h}${plus(b)}`:''}).join(''):D.top.map(sec).join('')+plus('s');
+  const x=$('tn');if(x&&document.activeElement!==x){x.focus();x.select()}
+  reading()
+}
+const DOTS='<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2.5 3h.01M7.5 3h.01M2.5 8h.01M7.5 8h.01M2.5 13h.01M7.5 13h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const grip=(k,i)=>flag?'':`<button class="grip" data-grip="${k}" data-gi="${i}" title="Drag to move, click for list style" aria-label="${k==='c'?'Drag to reorder, to the right to nest, or onto another point to merge. Or use the arrow keys. Click for list style':'Drag to reorder, or use the up and down arrows. Click for list style'}">${DOTS}</button>`;
+/* Reading aloud uses a speaker, not a triangle: a triangle looks like expand and collapse */
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.5L12 19V5L6.5 9.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 8.8a4.6 4.6 0 0 1 0 6.4M19 5.8a8.8 8.8 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
+const rp=k=>`<button class="rp" tabindex="-1" data-read="${k}" aria-label="Read aloud from here" title="Read aloud from here">${PLAY}</button>`;
+const head=(t,i,o)=>ren===t.id?`<div class="top" id="top${i}" aria-expanded="${o}"><input id="tn" value="${E(t.topic)}" placeholder="Topic" aria-label="Topic"></div>`:
+  `<div class="top${t.b==='c'?' con':''}${ts===t.id?' on':''}" role="button" tabindex="0" id="top${i}" data-top="${i}" aria-expanded="${o}"${ts===t.id&&t.b!=='c'?' title="Double-click or Enter to rename, Delete to remove"':''}>${t.b==='c'?'':grip('t',i)}${rp('t:'+t.id)}<span>${E(t.topic)}</span><i aria-hidden="true">›</i>${t.b==='c'?'':`<span class="ed tch"><button data-ren="${i}">Rename</button><button data-deltop="${i}">Delete</button></span>`}</div>`;
+const BLANK='New point';
+const hh=(c,on)=>`<div class="h" role="button" tabindex="0" aria-expanded="${on}"${on?' title="Double-click or Enter to edit, Delete to remove"':''}><span class="say${say(c).trim()?'':' nil'}">${E(say(c).trim()?say(c):BLANK)}</span></div>`;
+function card(c){const on=c===sel;
+  return `<article class="cl${on?' on':''}${labs.has(c)?' lab':''}" id="c${c.id}" data-c="${c.id}"${lv(c)&&!flag?` data-l="${lv(c)}" style="--l:${lv(c)}"`:''}${nos.has(c)?` data-n="${nos.get(c)}"`:''}>${grip('c',c.id)}${rp('c:'+c.id)}${on&&ed?`<textarea id="fx" rows="1" aria-label="Point" placeholder="Write the point">${E(say(c))}</textarea>`:hh(c,on)}<span class="bd" data-k="${bk(c)}">${badge(c)}</span>`+
+  (on?`<div class="ev">${c.c.map(([i,q],n)=>`<div role="button" tabindex="0" class="q${qs&&n===qi?' cur':''}" title="Delete to remove this source" data-q="${n}"><span class="t">${tl(by[i])}</span><span>“${E(q)}”</span>${link?`<button class="x" data-x="${n}" aria-label="Remove this source">Remove</button>`:''}</div>`).join('')}${c.c.length?'':'<p class="tip">Drag a sentence here from the right to add a source, or leave it without one.</p>'}${c.f?`<p class="warn">${E(c.f)}</p>`:''}<div class="act tch"><button class="tch" data-fix="1">Edit</button><button class="tch" data-link="1" aria-pressed="${link}">${link?'Done':c.c.length?'Change sources':'Add source'}</button><button class="tch" data-del="1">Delete</button></div></div>`:'')+'</article>'}
+
+function segs(){
+  const cur=new Map();if(sel)sel.c.forEach(([i,q])=>cur.set(i,[...(cur.get(i)||[]),q]));
+  const tw=new Set(sel?sel.c.map(([i])=>by[i].tw).filter(i=>i&&!cur.has(i)):[]);
+  let pa=null,h='';const f=find.toLowerCase();
+  for(const s of S){if(unc&&s.cov)continue;if(f&&!s.x.toLowerCase().includes(f))continue;
+    if(s.ap&&!pa&&!f&&D.est.length)h+=`<div class="gap">From ${T(s.t)}, the export put a long stretch under one timestamp, so times here are estimated from text length.</div>`;pa=s.ap;
+    let x=E(s.x);for(const q of cur.get(s.id)||[])x=x.replace(E(q),m=>`<mark>${m}</mark>`);
+    const b=back[s.id];
+    h+=`<div class="s${b?' c':''}${cur.has(s.id)?' on':''}${tw.has(s.id)?' tw':''}" id="s${s.id}" data-s="${s.id}">${D.timed?`<button class="t" data-play="${s.t}" title="Play from here">${tl(s)}</button>`:`<span class="t">${tl(s)}</span>`}<p>${D.names&&s.w!=='?'?`<b class="who">${E(s.w)}</b> `:''}${x}</p></div>`}
+  $('seg').innerHTML=h||'<p class="none">No matching sentences.</p>';rows=null;lit();
+}
+const mid=(el,box)=>{const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return a.top-b.top};
+/* Convert between transcript scroll position and meeting time, in proportion between sentences, so the frame on the timeline moves smoothly */
+let rows=null;const lay=()=>{if(!rows){let m=0;rows=[...$('seg').querySelectorAll('.s')].map(e=>({y:e.offsetTop,t:m=Math.max(m,by[e.dataset.s].t)}));if(rows.length){const e=$('seg').lastElementChild;rows.push({y:e.offsetTop+e.offsetHeight,t:Math.max(m,D.end)})}}return rows};
+const conv=(v,a,b)=>{const l=lay();if(!l.length)return null;let i=0,j=l.length-1;if(v<=l[0][a])return l[0][b];if(v>=l[j][a])return l[j][b];while(j-i>1){const k=i+j>>1;l[k][a]<=v?i=k:j=k}return l[i][b]+(l[j][b]-l[i][b])*(v-l[i][a])/(l[j][a]-l[i][a]||1)};
+const timeAt=y=>conv(y,'y','t'),posOf=t=>conv(t,'t','y');
+function goto(id,smooth){const e=$('s'+id);if(!e)return;const b=$('tx');b.scrollTop+=mid(e,b)-b.clientHeight*.3;draw()}
+const P=14,Y=(t,h)=>P+t/D.end*(h-2*P);
+function draw(){lines();rail()}
+function lines(){
+  const L=$('links'),M=$('map'),w=L.clientWidth,h=M.clientHeight,mw=M.clientWidth;if(!h)return;
+  if(w){let faint='',bold='';const box=L.getBoundingClientRect(),lo=$('list').getBoundingClientRect().top-box.top;
+    const line=(y,t,c)=>{const y2=Y(t,h);return `<path d="M0 ${y.toFixed(1)}C${w*.5} ${y.toFixed(1)} ${w*.5} ${y2.toFixed(1)} ${w} ${y2.toFixed(1)}" fill="none" ${c}/>`};let hit='';const zone=(y,t,c,k)=>hit+=line(y,t,`class="hit" data-l="${c.id}" data-k="${k}"`);
+    const at=e=>{const r=e.getBoundingClientRect();return[r.top-box.top,r.bottom-box.top]};
+    D.top.forEach((t,i)=>{const e=$('top'+i);if(!e)return;const ex=e.getAttribute('aria-expanded')==='true';
+      t.claims.forEach(c=>{if(flag&&!c.f)return;const n=ex?$('c'+c.id):e;if(!n)return;const[a,b]=at(n);if(b<lo||a>h)return;
+        if(c===sel&&ex){const ql=n.querySelectorAll('.q');c.c.forEach(([s],k)=>{const[u,v]=at(ql[k]);const y=Math.max(lo+4,Math.min(h-4,(u+v)/2));bold+=line(y,by[s].t,`stroke="var(--gfill)" stroke-width="${qs&&k===qi?4:2}"`)+`<circle cx="3" cy="${y}" r="4" fill="var(--gfill)"/>`;zone(y,by[s].t,c,k)})}
+        else{const y=Math.max(lo+4,Math.min(h-4,(a+Math.min(b,a+50))/2));c.c.forEach(([s],k)=>{zone(y,by[s].t,c,k);faint+=line(y,by[s].t,`stroke="${c.f?'var(--p)':'var(--mut)'}" stroke-width="1" opacity=".38"`)})}})});
+    L.setAttribute('viewBox',`0 0 ${w} ${h}`);L.innerHTML=faint+bold+hit}
+}
+function rail(){const M=$('map'),h=M.clientHeight,mw=M.clientWidth;if(!h)return;
+  let g=`<defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="var(--mut)" stroke-width="1.5" opacity=".45"/></pattern></defs><rect x="0" y="${P}" width="16" height="${h-2*P}" fill="var(--soft)"/>`;
+  D.est.forEach(([a,b])=>g+=`<rect x="0" y="${Y(a,h)}" width="16" height="${Y(b,h)-Y(a,h)}" fill="url(#hx)"/>`);
+  for(const i in back)g+=`<rect x="0" y="${Y(by[i].t,h)-1}" width="16" height="2" fill="var(--ink)" opacity=".6"/>`;
+  if(sel)sel.c.forEach(([i],k)=>g+=`<rect x="0" y="${Y(by[i].t,h)-3}" width="${qs&&k===qi?22:18}" height="6" fill="var(--gfill)"/>`);
+  const u=D.timed?60:1,st=[1,2,5,10,15,20,30,50,100,200,500,1000].find(x=>D.end/u/x<=8)||5000;for(let m=0;m*u<=D.end;m+=st)g+=`<text x="${mw-2}" y="${Y(m*u,h)+4}" text-anchor="end" font-size="13" fill="var(--mut)">${m}</text>`;
+  const b=$('tx'),bh=b.clientHeight,a=bh?timeAt(b.scrollTop+56):null;
+  if(a!==null){const y=Y(a,h),z=Math.max(y+8,Y(timeAt(b.scrollTop+bh),h));g+=`<rect x="1" y="${(y-2).toFixed(1)}" width="${mw-3}" height="${(z-y+4).toFixed(1)}" fill="${rd?'var(--mk)':'none'}" fill-opacity=".45" stroke="var(--ink)" stroke-width="1.5" rx="3"/>`}
+  M.setAttribute('viewBox',`0 0 ${mw} ${h}`);M.innerHTML=g;
+}
+let rf2=0;const railLater=()=>{if(!rf2)rf2=requestAnimationFrame(()=>{rf2=0;rail()})};
+let raf=0;const later=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+/* Up and Down: go to the previous or next point, skipping topics and opening closed ones. While choosing sources they scroll the transcript instead */
+function step(down){if(link){$('tx').scrollTop+=down?80:-80;return}const L=C.filter(c=>!flag||c.f),b=$('list'),at=sel?C.indexOf(sel):ts?C.findIndex(c=>c.ti>=D.top.findIndex(t=>t.id===ts))-.5:null;
+  let c;if(at===null){const e=[...b.querySelectorAll('.cl')].find(e=>mid(e,b)>=50);c=L.find(c=>'c'+c.id===e?.id)||L[0]}else c=down?L.find(c=>C.indexOf(c)>at):L.findLast(c=>C.indexOf(c)<at);
+  if(!c)return;pick(c);show(down?1:-1);draw();cue='c:'+c.id;$('c'+c.id).querySelector('.h').focus({preventScroll:true})}
+/* Scroll the selected point into view. With Up and Down (go = -1 or 1), show one more point in that direction, so it is clear there is more */
+function show(go=0){const b=$('list'),e=sel&&$('c'+sel.id);if(!e)return;const a=mid(e,b),z=a+e.offsetHeight,H=b.clientHeight-16,L=go?[...b.querySelectorAll('.cl,.top[aria-expanded=false]')]:[],n=L[L.indexOf(e)+go],lo=go<0&&n?mid(n,b):a,hi=go>0&&n?mid(n,b)+n.offsetHeight:z;
+  if(lo<54)b.scrollTop+=Math.max(lo-60,Math.min(a-60,z-H));else if(hi>H)b.scrollTop+=Math.min(a-60,hi-H)}
+/* A new point with no text and no source is removed on leaving it */
+const prune=c=>{const o=sel;if(!o||o===c||!o.me||o.x.trim()||o.c.length)return;const l=D.top[o.ti].claims,k=l.indexOf(o);if(k>=0){l.splice(k,1);keep()}};
+const linking=o=>{link=o;$('lk').hidden=!o;$('seg').classList.toggle('lkg',o)};
+const unf=()=>{$('fU').setAttribute('aria-pressed',unc);$('fU').dataset.tip=unc?'Showing only what the summary left out. Click to show all':'Only what the summary left out'};
+function pick(c,n=0,s=false){prune(c);qs=s;ts=null;if(c!==sel)linking(false);sel=c;qi=n;if(c)open.add(D.top[c.ti].id);/* Opening a point while the recording plays leaves the transcript alone: what is playing may be the very thing to drag over. Only clicking a source or a line goes there */
+  const p=$('player'),go=c&&c.c[n]&&(s||!p.src||p.paused),b=$('tx'),y=b.scrollTop;if(go){leave();if(unc||find)filter(false,'')}list();segs();if(!go)b.scrollTop=y;show();if(go){goto(c.c[n][0]);nearby()}draw()}
+/* When the view jumps away from a place the user scrolled to, clicked or searched for (mine), keep a button that goes back */
+let mine=false,gone=null;const filter=(u,f)=>{unc=u;find=f;$('find').value=f;seek(!!f);unf()},off=id=>{const e=$('s'+id);return e?mid(e,$('tx')):null},
+ inside=id=>{const a=off(id),b=$('tx');return a!==null&&a>=40&&a<b.clientHeight-20},forget=()=>{gone=null;$('bt').hidden=true},nearby=()=>{if(gone&&inside(gone.id))forget()};
+function leave(){const b=$('tx');if(!mine||!b.clientHeight)return;mine=false;const e=now&&inside(now)?$('s'+now):[...$('seg').querySelectorAll('.s')].find(e=>mid(e,b)>=b.clientHeight*.25);if(!e)return;const s=by[e.dataset.s];
+  gone={id:s.id,y:mid(e,b),unc,find};$('bt').innerHTML=`<b>↩ ${D.timed?tl(s):''}</b>${E(short(s.x))}`;$('bt').title='Back to where you were';$('bt').hidden=false}
+$('bt').onclick=()=>{const g=gone;if(!g)return;forget();filter(g.unc,g.find);segs();const a=off(g.id);if(a!==null)$('tx').scrollTop+=a-g.y;mine=true;draw()};
+for(const k of['wheel','touchmove','pointerdown'])$('tx').addEventListener(k,e=>{if(e.target.closest('#bt'))return;mine=true;if(k==='pointerdown')forget()},{passive:true});
+$('map').addEventListener('pointerdown',()=>{mine=true;forget()});
+let pin=null,now=null;
+const lit=()=>{for(const e of $('seg').querySelectorAll('.now'))e.classList.remove('now');if(now)$('s'+now)?.classList.add('now')};
+/* Which sentence is playing: the one just clicked wins, until playback reaches a later one */
+const track=()=>{const p=$('player');if(!D.timed||!p.src)return;const t=p.currentTime+.05;let a=null;for(const s of S)if(s.p<=t&&(!a||s.p>=a.p))a=s;if(pin){if(a&&(a.p>pin.p||a.p<pin.p))pin=a.p>pin.p?null:pin;if(pin)a=pin}if(a?.id!==now){now=a?.id;lit()}};
+/* Playing before a recording is loaded opens a dialog, then starts from the sentence that was clicked. Once dismissed, clicking a sentence only reads or selects it; clicking a time asks again */
+/* cue: the point or topic clicked while nothing was playing. The next Space reads from there; pausing or playing something else clears it */
+let want=null,no=false,cue=null;function play(s,hard){cue=null;const p=$('player');if(!D.timed)return;if(!p.src){if(no&&!hard)return;want=s;if(!$('ask').open)$('ask').showModal();return}pin=s;p.currentTime=s.p;now=s.id;lit();p.play().catch(()=>{})}
+/* Text on the left can be selected and copied: a selection is not a click, and repeated clicks to select do not collapse */
+let ct=0;$('list').addEventListener('keydown',e=>{const b=!e.target.closest('button,input,textarea')&&e.target.closest('[role=button]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(e.repeat)return;if(e.key==='Enter'&&b.dataset.top)rename(+b.dataset.top);else if(e.key==='Enter'&&sel&&b.matches('#c'+sel.id+' .h'))startEdit();else b.click()}});
+/* Double-click to edit. The first click may expand or collapse and move the layout, so remember what it landed on */
+let hit1=null;const aimed=e=>{if(e.target.closest('button,input,textarea,.ev'))return null;const t=e.target.closest('.top[data-top]'),c=e.target.closest('.cl');if(t){const id=D.top[t.dataset.top].id;return{t:id,was:open.has(id)}}return c?{c:c.dataset.c}:null};
+function twice(){const h=hit1;hit1=null;getSelection().removeAllRanges();if(h.t){const i=D.top.findIndex(t=>t.id===h.t);if(i<0)return;h.was?open.add(h.t):open.delete(h.t);ts=h.t;rename(i);return}
+  const c=C.find(c=>c.id==h.c);if(!c)return;if(c!==sel)pick(c);startEdit()}
+$('list').addEventListener('mousedown',e=>{if(e.detail>1&&hit1&&!e.target.closest('input,textarea'))e.preventDefault()});
+$('list').onmousedown=e=>{if(e.target.closest('.rp'))e.preventDefault()};
+$('list').onclick=e=>{const G=e.target.closest('[data-grip]');if(G&&!moved){style(G,!e.detail);return}const R=e.target.closest('.rp');if(R){hit1=null;if(!moved)R.classList.contains('me')?talk():readAt(R.dataset.read);return}clearTimeout(ct);if(!moved&&e.detail===2&&hit1){twice();return}hit1=e.detail===1&&!moved&&!String(getSelection())?aimed(e):null;if(e.target.id==='tn'||moved||e.target.closest('[data-grip]'))return;if(!e.target.closest('button,textarea')&&String(getSelection()))return;if(edit(e.target))return;const t=e.target.closest('[data-top]');if(t){const i=+t.dataset.top,b=$('list');if(sel)stay(()=>pick(null));ts=D.top[i].id;cue='t:'+ts;const y=Math.max(0,mid($('top'+i),b));{const d=D.top[i].id;open.has(d)?open.delete(d):open.add(d)}list();b.scrollTop+=mid($('sec'+i),b)-y;$('top'+i).focus({preventScroll:true});draw();return}
+  const a=e.target.closest('.cl');if(!a)return;const c=C.find(c=>c.id==a.dataset.c),q=e.target.closest('[data-q]');if(e.target.id==='fx')return;
+  if(q){pick(c,+q.dataset.q,true);play(by[c.c[qi][0]],e.target.closest('.t'));if(!e.detail)$('c'+c.id).querySelectorAll('.q')[qi].focus({preventScroll:true});if(matchMedia('(max-width:640px)').matches)tab(1);return}
+  if(e.target.closest('[data-ok]')){tick(c);return}if(e.target.closest('[data-rst]')){reset(c);return}
+  if(e.target.closest('[data-fix]')){startEdit();return}
+  if(!e.target.closest('button,textarea'))cue='c:'+c.id;
+  if(c!==sel){pick(c);if(!e.detail)$('c'+c.id).querySelector('.h').focus({preventScroll:true})}else if(e.target.closest('.h')&&e.detail<2){const f=()=>{if(sel!==c||String(getSelection()))return;pick(null);if(!$('hd').contains(document.activeElement))$('c'+c.id)?.querySelector('.h').focus({preventScroll:true})};e.detail?ct=setTimeout(f,260):f()}else if(qs&&!e.target.closest('button,textarea,.q')){qs=false;stay(list)}};
+/* Add, delete, rename, change sources */
+let ut=0;const undo=m=>{$('um').textContent=m;$('ud').hidden=false;clearTimeout(ut);ut=setTimeout(()=>$('ud').hidden=true,10000)};
+const stay=f=>{const b=$('list'),y=b.scrollTop;f();b.scrollTop=y;draw()};
+$('ub').onclick=()=>hop(past,next);
+const short=s=>s.length>18?s.slice(0,18)+'…':s;
+const rename=i=>{if(D.top[i].b==='c')return;ren=D.top[i].id;stay(list)};
+const deltop=i=>{const t=D.top[i];if(t.b==='c')return;stay(()=>{if(sel&&t.claims.includes(sel))pick(null);ts=null;D.top.splice(i,1);keep();list();segs()});undo(`Deleted “${short(t.topic)}”${t.claims.length?` and ${t.claims.length} point${t.claims.length>1?'s':''}`:''}`)};
+const unts=()=>{if(!ts)return;ts=null;for(const e of $('list').querySelectorAll('.top.on')){e.classList.remove('on');e.removeAttribute('title')}};
+document.addEventListener('click',e=>{const w=e.composedPath();if(!w.includes($('list'))&&!w.includes($('ud')))unts()});
+function edit(el){const g=k=>el.closest(`[data-${k}]`)?.dataset[k];let i;
+  if((i=g('add'))!==undefined){prune(null);const c=fresh(D.top[i]);D.top[i].claims.push(c);keep();pick(c);startEdit();return true}
+  if((i=g('newtop'))){pick(null);const t={id:uid(),topic:'',claims:[]};if(i==='a'){t.b='a';D.top.splice(D.top.findLastIndex(t=>t.b)+1,0,t)}else D.top.push(t);ren=t.id;open.add(t.id);keep();list();$('tn').scrollIntoView({block:'center'});draw();return true}
+  if((i=g('ren'))!==undefined){rename(+i);return true}
+  if((i=g('deltop'))!==undefined){deltop(+i);return true}
+  if(!sel)return false;const c=sel;
+  if(g('del')){const t=D.top[c.ti],m=span(t.claims,t.claims.indexOf(c))-1;stay(()=>{pick(null);const j=t.claims.indexOf(c);if(j>=0)t.claims.splice(j,m+1);keep();list();segs()});if(!c.x.trim()&&!c.c.length&&!m)return true;
+    undo(`Deleted “${short(say(c).trim()||BLANK)}”${m?` and ${m} sub-point${m>1?'s':''}`:''}`);return true}
+  if(g('link')){linking(!link);stay(list);if(matchMedia('(max-width:640px)').matches&&link)tab(1);return true}
+  if((i=g('x'))!==undefined){uncite(+i);return true}
+  return false}
+const uncite=i=>{const c=sel,q=c.c[i];if(!q)return;c.c.splice(i,1);qs=c.c.length>0;src();undo(`Removed source “${short(q[1])}”`)};
+/* Delete removes whatever is selected */
+document.addEventListener('keydown',e=>{if((e.key!=='Delete'&&e.key!=='Backspace')||e.repeat||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||dg||e.target.closest?.('input,textarea')||String(getSelection()))return;
+  const h=e.target.closest?.('.top[data-top]'),ti=h?+h.dataset.top:D.top.findIndex(t=>t.id===ts);if(ti>=0){e.preventDefault();deltop(ti);return}if(!sel)return;e.preventDefault();
+  if(qs&&sel.c[qi]){uncite(qi);return}const l=D.top[sel.ti].claims,k=l.indexOf(sel),n=l[k+span(l,k)]||l[k-1];$('c'+sel.id)?.querySelector('[data-del]').click();n&&$('c'+n.id)?.querySelector('.h').focus({preventScroll:true})});
+const src=()=>{const q=sel.c[Math.min(qi,sel.c.length-1)];keep();qi=Math.max(0,sel.c.indexOf(q));const y=$('tx').scrollTop;stay(()=>{list();segs()});$('tx').scrollTop=y;draw()};
+/* Choosing sources: click a sentence to add it and again to remove it; select a few words first to quote only those */
+function cite(r){const s=by[r.dataset.s],g=getSelection(),q=String(g).trim(),k=sel.c.findIndex(([i])=>i===s.id);
+  if(q){if(!s.x.includes(q)||!r.contains(g.anchorNode)||!r.contains(g.focusNode))return;g.removeAllRanges();if(k>=0)sel.c[k]=[s.id,q];else sel.c.push([s.id,q])}
+  else if(k>=0)sel.c.splice(k,1);else sel.c.push([s.id,s.x]);
+  if(k<0)qi=sel.c.length-1;qs=sel.c.length>0;src()}
+$('lo').onclick=()=>{linking(false);stay(list);tab(0)};
+const named=ok=>{const x=$('tn');if(!x)return;const i=D.top.findIndex(t=>t.id===ren),t=D.top[i],v=x.value.trim();ren=null;if(!t)return;if(ok&&v)t.topic=v;
+  if(!t.topic){D.top.splice(i,1);keep();stay(list);return}keep();const h=$('top'+i);h.outerHTML=head(t,i,flag||open.has(t.id));draw()};
+$('list').addEventListener('focusout',e=>{if(e.target.id==='tn'&&ren&&document.activeElement!==e.target)named(true)});
+/* Drag to reorder: points move within and between topics, and topics can be reordered too. Nothing collapses while dragging, and a topic can only go on a boundary that is in view */
+let moved=false,dg=null;
+const slots=()=>{const o=[];if(dg.t){const b=$('list').getBoundingClientRect(),h=D.top.map((_,i)=>$('sec'+i).getBoundingClientRect());h.forEach((r,i)=>{const b=D.top[i].b;if(b==='c')return;o.push({i,b,y:r.top});if(D.top[i+1]?.b!==b||!D.top[i+1])o.push({i:i+1,b,y:r.bottom})});
+    if(D.blk)for(const b of['a',undefined])if(!D.top.some(t=>t.b===b))o.push({i:b?1:D.top.length,b,y:$('blk'+(b||'s')).getBoundingClientRect().bottom});return o.filter(s=>s.y>=b.top-8&&s.y<=b.bottom)}
+  D.top.forEach((t,i)=>{const b=$('top'+i).getBoundingClientRect();if(!open.has(t.id)){o.push({i,k:t.claims.length,y:(b.top+b.bottom)/2,into:'top'+i,a:b.top,z:b.bottom});return}
+    /* k is the position once the dragged run is taken out. Dropping onto another point merges them (m). A point that only groups, such as a name, has nothing to merge, so the dropped point goes under it */
+    const A=t.claims.filter(c=>!dg.b.includes(c)),r=A.map(c=>$('c'+c.id).getBoundingClientRect());if(!r[0]){o.push({i,k:0,y:b.bottom});return}
+    r.forEach((b,k)=>{o.push({i,k,y:b.top},{i,k:k+1,y:b.bottom},{i,k:k+span(A,k),l:lv(A[k])+1,y:1e9,into:'c'+A[k].id,m:!labs.has(dg.c)&&!labs.has(A[k])&&A[k],a:b.top+b.height*.32,z:b.bottom-b.height*.32})})});return o};
+/* Dropped between two points: take the level of the neighbors, one deeper when dragged right, one shallower when dragged left. A shallower one goes after its group, so it never takes over another point's sub-points */
+function depth(s){const t=D.top[s.i],A=t.claims.filter(c=>!dg.b.includes(c)),w=Math.trunc((dg.x-dg.x0)/24),own=dg.c.ti===s.i&&t.claims.indexOf(dg.c)===s.k,p=s.k?lv(A[s.k-1]):-1,n=A[s.k]?lv(A[s.k]):0,o=lv(dg.c);
+  const base=own?o:Math.max(n,Math.min(o,Math.max(p,0))),l=Math.max(0,Math.min(base+w,p+1));let k=s.k;while(A[k]&&lv(A[k])>l)k++;const e=k!==s.k&&$('c'+A[k-1].id);return{...s,k,l,y:e?e.getBoundingClientRect().bottom:s.y}}
+function aim(){if(dg.q)return over();const L=$('list'),b=L.getBoundingClientRect(),l=slots(),y=dg.y;let s=l.find(s=>s.into&&y>=s.a&&y<=s.z)||l.reduce((a,s)=>a&&Math.abs(a.y-y)<=Math.abs(s.y-y)?a:s,null);if(s&&dg.c&&!s.into)s=depth(s);dg.s=s;
+  for(const e of L.querySelectorAll('.into'))e.classList.remove('into');if(s?.into)$(s.into).classList.add('into');$('dg').dataset.do=s?.m?'Merge: ':'';
+  const d=$('dl');if(!s){d.hidden=true;chip();return}d.hidden=!!s.into||s.y<b.top||s.y>b.bottom;const x=parseFloat(getComputedStyle(L).paddingLeft)+(dg.t?0:matchMedia('(hover:none)').matches?26+(s.l||0)*18:24+(s.l||0)*24);d.style.cssText=`left:${b.left+x}px;top:${s.y-1.5}px;width:${b.width-x}px`;
+  chip()}
+/* Dragging a source: pausing over a closed topic opens it; dropping on a point adds it there, and dropping on a topic or on "New point" starts a new one */
+let ex=0;function over(){const e=document.elementFromPoint(dg.x,dg.y),L=$('list');let n=e&&L.contains(e)?e.closest('.cl,[data-add],.top[data-top]'):null;if(n&&dg.own&&n.dataset.c===dg.own)n=null;chip();
+  if(n!==dg.n){clearTimeout(ex);for(const x of L.querySelectorAll('.into'))x.classList.remove('into');dg.n=n;const top=n?.dataset.top;
+    n?.classList.add('into');
+    if(top!==undefined&&!open.has(D.top[top].id)&&!flag)ex=setTimeout(()=>{if(!dg?.on)return;open.add(D.top[top].id);stay(list);dg.n=null;over()},500)}}
+const chip=()=>{const g=$('dg');g.style.transform=`translate(${Math.min(dg.x+14,innerWidth-g.offsetWidth-8)}px,${dg.y+10}px)`};
+function give(n,q){let c;const L=$('list'),y=n.getBoundingClientRect().top;if(n.dataset.c)c=C.find(c=>c.id==n.dataset.c);else{const t=D.top[n.dataset.add??n.dataset.top];c=fresh(t);t.claims.push(c);open.add(t.id)}
+  if(c!==sel){prune(c);linking(false);sel=c}for(const[s,x]of q){qi=c.c.findIndex(([i,y])=>i===s&&y===x);if(qi<0)qi=c.c.push([s,x])-1}qs=true;src();{const m=n.dataset.c&&$('c'+c.id);if(m)L.scrollTop+=m.getBoundingClientRect().top-y}show();draw();if(c.me&&!c.x.trim())startEdit()}
+/* A selection can span several sentences, and each becomes its own source */
+const picked=()=>{const g=getSelection(),o=[];if(!g.rangeCount||g.isCollapsed)return o;const R=g.getRangeAt(0);for(const e of $('seg').querySelectorAll('.s')){const p=e.querySelector('p');if(!R.intersectsNode(p))continue;const a=document.createRange();a.selectNodeContents(p);const w=p.querySelector('.who');if(w)a.setStartAfter(w);
+  if(R.compareBoundaryPoints(Range.START_TO_START,a)>0)a.setStart(R.startContainer,R.startOffset);if(R.compareBoundaryPoints(Range.END_TO_END,a)<0)a.setEnd(R.endContainer,R.endOffset);const q=String(a).trim(),s=by[e.dataset.s];if(q&&s.x.includes(q))o.push([s.id,q])}return o};
+/* Press on a sentence and drag left to take all of it. Moving within the transcript is ordinary text selection; it only counts as a drag past the left edge. With words already selected, only those are taken */
+$('seg').addEventListener('mousedown',e=>{if(dg?.q&&!dg.far)e.preventDefault()});
+$('seg').addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch'||link)return;const r=e.target.closest('.s');if(!r)return;let q=null;const s=by[r.dataset.s];
+  {const g=getSelection();if(g.rangeCount&&!g.isCollapsed&&[...g.getRangeAt(0).getClientRects()].some(b=>e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom))q=picked()}
+  const far=!q?.length;if(far)q=[[s.id,s.x]];dg={q,far,at:'#s'+s.id,out:()=>dg.x<$('tx').getBoundingClientRect().left,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,p:e.pointerId}});
+/* Sources on the left can be dragged too: out of their own point, to copy them to another */
+$('list').addEventListener('pointerdown',e=>{const r=e.target.closest('.q');if(!r||e.button||e.pointerType==='touch'||link||!sel||e.target.closest('button'))return;const own='c'+sel.id;
+  dg={q:[[...sel.c[r.dataset.q]]],far:true,own:String(sel.id),at:`#${own} [data-q="${r.dataset.q}"]`,out:()=>{const b=$(own).getBoundingClientRect();return dg.y<b.top||dg.y>b.bottom||dg.x<b.left||dg.x>b.right},x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,p:e.pointerId}});
+const drift=()=>{if(!dg?.on)return;const L=$('list'),b=L.getBoundingClientRect();if(dg.q&&dg.x>b.right){requestAnimationFrame(drift);return}const u=dg.y-b.top-56,v=b.bottom-40-dg.y,n=u<0?Math.max(-14,u/4):v<0?Math.min(14,-v/4):0;if(n){L.scrollTop+=n;aim()}requestAnimationFrame(drift)};
+$('list').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g||e.button)return;const t=g.dataset.grip==='t'?D.top[g.dataset.gi]:null,c=t?null:C.find(c=>c.id==g.dataset.gi);if(ren)named(true);const a=c&&D.top[c.ti].claims,k=c&&a.indexOf(c);dg={t,c,b:c&&a.slice(k,k+span(a,k)),x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,p:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.p)return;dg.x=e.clientX;dg.y=e.clientY;
+  if(dg.far){if(!dg.on&&!dg.out())return;getSelection().removeAllRanges();document.querySelector(dg.at)?.classList.add('pull')}
+  if(!dg.on){if(Math.hypot(dg.x-dg.x0,dg.y-dg.y0)<4)return;dg.on=true;if(!dg.q)getSelection().removeAllRanges();document.body.classList.add('drag');
+    if(!dg.q)for(const e of dg.t?['sec'+D.top.indexOf(dg.t)]:dg.b.map(c=>'c'+c.id))$(e)?.classList.add('src');$('dg').textContent=short(dg.q?`“${dg.q[0][1]}”`+(dg.q.length>1?` +${dg.q.length-1}`:''):dg.t?dg.t.topic:say(dg.c).trim()||BLANK)+(dg.b?.length>1?` +${dg.b.length-1}`:'');$('dg').dataset.do='';$('dg').hidden=false;drift()}aim()});
+const drop=ok=>{const d=dg;dg=null;clearTimeout(ex);if(d?.q&&!d.on&&!d.far)getSelection().removeAllRanges();if(!d?.on)return;moved=true;setTimeout(()=>moved=false);document.body.classList.remove('drag');$('dg').hidden=$('dl').hidden=true;
+  if(d.q){document.querySelector('.pull')?.classList.remove('pull');for(const x of $('list').querySelectorAll('.into'))x.classList.remove('into');if(ok&&d.n){getSelection().removeAllRanges();give(d.n,d.q)}return}
+  if(!ok||!d.s){stay(list);return}
+  if(d.t){const a=D.top.indexOf(d.t),i=d.s.i>a?d.s.i-1:d.s.i;if(i===a&&d.t.b===d.s.b){stay(list);return}D.top.splice(a,1);D.top.splice(i,0,d.t);into(d.t,d.s.b);keep();
+    /* After the drop, the topic stays where the line was */
+    const L=$('list');stay(list);L.scrollTop+=$('sec'+i).getBoundingClientRect().top-Math.min(d.s.y,L.getBoundingClientRect().bottom-60);draw();return}
+  if(d.s.m)merge(d.c,d.s.m);else place(d.c,D.top[d.s.i],d.s.k,d.s.l||0)};
+/* Merge: t keeps its text and gets the sources and sub-points of c, and c goes away. Only when t has no text yet does it take that of c */
+function merge(c,t){const A=D.top[c.ti].claims,a=A.indexOf(c),[,...b]=A.splice(a,span(A,a)),B=D.top[t.ti].claims,k=B.indexOf(t),d=lv(t)-lv(c);for(const x of b)level(x,lv(x)+d);B.splice(k+span(B,k),0,...b);
+  for(const[s,q]of c.c)if(!t.c.some(([i,y])=>i===s&&y===q))t.c.push([s,q]);if(!say(t).trim())t.x=say(c);const on=sel===c;if(on||sel===t){qi=0;qs=false}keep();stay(()=>{if(on)pick(t);else{list();segs()}});draw();undo(`Merged into “${short(say(t).trim()||BLANK)}”`)}
+/* Click the six dots to choose a bullet or 1 2 3. On a topic it sets all the main points under it. The conclusion is copied as one paragraph, so it has no marker to choose */
+let gm=null;const shut=f=>{if(!gm)return;const g=gm;gm=null;$('gm').hidden=true;const e=document.querySelector(`[data-grip="${g.k}"][data-gi="${g.i}"]`);e?.removeAttribute('aria-expanded');if(f)e?.focus({preventScroll:true})};
+function style(g,key){const k=g.dataset.grip,i=g.dataset.gi,same=gm&&gm.k===k&&gm.i===i;shut();if(same)return;
+  const c=k==='c'&&C.find(c=>c.id==i),a=c?D.top[c.ti].b==='c'?[]:[c]:D.top[i].claims.filter(c=>!lv(c));if(!a.length)return;
+  gm={k,i,a};const m=$('gm'),r=g.getBoundingClientRect();for(const b of m.children)b.setAttribute('aria-pressed',a.every(c=>!!c.n===(b.dataset.n==='1')));
+  m.hidden=false;g.setAttribute('aria-expanded',true);m.style.left=Math.max(6,r.left)+'px';m.style.top=(r.bottom+4+m.offsetHeight>innerHeight?r.top-4-m.offsetHeight:r.bottom+4)+'px';if(key)(m.querySelector('[aria-pressed=true]')||m.firstChild).focus()}
+$('gm').onclick=e=>{const b=e.target.closest('button');if(!b||!gm)return;for(const c of gm.a)if(b.dataset.n==='1')c.n=1;else delete c.n;keep();stay(list);draw();shut(true)};
+$('gm').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(e.target.nextElementSibling||e.target.previousElementSibling).focus()}else if(e.key==='Tab')shut()};
+document.addEventListener('pointerdown',e=>{if(gm&&!e.target.closest('#gm,[data-grip]'))shut()},true);$('list').addEventListener('scroll',()=>shut());addEventListener('resize',()=>shut());
+const into=(t,b)=>{if(b)t.b=b;else delete t.b};
+/* Move a point with its sub-points; k is the position once the run is taken out, l the new level */
+function place(c,t,k,l){const o=D.top[c.ti],a=o.claims.indexOf(c),b=o.claims.splice(a,span(o.claims,a)),d=l-lv(c);for(const x of b)level(x,lv(x)+d);t.claims.splice(k,0,...b);keep();
+  stay(()=>{if(b.includes(sel)&&!open.has(t.id))pick(null);else list()});if(o!==t)undo(`Moved to “${short(t.topic)}”`)}
+document.addEventListener('pointerup',e=>{if(e.pointerId===dg?.p)drop(true)});document.addEventListener('pointercancel',()=>drop(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gm){e.preventDefault();e.stopPropagation();shut(true);return}if(e.key==='Escape'&&dg?.on){e.preventDefault();e.stopPropagation();drop(false);return}
+  const g=e.target.closest?.('[data-grip]');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();e.stopPropagation();const n=e.key==='ArrowUp'?-1:1;let f;
+  if(g.dataset.grip==='t'){const i=+g.dataset.gi,t=D.top[i],u=D.top[i+n];let j=i+n;if(D.blk&&(n<0?!t.b&&(!u||u.b):t.b&&(!u||!u.b))){into(t,n<0?'a':'');j=i}else if(!u||u.b==='c')return;else[D.top[i],D.top[j]]=[u,t];keep();list();f=$('top'+j)}
+  else{const c=C.find(c=>c.id==g.dataset.gi),l=D.top[c.ti].claims,k=l.indexOf(c),q=D.top[c.ti+n];const m=span(l,k),R=[...l.slice(0,k),...l.slice(k+m)],o=lv(c),fit=(A,j)=>Math.min(o,j?lv(A[j-1])+1:0);let j;
+    if(n<0&&k){j=k-1;while(j&&lv(R[j])>o)j--;place(c,D.top[c.ti],j,Math.max(fit(R,j),lv(R[j])))}else if(n>0&&R[k]){j=k+(lv(R[k])<o?1:span(R,k));place(c,D.top[c.ti],j,fit(R,j))}
+    else if(q){open.add(q.id);j=n<0?q.claims.length:0;place(c,q,j,fit(q.claims,j))}else return;f=$('c'+c.id)}
+  f.querySelector('.grip').focus({preventScroll:true});f.scrollIntoView({block:'nearest'});draw()},true);
+/* Tab nests a point under the one above and Shift+Tab brings it back one level, also while typing */
+let tabbing=false;function nest(c,d){const t=D.top[c.ti],a=t.claims,k=a.indexOf(c),l=lv(c)+d;if(l<0||d>0&&(!k||l>lv(a[k-1])+1))return;const R=[...a.slice(0,k),...a.slice(k+span(a,k))];let j=k;while(R[j]&&lv(R[j])>l)j++;
+  const f=$('fx'),s=f&&[f.selectionStart,f.selectionEnd];tabbing=true;place(c,t,j,l);show();draw();tabbing=false;const x=$('fx')||$('c'+c.id).querySelector('.h');x.focus({preventScroll:true});if(s)x.setSelectionRange(...s)}
+document.addEventListener('keydown',e=>{if(e.key!=='Tab'||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||dg||flag||link||!sel||!$('c'+sel.id)||e.target!==document.body&&!$('list').contains(e.target))return;e.preventDefault();nest(sel,e.shiftKey?-1:1)});
+const mark=(c=sel)=>{const n=$('c'+c.id);save();commit();prog();if(!n)return;const y=n.querySelector('.say'),v=say(c).trim();if(y){y.textContent=v||BLANK;y.classList.toggle('nil',!v)}
+  const b=n.querySelector('.bd');if(b.dataset.k!==bk(c)){const f=b.contains(document.activeElement);b.dataset.k=bk(c);b.innerHTML=badge(c);if(f)n.querySelector('.ck')?.focus({preventScroll:true})}draw()};
+/* Edit: Enter edits the sentence in place, Enter again finishes, Esc drops this edit */
+let e0='';function startEdit(){if(!sel||ed||!$('c'+sel.id))return;linking(false);e0=JSON.stringify([sel.x,V[sel.id]??null]);ed=true;stay(list);const f=$('fx');f.focus({preventScroll:true});f.setSelectionRange(f.value.length,f.value.length)}
+function finish(how){if(!ed)return;ed=false;const c=sel;if(how==='no'){const[x,v]=JSON.parse(e0);c.x=x;if(v)V[c.id]=v;else delete V[c.id]}
+  if(how!=='blur'&&c.me&&!c.x.trim()&&!c.c.length){save();pick(null);return}
+  $('fx').outerHTML=hh(c,true);keep();mark(c);if(how!=='blur')$('c'+c.id).querySelector('.h').focus({preventScroll:true})}
+$('list').addEventListener('focusout',e=>{if(e.target.id==='fx'&&!tabbing&&document.activeElement!==e.target)finish('blur')});
+function reset(c){delete V[c.id];c.c=JSON.parse(ORIG[c.id]);save();keep();if(c===sel){qi=0;qs=false}const y=$('tx').scrollTop;stay(()=>{list();segs()});$('tx').scrollTop=y;draw();undo('Restored original')}
+function hop(from,to){if(!from.length)return;const g=c=>JSON.stringify([D.top[c.ti].id,c.x,c.c,lv(c),V[c.id]]),o=new Map(C.map(c=>[c.id,g(c)])),id=sel?.id,y=$('tx').scrollTop;to.push(cur);cur=from.pop();[D.top,V]=JSON.parse(cur);index();store();save();meta();
+  sel=C.find(c=>c.id===id)||null;qs=false;ts=null;qi=0;linking(false);$('ud').hidden=true;const d=C.find(c=>o.get(c.id)!==g(c));if(d)open.add(D.top[d.ti].id);stay(()=>{list();segs()});$('tx').scrollTop=y;if(d)$('c'+d.id)?.scrollIntoView({block:'nearest'});draw()}
+document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey||dg||e.target.closest?.('input:not([type=range]),textarea'))return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?hop(next,past):hop(past,next)}else if(k==='y'){e.preventDefault();hop(next,past)}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.repeat||e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('button,input,textarea,label,[role=button]'))return;const ti=D.top.findIndex(t=>t.id===ts);if(ti>=0){e.preventDefault();rename(ti)}else if(sel){e.preventDefault();startEdit()}});
+const tick=c=>{if(labs.has(c))return;const v=V[c.id];if(v?.fix)v.k=v.k?0:1;else if(v==='ok')delete V[c.id];else V[c.id]='ok';mark(c)};
+document.addEventListener('keydown',e=>{if(!(e.key==='/'||e.code==='Slash'&&!e.shiftKey&&e.key>'\x7f')||e.repeat||e.metaKey||e.ctrlKey||e.altKey||dg||e.target.closest?.('input,textarea'))return;const a=sel&&$('c'+sel.id)?sel:C.find(c=>'c'+c.id===e.target.closest?.('.cl')?.id);if(a){e.preventDefault();tick(a)}});
+$('list').oninput=e=>{if(e.target.id!=='fx')return;if(sel.me){sel.x=e.target.value;store();mark();return}const v=e.target.value.trim();const k=done(sel);if(v&&v!==sel.x)V[sel.id]={fix:v,k:+k};else if(k)V[sel.id]='ok';else delete V[sel.id];mark()};
+document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;
+  if(e.target.id==='fx'){if(e.key==='Escape')finish('no');else if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!e.repeat)finish('ok')}return}
+  if(e.target.id==='tn'){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();const i=ren&&D.top.findIndex(t=>t.id===ren);named(e.key==='Enter');$('top'+i)?.focus({preventScroll:true})}return}
+  if(e.key==='Escape'&&link){$('lo').click();return}if(e.key==='Escape'&&qs){qs=false;stay(list);return}if(e.key==='Escape'&&ts){unts();return}if(e.key==='Escape'&&sel){const i=sel.id;pick(null);$('c'+i)?.querySelector('.h').focus({preventScroll:true});return}
+  if(!e.key.startsWith('Arrow')||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.target.closest?.('#find,#sk,#sp,#gm,#cw,#dw'))return;
+  e.preventDefault();if(e.key==='ArrowUp'||e.key==='ArrowDown'){step(e.key==='ArrowDown');return}
+  const p=$('player');if(p.src&&D.timed){pin=null;p.currentTime=Math.max(0,Math.min(p.duration||1e9,p.currentTime+(e.key==='ArrowRight'?5:-5)))}});
+$('sk').onpointerup=e=>e.target.blur();
+$('seg').onclick=e=>{const r=e.target.closest('.s');if(!r||moved)return;const tb=e.target.closest('[data-play]');if(link&&sel&&!tb){cite(r);return}if(!tb&&String(getSelection()))return;play(by[r.dataset.s],tb);if(tb)return;
+  const s=e.target.closest('.s.c');if(!s)return;const l=back[s.dataset.s],c=l[(l.indexOf(sel)+1)%l.length];if(flag&&!c.f)flag=false;const y=s.getBoundingClientRect().top;mine=false;
+  pick(c,c.c.findIndex(([i])=>i==s.dataset.s),true);const n=$('s'+s.dataset.s);$('tx').scrollTop+=n.getBoundingClientRect().top-y;mine=true;tab(0);draw()};
+$('links').onclick=e=>{const l=e.target.closest('[data-l]'),c=l&&C.find(c=>c.id==l.dataset.l);if(c)pick(c,+l.dataset.k,true)};
+/* The timeline can be dragged: the frame follows the pointer and the transcript scrolls with it. On release the recording moves there too */
+{const M=$('map'),L=.3,tOf=e=>{const r=M.getBoundingClientRect();return Math.max(0,Math.min(D.end,(e.clientY-r.top-P)/(r.height-2*P)*D.end))},here=()=>timeAt($('tx').scrollTop+$('tx').clientHeight*L);
+  const to=e=>{const b=$('tx');rd.at=Math.max(0,Math.min(D.end,tOf(e)+rd.d));const y=posOf(rd.at);if(y===null)return;b.scrollTop=y-b.clientHeight*L;rail();
+    const g=$('dg'),r=M.getBoundingClientRect();g.hidden=false;g.textContent=D.timed?T(Math.round(rd.at)):'#'+Math.max(1,Math.round(rd.at));g.style.transform=`translate(${r.left-g.offsetWidth-8}px,${Math.max(r.top,Math.min(r.bottom-34,e.clientY-17))}px)`};
+  M.onpointerdown=e=>{if(e.button)return;e.preventDefault();tab(1);M.setPointerCapture(e.pointerId);const b=$('tx'),t=tOf(e),a=timeAt(b.scrollTop+56),z=timeAt(b.scrollTop+b.clientHeight),pad=6/(M.clientHeight-2*P)*D.end;rd={d:a!==null&&t>=a-pad&&t<=z+pad?here()-t:0,y:e.clientY,at:t};if(!rd.d)to(e)};
+  M.onpointermove=e=>{if(rd&&(rd.on||Math.abs(e.clientY-rd.y)>2)){rd.on=true;to(e)}};
+  const end=e=>{if(!rd)return;if(!rd.on&&rd.d){rd.d=0;to(e)}const t=rd.at;rd=null;$('dg').hidden=true;rail();const p=$('player');if(D.timed&&p.src&&e.type==='pointerup'){pin=null;p.currentTime=Math.min(t,p.duration||t)}};M.onpointerup=end;M.onpointercancel=end}
+$('fF').onclick=()=>{flag=!flag;if(flag&&sel&&!sel.f)pick(null);else{list();show();draw()}};
+$('fU').onclick=e=>{mine=true;forget();unc=!unc;unf();segs();$('tx').scrollTop=0;draw()};
+/* Only a magnifier until it is clicked; Esc, or leaving the box empty, closes it */
+const seek=o=>{$('find').hidden=!o;$('fs').hidden=o};
+$('fs').onclick=()=>{seek(true);$('find').focus()};
+$('find').onblur=e=>{if(!e.target.value.trim()&&document.activeElement!==e.target){e.target.value='';seek(false)}};
+$('find').onkeydown=e=>{if(e.key!=='Escape'||e.isComposing)return;e.preventDefault();e.stopPropagation();if(e.target.value){e.target.value='';e.target.oninput(e)}seek(false);$('fs').focus()};
+$('find').oninput=e=>{mine=true;forget();find=e.target.value.trim();segs();$('tx').scrollTop=0;draw()};
+$('aud').onchange=$('aud2').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('player');if(p.src)URL.revokeObjectURL(p.src);p.src=URL.createObjectURL(f);$('pb').hidden=false;$('fl').dataset.tip='Change recording';$('aud').setAttribute('aria-label','Change recording');draw();if($('ask').open){const s=want;$('ask').close();play(s)}};
+$('ask').onclose=()=>{want=null;no=true};$('ask').querySelector('.x').onclick=()=>$('ask').close();
+addEventListener('keydown',e=>{if($('ask').open)e.stopImmediatePropagation()},true);
+let rate=1;
+{const p=$('player'),sm=$('sm'),R=[.75,1,1.25,1.5,1.75,2];
+  /* Time like YouTube: played / total, click for the time left. The width is fixed to the longest form, so the progress bar does not stretch and shrink */
+  let left=false;const clock=(t=p.currentTime)=>{const d=isFinite(p.duration)?p.duration|0:0,x=left&&d?'-'+T(Math.max(0,d-(t|0))):T(t|0),l=left?'Show elapsed time':'Show time left';$('tm').innerHTML=`<b>${x}</b>${d?' / '+T(d):''}`;$('tm').style.minWidth=d?T(d).length*2+4+'ch':'';$('tm').title=l;$('tm').setAttribute('aria-label',`${x}${d?' / '+T(d):''}. ${l}`)};clock();$('tm').onclick=()=>{left=!left;clock()};
+  const menu=o=>{sm.hidden=!o;$('sb').setAttribute('aria-expanded',o)},pos=()=>{$('sk').value=p.currentTime;clock();$('sk').setAttribute('aria-valuetext',T(p.currentTime|0))};
+  const label=r=>{$('sb').textContent=r+'×';$('sb').setAttribute('aria-label',`Speed ${r}×`)},speeds=()=>{sm.innerHTML=R.map(r=>`<button data-r="${r}" aria-pressed="${r===rate}">${r}×</button>`).join('');label(rate)};speeds();
+  p.ondurationchange=()=>{if(isFinite(p.duration)){$('sk').max=Math.floor(p.duration);clock()}};
+  p.onloadedmetadata=()=>{p.playbackRate=fast?2:rate;pos()};p.ontimeupdate=()=>{pos();track()};
+  const face=()=>{const l=p.paused?'Play':'Pause';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+' (Space, hold for 2×). ← → skip 5 seconds'};p.onpause=()=>{if(!p.ended)cue=null;if(!pin)mine=true;face()};p.onseeking=()=>{cue=null};p.onplay=()=>{cue=null;hush();face()};face();
+  p.onerror=()=>{$('tm').textContent='Can’t play this file'};
+  const flip=()=>p.paused?p.play().catch(()=>{}):p.pause();$('pp').onclick=flip;
+  /* Space: press to play or pause (whatever is playing; if nothing is, read the point or topic clicked since the pause, else resume; with Shift always read the selected one). Hold for double speed, for both the recording and reading aloud. It never presses the focused button (Enter does that) and is left alone while typing */
+  let dn=false,was=false,held=false,ht=0;const going=()=>rk?on2:!p.paused,sw=()=>rk?talk():flip(),
+    boost=on=>{fast=on;p.playbackRate=on?2:rate;label(on?2:rate);refast()},lift=()=>{clearTimeout(ht);dn=false;if(held){held=false;boost(false)}};
+  document.addEventListener('keydown',e=>{const S=e.shiftKey,at=S?sel?'c:'+sel.id:ts?'t:'+ts:cue:cue;if(e.code!=='Space'||e.isComposing||!p.src&&!rk&&!at||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#hd input'))return;e.preventDefault();e.stopPropagation();
+    if(e.repeat||dn||S&&!at)return;dn=true;was=going()&&!(S&&at!==rk);if(!was){if(at&&at!==rk)readAt(at);else sw()}ht=setTimeout(()=>{if(going()){held=true;boost(true)}},300)},true);
+  document.addEventListener('keyup',e=>{if(e.code!=='Space'||!dn)return;e.preventDefault();e.stopPropagation();const h=held;lift();if(!h&&was&&going())sw()},true);
+  addEventListener('blur',lift);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;clock(+e.target.value)};
+  $('sb').onclick=()=>menu(sm.hidden);sm.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rate=+b.dataset.r;p.playbackRate=rate;speeds();refast();menu(false);$('sb').focus()};
+  document.addEventListener('click',e=>{if(!e.target.closest('#sp'))menu(false)});$('sp').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('sb').focus()}}}
+/* Shortcut list: opened by its icon or ?. The other shortcuts keep working while it is open; click elsewhere or press Esc to close */
+{const kl=$('kl'),show=o=>{kl.hidden=!o;$('kb').setAttribute('aria-expanded',o)},K=s=>s.split(' ').map(k=>`<kbd>${k}</kbd>`).join(' '),m=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl';
+  kl.innerHTML=[[K('Space'),'Play or pause. If nothing is playing, read the point you picked'],[K('Space')+' <small>hold</small>','Play at 2×'],[K('Shift Space'),'Read the selected point aloud, even while the recording plays'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('/'),'Tick the selected point'],[K('Tab'),'Make it a sub-point'],[K('Shift Tab'),'Move it back out'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo'],[K('Shift ?'),'Show or hide this list']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
+  $('kb').onmousedown=e=>e.preventDefault();$('kb').onclick=()=>show(kl.hidden);
+  document.addEventListener('click',e=>{if(!e.target.closest('#kp'))show(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kl.hidden){e.preventDefault();e.stopPropagation();show(false)}else if((e.key==='?'||e.key==='？')&&!e.isComposing&&!e.repeat&&!e.target.closest?.('input:not([type=range]),textarea')){e.preventDefault();show(kl.hidden)}},true)}
+/* Title, time and attendees: values live in V and can be undone like any other edit. Double-click or Enter edits a title or a name; each attendee is one chip, and Delete removes the selected one */
+const SEP=/[,，、;；\n\t]+/,cut=s=>[...new Set(s.split(SEP).map(x=>x.trim()).filter(Boolean))];
+const F={t:{k:'@title',d:D.title},w:{k:'@when',d:D.when||'',n:'時間',i:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>'},p:{k:'@people',d:cut(D.people||'').join(', '),n:'與會人員',i:'<circle cx="9" cy="8" r="4"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.3a4 4 0 0 1 0 7.4M18.3 14.6a6.5 6.5 0 0 1 3.2 5.9"/>'}};
+/* fe is what is being edited: t the title, w the time, add a new name, a number the index of a name */
+let fe=null,busy=false;const val=f=>V[F[f].k]??F[f].d,put=(f,v)=>{if(v===F[f].d)delete V[F[f].k];else V[F[f].k]=v;save();commit()},names=()=>cut(val('p'));
+function meta(to){const ico=(f,l)=>`<button class="mi" aria-label="${l}" data-tip="${l}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${F[f].i}</svg></button>`,w=val('w'),[d,h]=w.split(' '),box=n=>`<input id="pi" aria-label="Name" autocomplete="off" value="${E(n)}">`;
+  busy=true;document.title=val('t');
+  $('tt').innerHTML=fe==='t'?`<input id="ti" aria-label="Title" value="${E(val('t'))}">`:`<span class="tv" role="button" tabindex="0" title="Double-click or Enter to edit">${E(val('t'))}</span>`;
+  $('pe').innerHTML=`<div class="mf" data-f="w">${ico('w',w?'Time':'Add time')}`+(fe==='w'?`<input id="wd" type="date" max="9999-12-31" aria-label="Date" value="${E(d||'')}"><input id="wt" type="time" aria-label="Time (optional)" value="${E(h||'')}">`:`<span class="mv">${E(w)}</span>`)+`</div><div class="mf ps" data-f="p">${ico('p','Add attendee')}`+
+    names().map((n,i)=>fe===i?box(n):`<span class="nm"><span class="nt" role="button" tabindex="0" data-n="${i}" title="Drag to reorder, double-click or Enter to edit, Delete to remove">${E(n)}</span><button class="nx" tabindex="-1" data-nx="${i}" aria-label="Remove ${E(n)}">×</button></span>`).join('')+(fe==='add'?box(''):'<button class="np" aria-label="Add attendee" title="Add attendee">+</button>')+'</div>';
+  busy=false;draw();if(to)$('hd').querySelector(to)?.focus()}
+function mopen(f,pop){fe=f;meta();const x=$(f==='t'?'ti':f==='w'?'wd':'pi');x.focus();if(f!=='w')x.setSelectionRange(x.value.length,x.value.length);else if(pop)try{x.showPicker()}catch(e){}}
+function mdone(ok,to){const f=fe;if(f===null)return;fe=null;
+  if(f==='t'){const v=$('ti').value.trim();if(ok&&v)put('t',v)}
+  else if(f==='w'){const d=$('wd'),h=$('wt');if(ok&&!d.validity.badInput&&!h.validity.badInput)put('w',d.value&&d.value+(h.value?' '+h.value:''))}
+  else if(ok){const l=names(),n=cut($('pi').value);if(f==='add')l.push(...n);else l.splice(f,1,...n);put('p',cut(l.join()).join(', '))}
+  meta(to)}
+function unname(i,to){const l=names(),[n]=l.splice(i,1);if(n===undefined)return;put('p',l.join(', '));meta(to??(l.length?`[data-n="${Math.min(i,l.length-1)}"]`:'.np'));if(fe===null)undo(`Removed “${short(n)}”`)}
+const H=$('hd'),near=(e,s)=>e.target.closest(s);
+/* Clicking elsewhere in the header while editing: keep the focus for now and let the click finish the edit, or the click would seem to do nothing */
+H.onmousedown=e=>{if(e.detail===2&&e.target.id==='wd'||fe!==null&&near(e,'.mi,.np,.nm,.tv,.mv'))e.preventDefault()};
+H.onclick=e=>{const mi=near(e,'.mi,.np'),nx=near(e,'.nx'),nt=near(e,'.nt'),tv=near(e,'.tv'),mv=near(e,'.mv'),tap=e.pointerType==='touch';if(moved||near(e,'input')||!nx&&!mi&&!nt&&String(getSelection()))return;
+  if(nx){const i=+nx.dataset.nx;mdone(true);unname(i);return}
+  if(mi){const f=near(e,'.mf').dataset.f;if(f==='w'&&fe==='w'){try{$('wd').showPicker()}catch(e){}return}mdone(true);mopen(f==='p'?'add':'w',true);return}
+  if(mv){mdone(true);mopen('w');return}
+  if(nt||tv){const i=nt&&+nt.dataset.n,s=nt?`[data-n="${i}"]`:'.tv';mdone(true,s);if(tap&&$('hd').querySelector(s))mopen(nt?i:'t')}};
+H.ondblclick=e=>{const nt=near(e,'.nt'),tv=near(e,'.tv');if(!nt&&!tv)return;getSelection().removeAllRanges();mdone(true);mopen(nt?+nt.dataset.n:'t')};
+H.addEventListener('focusout',e=>{if(busy||fe===null||!e.target.matches('input')||document.activeElement===e.target||fe==='w'&&e.relatedTarget?.matches('#wd,#wt'))return;mdone(true)});
+/* Drag a name to reorder: the others stay put and a line shows where it will go. Released far from the list, nothing changes */
+{let nd=null;const end=ok=>{const d=nd;nd=null;if(!d?.on)return;moved=true;setTimeout(()=>moved=false);document.body.classList.remove('drag');$('dg').hidden=$('dl').hidden=true;H.querySelector('.nm.src')?.classList.remove('src');
+    const l=names(),k=d.k>d.i?d.k-1:d.k;if(!ok||d.k===null||k===d.i)return;l.splice(k,0,...l.splice(d.i,1));put('p',l.join(', '));meta(`[data-n="${k}"]`)};
+  H.addEventListener('pointerdown',e=>{const n=near(e,'.nt');if(n&&!e.button&&fe===null)nd={i:+n.dataset.n,k:null,x:e.clientX,y:e.clientY,p:e.pointerId}});
+  document.addEventListener('pointermove',e=>{if(e.pointerId!==nd?.p)return;const x=e.clientX,y=e.clientY,g=$('dg'),l=$('dl'),a=[...H.querySelectorAll('.nt')];
+    if(!nd.on){if(Math.hypot(x-nd.x,y-nd.y)<4)return;nd.on=true;getSelection().removeAllRanges();document.body.classList.add('drag');a[nd.i].parentNode.classList.add('src');g.textContent=a[nd.i].textContent;g.hidden=false}
+    g.style.transform=`translate(${Math.min(x+12,innerWidth-g.offsetWidth-8)}px,${y+12}px)`;
+    let m=null,b=0;a.forEach((n,i)=>{const r=n.getBoundingClientRect(),v=Math.max(r.top-y,y-r.bottom,0),h=Math.max(r.left-x,x-r.right,0),s=v*1e4+h;if(v<50&&(!m||s<b)){b=s;m={r,i}}});
+    l.hidden=!m;if(!m){nd.k=null;return}const f=x>(m.r.left+m.r.right)/2;nd.k=m.i+f;l.style.cssText=`left:${f?m.r.right+1.5:m.r.left-4.5}px;top:${m.r.top}px;width:3px;height:${m.r.height}px`});
+  document.addEventListener('pointerup',e=>{if(e.pointerId===nd?.p)end(true)});document.addEventListener('pointercancel',e=>{if(e.pointerId===nd?.p)end(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nd?.on){e.preventDefault();e.stopPropagation();end(false)}},true)}
+/* Typing a comma, or pasting a list of names, splits it into single names */
+const split=e=>{if(e.target.id!=='pi'||e.isComposing||!SEP.test(e.target.value))return;const add=fe==='add';mdone(true);if(add)mopen('add')};
+H.addEventListener('input',split);H.addEventListener('compositionend',split);
+H.addEventListener('paste',e=>{const x=e.target,s=e.clipboardData.getData('text/plain');if(x.id!=='pi'||!/[\n\t]/.test(s))return;e.preventDefault();x.setRangeText(s.replace(/\s*[\n\t]+\s*/g,', '),x.selectionStart,x.selectionEnd,'end');split(e)});
+H.addEventListener('keydown',e=>{const t=e.target,k=e.key;
+  if(!t.matches('input')){const nt=near(e,'.nt'),tv=near(e,'.tv');if(!nt&&!tv||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+    if(k==='Enter'||k==='Delete'||k==='Backspace'||k==='/'){e.stopPropagation();if(e.repeat)return;if(k==='Enter'){e.preventDefault();mopen(nt?+nt.dataset.n:'t')}else if(nt&&k.length>1){e.preventDefault();unname(+nt.dataset.n)}}return}
+  e.stopPropagation();if(e.isComposing||e.keyCode===229||e.repeat)return;
+  if(k==='Backspace'&&fe==='add'&&!t.value){e.preventDefault();unname(names().length-1,'#pi');return}
+  if(k!=='Enter'&&k!=='Escape')return;e.preventDefault();const f=fe,ok=k==='Enter';if(f==='add'&&ok&&t.value.trim()){mdone(true);mopen('add');return}
+  mdone(ok,f==='t'?'.tv':f==='w'?'[data-f=w] .mi':f==='add'?'.np':`[data-n="${f}"]`)});meta();
+/* Read the summary aloud, one point at a time; after a pause the point starts over. Only voices on this computer (localService): cloud voices would send the meeting's content out */
+const SY=window.speechSynthesis;let ut2=null,on2=false,pos2=0,heard=false,vs=[];const load=()=>{vs=SY?SY.getVoices().filter(v=>v.localService):[]};if(SY){load();SY.addEventListener?.('voiceschanged',load)}
+/* rk is the reading position, the id of a topic or point. Cleared at the end, or when the recording plays instead */
+function spoken(){let b='c';return D.top.flatMap(t=>{const c=t.claims.filter(c=>say(c).trim()&&(!flag||c.f));if(flag&&!c.length)return[];const n=D.blk&&t.b!==b?LB[t.b||'s']+(CL==='en'?'. ':'。'):'';b=t.b;return[{k:'t:'+t.id,x:n+t.topic,t},...c.map(c=>({k:'c:'+c.id,x:say(c),t,c}))]})}
+function spot(){const l=rk&&spoken().find(l=>l.k===rk);return l?(l.c&&$('c'+l.c.id))||$('top'+D.top.indexOf(l.t)):null}
+function reading(){const s=spot();for(const e of $('list').querySelectorAll('.rd'))if(e!==s)e.classList.remove('rd');s?.classList.add('rd');
+  for(const b of $('list').querySelectorAll('.rp')){const me=!!s&&s.contains(b),p=me&&on2;b.classList.toggle('me',me);if((b.dataset.p==='1')!==p){b.dataset.p=+p;b.innerHTML=p?PAUSE:PLAY;const l=p?'Pause':'Read aloud from here';b.title=l;b.setAttribute('aria-label',l)}}}
+/* The play button left of each point: pause or resume on the one being read, start from there on any other */
+function readAt(k){ut2=null;SY?.cancel();speak(k)}
+const seen=e=>{if(!e)return true;const r=e.getBoundingClientRect(),b=$('list').getBoundingClientRect();return r.bottom>b.top+50&&r.top<b.bottom-20};
+const voice=x=>{const g=/[\u3040-\u30ff]/.test(x)?'ja':/[\u4e00-\u9fff]/.test(x)?'zh':'en',n=v=>v.lang.replace('_','-').toLowerCase(),s=v=>(n(v)==='zh-tw'?4:0)+(/premium|enhanced|優質|增強|高品質/i.test(v.name)?2:0)-(/^(Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/.test(v.name)?3:0);
+  return vs.filter(v=>n(v).startsWith(g)).sort((a,b)=>s(b)-s(a))[0]||(g==='en'?voice('中'):null)};
+function quiet(){on2=false;ut2=null;SY?.cancel();reading()}
+function hush(){if(!rk)return;quiet();rk=null;reading()}
+let rt=0;function tell(m){$('rs').textContent=m;clearTimeout(rt);rt=setTimeout(()=>$('rs').textContent='',5000)}
+function speak(k,at=0){cue=null;if(!SY){tell('This browser can’t read aloud');return}load();$('player').pause();const l=spoken().find(l=>l.k===k);if(!l){hush();return}const v=voice(l.x);if(!v){hush();tell('No built-in voice for this language');return}
+  const was=seen(spot());rk=k;on2=true;reading();if(was)spot()?.scrollIntoView({block:'nearest'});draw();
+  const u=ut2=new SpeechSynthesisUtterance(l.x.slice(at));u.rate=fast?2:rate;pos2=at;u.onboundary=e=>{if(ut2===u){heard=true;pos2=at+e.charIndex}};u.voice=v;u.lang=v.lang;
+  u.onend=()=>{if(ut2!==u)return;const a=spoken(),i=a.findIndex(l=>l.k===k),n=a[i+1];i>=0&&n?speak(n.k):hush()};
+  u.onerror=()=>{if(ut2===u){hush();tell('Couldn’t read aloud')}};SY.speak(u)}
+const talk=()=>{if(on2){cue=null;quiet()}else speak(rk)};
+/* Built-in voices cannot change speed midway, so restart from the word being read. If the voice reports no position, wait for the next point */
+function refast(){if(rk&&on2&&heard&&ut2.rate!==(fast?2:rate)){const a=pos2;ut2=null;SY.cancel();speak(rk,a)}}
+addEventListener('pagehide',()=>SY?.cancel());
+const COPY=$('copy').querySelector('svg').innerHTML;
+/* Copy and download both ask first: everything, or only what is checked */
+function choose(w,b,m,go){const set=(o,f)=>{if(o){const n=C.filter(c=>!labs.has(c)&&say(c).trim()),k=n.filter(done).length;for(const x of m.querySelectorAll('[data-w]')){const ok=x.dataset.w==='ok';x.dataset.n=ok?k:n.length;x.disabled=ok&&!k}}m.hidden=!o;b.setAttribute('aria-expanded',o);if(f)(o?m.querySelector('button'):b).focus()};
+  b.onclick=e=>set(m.hidden,!e.detail);m.onclick=e=>{const x=e.target.closest('[data-w]');if(x){set(false,true);go(x.dataset.w==='ok',x.dataset.f)}};
+  w.onkeydown=e=>{if(m.hidden)return;if(e.key==='Escape'){e.preventDefault();e.stopPropagation();set(false,true)}else if(/^Arrow/.test(e.key)){e.preventDefault();const l=[...m.querySelectorAll('button:enabled')],i=l.indexOf(document.activeElement),n=/Down|Right/.test(e.key)?1:-1;l[i<0?0:(i+n+l.length)%l.length].focus()}};
+  document.addEventListener('pointerdown',e=>{if(!m.hidden&&!w.contains(e.target))set(false)},true);w.addEventListener('focusout',e=>{if(e.relatedTarget&&!w.contains(e.relatedTarget))set(false)})}
+choose($('cw'),$('copy'),$('cm'),only=>copy(only));choose($('dw'),$('down'),$('dm'),(only,f)=>f==='pdf'?pdf(minutes(only).htm):file(minutes(only).md));
+/* Pick the points to copy. One that only groups, such as a name, stays if something under it stays. When a parent is left out its sub-points move up, so they never end up under another point */
+const chosen=(a,only)=>{const keep=a.map(c=>!!say(c).trim()&&(!only||!labs.has(c)&&done(c)));if(only)a.forEach((c,k)=>{if(labs.has(c)&&say(c).trim())keep[k]=keep.slice(k+1,k+span(a,k)).some(Boolean)});const up=[];return a.flatMap((c,k)=>{up.length=lv(c);const l=up.filter(Boolean).length;up[lv(c)]=keep[k];if(!keep[k])return[];const x={...c};level(x,l);return[x]})};
+function minutes(only){
+  const top=D.top.map(t=>({topic:t.topic,claims:chosen(t.claims,only),b:t.b})).filter(t=>t.claims.length);
+  const bl=D.blk?['c','a','s'].map(b=>[b,top.filter(t=>(t.b||'s')===b)]).filter(([,t])=>t.length):top.length?[['',top]]:[],para=t=>t.claims.map(c=>say(c).trim()).map(s=>/[.!?。！？]$/.test(s)?s:s+(CL==='en'?'.':'。')).join(CL==='en'?' ':'');
+  const pw=['w','p'].filter(val).map(f=>(CL==='zh-Hant'?F[f].n+'：':f==='w'?'Time: ':'Attendees: ')+val(f)),txt=val('t')+'\n'+pw.map(l=>l+'\n').join('')+'\n'+bl.map(([b,ts])=>b==='c'?LB.c+'\n'+para(ts[0]):(b?LB[b]+'\n\n':'')+ts.map(t=>{const no=nums(t.claims),w=[];return t.topic+'\n'+t.claims.map((c,i)=>{const l=lv(c),m=no[i]?no[i]+'. ':'• ';w.length=l;const p=w.join('');w[l]=' '.repeat(m.length);return p+m+say(c)}).join('\n')}).join('\n\n')).join('\n\n');
+  const ul=a=>{const no=nums(a),s=[];let h='';a.forEach((c,i)=>{const l=lv(c),g=no[i]?'ol':'ul',end=()=>h+=`</${s.pop()}>`,beg=()=>{h+=`<${g}>`;s.push(g)};while(s.length>l+1){h+='</li>';end()}if(s.length>l){h+='</li>';if(s[l]!==g){end();beg()}}else beg();h+='<li>'+E(say(c))});while(s.length)h+=`</li></${s.pop()}>`;return h};
+  const htm=`<h2>${E(val('t'))}</h2>`+(pw.length?`<p>${pw.map(E).join('<br>')}</p>`:'')+bl.map(([b,ts])=>b==='c'?`<h3>${LB.c}</h3><p>${E(para(ts[0]))}</p>`:(b?`<h3>${LB[b]}</h3>`:'')+ts.map(t=>`<h${b?4:3}>${E(t.topic)}</h${b?4:3}>${ul(t.claims)}`).join('')).join('');
+  /* Markdown: escape characters that would count as formatting, so the text shows as written */
+  const X=s=>s.replace(/[\\`*_[\]<>]/g,'\\$&').replace(/^(\d+)([.)])(?=\s)/,'$1\\$2').replace(/^[-+#](?=[\s#])/,'\\$&').replace(/\s*\n\s*/g,' '),
+    li=a=>{const no=nums(a),w=[];return a.map((c,i)=>{const l=lv(c),m=no[i]?no[i]+'. ':'- ';w.length=l;const p=w.join('');w[l]=' '.repeat(m.length);return p+m+X(say(c).trim())}).join('\n')},
+    md='# '+X(val('t'))+'\n\n'+(pw.length?pw.map(X).join('  \n')+'\n\n':'')+bl.map(([b,ts])=>b==='c'?`## ${LB.c}\n\n${X(para(ts[0]))}`:(b?`## ${LB[b]}\n\n`:'')+ts.map(t=>`${b?'###':'##'} ${X(t.topic)}\n\n${li(t.claims)}`).join('\n\n')).join('\n\n')+'\n';
+  return{txt,htm,md}}
+const said=(b,l,ok,old,to)=>{const s=b.querySelector('svg');s.innerHTML=ok?'<path d="M4.5 12.5l5 5 10-11"/>':'<path d="M6 6l12 12M18 6L6 18"/>';b.dataset.tip=l;b.classList.add('said');b.setAttribute('aria-label',l);clearTimeout(b.to);b.to=setTimeout(()=>{s.innerHTML=old;b.classList.remove('said');b.dataset.tip=to;b.setAttribute('aria-label',to)},1800)};
+const DOWN=$('down').querySelector('svg').innerHTML;
+function file(md){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.href=u;a.download=(val('t').replace(/[\\/:*?"<>|\x00-\x1f]+/g,'-').trim()||'minutes')+'.md';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);said($('down'),'Downloaded',true,DOWN,'Download minutes')}
+/* PDF goes through the browser's print window: the text stays selectable and no font has to be embedded. It prints from a separate frame, so the page does not move */
+function pdf(htm){$('pf')?.remove();const f=document.createElement('iframe');f.id='pf';f.title='Minutes to print';f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none';
+  f.srcdoc=`<!doctype html><html lang="${document.documentElement.lang}"><meta charset="utf-8"><title>${E(val('t'))}</title><style>@page{margin:18mm}body{margin:0;color:#22211d;font:11pt/1.65 ${getComputedStyle(document.body).fontFamily.replace(/"/g,"'")}}h2{font-size:18pt;line-height:1.3;margin:0 0 6pt}h3{font-size:14pt;margin:16pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #bbb}h4{font-size:11.5pt;margin:10pt 0 3pt}h2,h3,h4{break-after:avoid}p{margin:0 0 6pt}ul,ol{margin:0;padding-left:18pt}li{margin:2pt 0;orphans:2;widows:2}</style><body>${htm}</body></html>`;
+  f.onload=()=>{const w=f.contentWindow;w.onafterprint=()=>setTimeout(()=>f.remove(),500);w.focus();w.print()};document.body.append(f)}
+async function copy(only){const{txt,htm}=minutes(only);
+  let ok=false;try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([htm],{type:'text/html'})})]);ok=true}
+  catch(e){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();const f=e=>{e.preventDefault();e.clipboardData.setData('text/plain',txt);e.clipboardData.setData('text/html',htm)};document.addEventListener('copy',f);try{ok=document.execCommand('copy')}catch(e){}document.removeEventListener('copy',f);a.remove()}
+  said($('copy'),ok?'Copied':'Couldn’t copy',ok,COPY,'Copy minutes')}
+/* Colors: each press moves to the next theme and the last returns to the first. Remembered in the browser, for other meetings' pages too */
+{const L=['','blue','green','plum','dark'],N=['Gold','Blue','Green','Plum','Dark'],R=document.documentElement,LK='meeting-trace:look';let i=0;try{i=Math.max(0,L.indexOf(localStorage.getItem(LK)||''))}catch(e){}
+  const put=()=>{L[i]?R.dataset.look=L[i]:delete R.dataset.look;$('look').setAttribute('aria-label',`Colors: ${N[i]}`)};put();
+  $('look').onclick=()=>{i=(i+1)%L.length;put();try{localStorage.setItem(LK,L[i])}catch(e){}}}
+function tab(i){$('m').classList.toggle('tx',!!i);$('t1').setAttribute('aria-pressed',!i);$('t2').setAttribute('aria-pressed',!!i);if(i&&sel&&sel.c[qi]&&matchMedia('(max-width:640px)').matches)goto(sel.c[qi][0]);draw()}
+$('t1').onclick=()=>tab(0);$('t2').onclick=()=>tab(1);
+$('list').onscroll=later;$('tx').onscroll=()=>{railLater();nearby()};const ro=new ResizeObserver(()=>{rows=null;later()});ro.observe($('m'));ro.observe($('seg'));
+$('seg').classList.toggle('pl',D.timed);if(!D.timed){$('fl').hidden=true;$('map').setAttribute('aria-label','Transcript order. Click to jump there')}
+pick(null);
+}</script></body></html>
