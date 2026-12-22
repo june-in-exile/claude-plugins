@@ -12,11 +12,14 @@ button:hover{border-color:var(--g)}:focus-visible{outline:3px solid var(--g);out
 [aria-pressed=true]{background:var(--gbg);color:var(--g);border-color:var(--gfill);font-weight:650}
 header{background:var(--card);padding:14px 20px 12px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
 h1{font-size:22px;line-height:1.2;margin:0;font-weight:750}
+.hd{flex:1 1 300px;min-width:0}#pe{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:4px;font-size:15px;line-height:28px;color:var(--mut)}.mf{display:flex;align-items:flex-start;gap:4px;min-width:0;max-width:100%}.mf:has(#pi){flex:1 1 300px}.mv{overflow-wrap:anywhere;min-width:0}.mv:empty{display:none}
+#pe input{min-width:0;height:28px;border:1px solid var(--gfill);border-radius:6px;background:var(--card);color:var(--ink);padding:0 8px;font:inherit}#pi{flex:1;max-width:640px}
+.mi{position:relative;flex:none;border:0;background:none;color:var(--mut);width:28px;min-height:28px;height:28px;padding:0;margin-left:-4px;display:grid;place-items:center}.mi:hover{color:var(--g);background:var(--soft)}.mi svg{width:19px;height:19px}.mi[data-tip]::after{left:0;right:auto}@media(max-width:640px){.mi[data-tip]::after{display:none}}@media(hover:none){.mi{width:40px;height:40px;margin-left:-10px}#pe{line-height:40px}#pe input{height:40px}}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-items:center;font-size:14px}
 .file{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 11px;min-height:36px;cursor:pointer}.file:hover{border-color:var(--g)}.file:focus-within{outline:3px solid var(--g)}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 #pb{display:flex;align-items:center;gap:12px;padding:9px 20px;border-bottom:1px solid var(--line);background:var(--card);font-size:14px;font-variant-numeric:tabular-nums;position:relative;z-index:10}#pb[hidden]{display:none}
-#pb button{min-height:40px;background:var(--card)}#pp{min-width:72px}#sk{flex:1;height:32px;margin:0;accent-color:var(--g);cursor:pointer}
+#pb button{min-height:40px;background:var(--card)}#pp{width:40px;padding:0;display:grid;place-items:center;flex:none}#pp svg{width:20px;height:20px}#sk{flex:1;height:32px;margin:0;accent-color:var(--g);cursor:pointer}
 #sp{position:relative;flex:none}#sm{position:absolute;top:calc(100% + 6px);right:0;width:132px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px;box-shadow:0 8px 24px #343a3e26;display:grid}#sm[hidden]{display:none}#sm button{border:0;text-align:left}#sm button:hover{background:var(--soft)}#sm button[aria-pressed=true]{background:var(--gbg)}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(56px,11vw,170px) 58px minmax(0,1fr)}
 #list,#tx{overflow-y:auto;overscroll-behavior:contain;position:relative}
@@ -59,7 +62,7 @@ mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;paddin
 #lk{flex:1 0 100%;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--mk);border-radius:8px;padding:6px 6px 6px 12px}#lk button{flex:none}.lkg .s p{cursor:copy}.lkg .s:not(.on):hover{background:var(--soft)}
 .cl{position:relative}.grip{position:absolute;left:0;top:10px;width:22px;height:28px;min-height:0;padding:0;border:0;background:none;color:var(--mut);opacity:0;cursor:grab;touch-action:none;display:grid;place-items:center}.grip svg{width:10px;height:16px}.top .grip{left:-20px;top:11px}.cl:hover>.grip,.top:hover .grip,.grip:focus-visible{opacity:.8}.grip:hover{color:var(--g);opacity:1}
 @media(hover:none){.grip{opacity:.55}#list{padding-left:24px!important}.top .grip{left:-24px}.cl{padding-left:26px!important}}
-.s{position:relative}.s .sg{left:-16px;top:4px;width:18px}.s:hover>.sg{opacity:.8}.s>.sg:hover{opacity:1}@media(hover:none){.s .sg{display:none}}#seg p::selection,#seg p *::selection{background:var(--mk);color:inherit}
+.s.pull{background:var(--mk)}#seg p::selection,#seg p *::selection{background:var(--mk);color:inherit}
 .drag,.drag *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}.src{opacity:.4}.into{background:var(--mk)!important}.dt .cl,.dt .add{display:none}.dt #links{visibility:hidden}
 #dl{position:fixed;height:3px;border-radius:2px;background:var(--gfill);z-index:15;pointer-events:none}#dg{position:fixed;left:0;top:0;z-index:16;pointer-events:none;background:var(--card);border:1px solid var(--gfill);border-radius:8px;padding:5px 12px;font-size:15px;box-shadow:0 8px 24px #343a3e33;white-space:nowrap}
 #ud{position:fixed;left:20px;bottom:20px;z-index:20;display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:8px;padding:7px 8px 7px 16px;font-size:15px;box-shadow:0 8px 24px #343a3e40;max-width:calc(100vw - 40px)}#ud button{background:none;border:0;color:var(--mk);font-weight:650;flex:none}
@@ -70,11 +73,11 @@ mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;paddin
 @media(max-width:640px){#pb{flex-wrap:wrap;padding:8px 14px;gap:8px}#sk{order:5;flex:1 0 100%}#sp{margin-left:auto}.tabs{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}.tabs button{flex:1;min-height:44px}main{grid-template-columns:minmax(0,1fr) 40px 44px}#tx{display:none;grid-column:1}main.tx{grid-template-columns:minmax(0,1fr) 44px}main.tx #lw,main.tx #links{display:none}main.tx #tx{display:block;order:-1}.tools{margin:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div><h1>__TITLE__</h1></div>
+<header><div class="hd"><h1>__TITLE__</h1><div id="pe"></div></div>
 <div class="tools"><button id="copy">複製會議記錄</button><label class="file" id="fl">載入錄音檔<input type="file" id="aud" accept="audio/*,video/*"></label></div></header>
-<div id="pb" hidden><button id="pp" title="空白鍵播放／暫停，← → 倒退／快轉 5 秒">播放</button><span id="now">0:00</span><input id="sk" type="range" min="0" max="1" step="1" value="0" aria-label="錄音播放位置"><span id="dur">0:00</span><div id="sp"><button id="sb" aria-expanded="false" aria-controls="sm">速度 1×</button><div id="sm" hidden></div></div><audio id="player"></audio></div>
+<div id="pb" hidden><button id="pp"></button><span id="now">0:00</span><input id="sk" type="range" min="0" max="1" step="1" value="0" aria-label="錄音播放位置"><span id="dur">0:00</span><div id="sp"><button id="sb" aria-expanded="false" aria-controls="sm">速度 1×</button><div id="sm" hidden></div></div><audio id="player"></audio></div>
 <div class="tabs"><button id="t1" aria-pressed="true">摘要</button><button id="t2" aria-pressed="false">逐字稿</button></div>
-<main id="m"><section id="lw" aria-label="摘要"><div class="bar lb"><span id="prog" role="status"></span><button id="fF" aria-pressed="false"></button></div><div id="list"></div></section><svg id="links" aria-hidden="true"></svg><svg id="map" role="img" aria-label="會議時間軸，點擊或拖曳可移到該時間的逐字稿和錄音"></svg>
+<main id="m"><section id="lw" aria-label="摘要"><div class="bar lb"><span id="prog" role="status"></span><button id="fF" aria-pressed="false" title="只看待確認的重點"></button></div><div id="list"></div></section><svg id="links" aria-hidden="true"></svg><svg id="map" role="img" aria-label="會議時間軸，點擊或拖曳可移到該時間的逐字稿和錄音"></svg>
 <section id="tx" aria-label="逐字稿"><div class="bar"><input id="find" type="search" placeholder="搜尋逐字稿" aria-label="搜尋逐字稿"><button id="fU" class="ic" aria-pressed="false" aria-label="只看沒進摘要的" data-tip="只看沒進摘要的"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="lk" hidden><span>點一句加為出處，再點一次取消。只要其中幾個字，就先選取那幾個字。</span><button id="lo">選好了</button></div></div><div id="seg"></div></section></main>
 <div id="dl" hidden></div><div id="dg" hidden></div>
 <div id="ud" role="status" hidden><span id="um"></span><button id="ub">復原</button></div>
@@ -84,11 +87,11 @@ const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+
 const S=D.seg.map(a=>({id:a[0],t:a[1],ap:a[2],w:a[3],x:a[4],tw:a[5],cov:a[6],p:a[7]})),by={};S.forEach(s=>by[s.id]=s);
 const T=t=>{const h=t/3600|0,m=(t%3600)/60|0,s=String(t%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${s}`:`${m}:${s}`};
 const tl=s=>D.timed?(s.ap?'約 ':'')+T(s.t):`第 ${s.id} 句`;
-/* 使用者改過的重點和標題存在瀏覽器；頁面內容重新整理過時不套用舊的 */
-const KEY=D.key,DOC=KEY+':doc',SIG=(s=>{let h=0;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return s.length+'.'+h})(JSON.stringify(D.top));
-D.top.forEach((t,i)=>t.id='t'+i);const ORIG={};D.top.forEach(t=>t.claims.forEach(c=>ORIG[c.id]=JSON.stringify(c.c)));try{const o=JSON.parse(localStorage.getItem(DOC));if(o?.sig===SIG)D.top=o.top}catch(e){}
+/* 使用者改過的重點和標題存在瀏覽器；每個版本的內容各存一份，互不覆蓋 */
+const KEY=D.key,SIG=(s=>{let h=0;for(let i=0;i<s.length;i++)h=h*31+s.charCodeAt(i)|0;return s.length+'.'+h})(JSON.stringify(D.top)),DOC=KEY+':doc:'+SIG;
+D.top.forEach((t,i)=>t.id='t'+i);const ORIG={};D.top.forEach(t=>t.claims.forEach(c=>ORIG[c.id]=JSON.stringify(c.c)));try{const o=JSON.parse(localStorage.getItem(DOC));if(o)D.top=o.top}catch(e){}
 let C=[],back={};const index=()=>{C=[];back={};D.top.forEach((t,i)=>t.claims.forEach(c=>{c.ti=i;C.push(c);c.c.forEach(([s])=>{(back[s]=back[s]||[]).includes(c)||back[s].push(c)})}));const tw=new Set(S.filter(s=>back[s.id]).map(s=>s.tw));S.forEach(s=>s.cov=!!(back[s.id]||back[s.tw]||tw.has(s.id)))};index();
-const store=()=>{try{localStorage.setItem(DOC,JSON.stringify({sig:SIG,top:D.top}))}catch(e){}},keep=()=>{index();store();commit()};let nid=0;const uid=()=>'u'+Date.now().toString(36)+(nid++);
+const store=()=>{try{localStorage.setItem(DOC,JSON.stringify({top:D.top}))}catch(e){}},keep=()=>{index();store();commit()};let nid=0;const uid=()=>'u'+Date.now().toString(36)+(nid++);
 let V={};try{V=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 for(const k in V){const v=V[k];if(v?.fix&&v.k===undefined)V[k]=v.ok?'ok':{fix:v.fix,k:1}}
 const old={bad:'有誤',ask:'要再問'},fix=c=>V[c.id]?.fix,done=c=>V[c.id]==='ok'||!!V[c.id]?.k,say=c=>fix(c)||c.x;
@@ -98,7 +101,7 @@ let ed=false,ren=null;const state=()=>JSON.stringify([D.top,V]);let cur=state(),
 const commit=()=>{if(ed||ren||C.some(c=>c.me&&!c.x.trim()&&!c.c.length))return;const s=state();if(s===cur)return;past.push(cur);if(past.length>100)past.shift();next=[];cur=s;$('ud').hidden=true};
 const changed=c=>!c.me&&(!!fix(c)||JSON.stringify(c.c)!==ORIG[c.id]);
 const badge=c=>(!done(c)&&(c.f||old[V[c.id]])?'<span class="dot" role="img" aria-label="待確認"></span>':'')+(changed(c)?'<button class="rst" data-rst="1" aria-label="還原成原本整理的內容" title="還原成原本整理的內容"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+`<button class="ck" role="checkbox" data-ok="1" aria-checked="${done(c)}" aria-label="確認沒問題" title="確認沒問題（X）"></button>`,bk=c=>[done(c),changed(c)].join();
-const prog=()=>{$('prog').textContent=`已核對 ${C.filter(done).length} / ${C.length}`;$('fF').textContent=`只看待確認（${C.filter(c=>c.f&&!done(c)).length}）`};
+const prog=()=>{$('prog').textContent=`已核對 ${C.filter(done).length} / ${C.length}`;$('fF').textContent=`待確認 (${C.filter(c=>c.f&&!done(c)).length})`};
 let rd=null,ts=null,open=new Set([D.top[0]?.id]),link=false,qs=false,sel=null,qi=0,flag=false,unc=false,find='';
 
 function list(){
@@ -126,7 +129,7 @@ function segs(){
     if(s.ap&&!pa&&!f&&D.est.length)h+=`<div class="gap">從 ${T(s.t)} 起，匯出檔把一長段合併成一個時間戳，這裡的句子時間是依字數估算的。</div>`;pa=s.ap;
     let x=E(s.x);for(const q of cur.get(s.id)||[])x=x.replace(E(q),m=>`<mark>${m}</mark>`);
     const b=back[s.id];
-    h+=`<div class="s${b?' c':''}${cur.has(s.id)?' on':''}${tw.has(s.id)?' tw':''}" id="s${s.id}" data-s="${s.id}">${D.timed?`<button class="t" data-play="${s.t}" title="跳到錄音">${tl(s)}</button>`:`<span class="t">${tl(s)}</span>`}<button class="grip sg" tabindex="-1" aria-hidden="true" title="拖到左邊的重點，加為出處">${DOTS}</button><p>${D.names&&s.w!=='?'?`<b class="who">${E(s.w)}</b> `:''}${x}</p></div>`}
+    h+=`<div class="s${b?' c':''}${cur.has(s.id)?' on':''}${tw.has(s.id)?' tw':''}" id="s${s.id}" data-s="${s.id}">${D.timed?`<button class="t" data-play="${s.t}" title="跳到錄音">${tl(s)}</button>`:`<span class="t">${tl(s)}</span>`}<p>${D.names&&s.w!=='?'?`<b class="who">${E(s.w)}</b> `:''}${x}</p></div>`}
   $('seg').innerHTML=h||'<p class="none">沒有符合的句子。</p>';rows=null;lit();
 }
 const mid=(el,box)=>{const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return a.top-b.top};
@@ -239,17 +242,19 @@ function give(n,q){let c;if(n.dataset.c)c=C.find(c=>c.id==n.dataset.c);else{cons
 /* 選取的範圍可以跨好幾句，每句各成一個出處 */
 const picked=()=>{const g=getSelection(),o=[];if(!g.rangeCount||g.isCollapsed)return o;const R=g.getRangeAt(0);for(const e of $('seg').querySelectorAll('.s')){const p=e.querySelector('p');if(!R.intersectsNode(p))continue;const a=document.createRange();a.selectNodeContents(p);const w=p.querySelector('.who');if(w)a.setStartAfter(w);
   if(R.compareBoundaryPoints(Range.START_TO_START,a)>0)a.setStart(R.startContainer,R.startOffset);if(R.compareBoundaryPoints(Range.END_TO_END,a)<0)a.setEnd(R.endContainer,R.endOffset);const q=String(a).trim(),s=by[e.dataset.s];if(q&&s.x.includes(q))o.push([s.id,q])}return o};
-$('seg').addEventListener('mousedown',e=>{if(dg?.q&&!e.target.closest('.sg'))e.preventDefault()});
+/* 按住整句往左拖就帶走整句；還在逐字稿裡移動時是一般的選字，拖出左緣才算拖曳。先選了字再拖，就只帶那幾個字 */
+$('seg').addEventListener('mousedown',e=>{if(dg?.q&&!dg.far)e.preventDefault()});
 $('seg').addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch'||link)return;const r=e.target.closest('.s');if(!r)return;let q=null;const s=by[r.dataset.s];
-  if(e.target.closest('.sg'))q=[[s.id,s.x]];else{const g=getSelection();if(g.rangeCount&&!g.isCollapsed&&[...g.getRangeAt(0).getClientRects()].some(b=>e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom))q=picked()}
-  if(q?.length)dg={q,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,p:e.pointerId}});
+  {const g=getSelection();if(g.rangeCount&&!g.isCollapsed&&[...g.getRangeAt(0).getClientRects()].some(b=>e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom))q=picked()}
+  const far=!q?.length;if(far)q=[[s.id,s.x]];dg={q,far,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,p:e.pointerId}});
 const drift=()=>{if(!dg?.on)return;const L=$('list'),b=L.getBoundingClientRect();if(dg.q&&dg.x>b.right){requestAnimationFrame(drift);return}const u=dg.y-b.top-56,v=b.bottom-40-dg.y,n=u<0?Math.max(-14,u/4):v<0?Math.min(14,-v/4):0;if(n){L.scrollTop+=n;aim()}requestAnimationFrame(drift)};
 $('list').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g||e.button)return;const t=g.dataset.grip==='t'?D.top[g.dataset.gi]:null,c=t?null:C.find(c=>c.id==g.dataset.gi);if(ren)named(true);dg={t,c,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,p:e.pointerId}});
 document.addEventListener('pointermove',e=>{if(!dg||e.pointerId!==dg.p)return;dg.x=e.clientX;dg.y=e.clientY;
+  if(dg.far){if(!dg.on&&dg.x>=$('tx').getBoundingClientRect().left)return;getSelection().removeAllRanges();$('s'+dg.q[0][0])?.classList.add('pull')}
   if(!dg.on){if(Math.hypot(dg.x-dg.x0,dg.y-dg.y0)<4)return;dg.on=true;if(!dg.q)getSelection().removeAllRanges();document.body.classList.add('drag');$('m').classList.toggle('dt',!!dg.t);
     if(!dg.q)$(dg.t?'top'+D.top.indexOf(dg.t):'c'+dg.c.id).classList.add('src');$('dg').textContent=short(dg.q?`「${dg.q[0][1]}」`+(dg.q.length>1?` 等 ${dg.q.length} 句`:''):dg.t?dg.t.topic:say(dg.c).trim()||BLANK);$('dg').hidden=false;drift()}aim()});
-const drop=ok=>{const d=dg;dg=null;clearTimeout(ex);if(d?.q&&!d.on)getSelection().removeAllRanges();if(!d?.on)return;moved=true;setTimeout(()=>moved=false);document.body.classList.remove('drag');$('m').classList.remove('dt');$('dg').hidden=$('dl').hidden=true;
-  if(d.q){for(const x of $('list').querySelectorAll('.into'))x.classList.remove('into');if(ok&&d.n){getSelection().removeAllRanges();give(d.n,d.q)}return}
+const drop=ok=>{const d=dg;dg=null;clearTimeout(ex);if(d?.q&&!d.on&&!d.far)getSelection().removeAllRanges();if(!d?.on)return;moved=true;setTimeout(()=>moved=false);document.body.classList.remove('drag');$('m').classList.remove('dt');$('dg').hidden=$('dl').hidden=true;
+  if(d.q){$('seg').querySelector('.pull')?.classList.remove('pull');for(const x of $('list').querySelectorAll('.into'))x.classList.remove('into');if(ok&&d.n){getSelection().removeAllRanges();give(d.n,d.q)}return}
   if(!ok||!d.s){stay(list);return}
   if(d.t){const a=D.top.indexOf(d.t);D.top.splice(a,1);D.top.splice(d.s.i>a?d.s.i-1:d.s.i,0,d.t);keep();list();const L=$('list'),n=$('sec'+D.top.indexOf(d.t)),y=mid(n,L);if(y<0||y>L.clientHeight-60)L.scrollTop+=y-60;draw();return}
   place(d.c,D.top[d.s.i],d.s.k)};
@@ -270,7 +275,7 @@ function finish(how){if(!ed)return;ed=false;const c=sel;if(how==='no'){const[x,v
   $('fx').outerHTML=hh(c,true);keep();mark(c);if(how!=='blur')$('c'+c.id).querySelector('.h').focus({preventScroll:true})}
 $('list').addEventListener('focusout',e=>{if(e.target.id==='fx'&&document.activeElement!==e.target)finish('blur')});
 function reset(c){delete V[c.id];c.c=JSON.parse(ORIG[c.id]);save();keep();if(c===sel){qi=0;qs=false}const y=$('tx').scrollTop;stay(()=>{list();segs()});$('tx').scrollTop=y;draw();undo('已還原成原本整理的內容')}
-function hop(from,to){if(!from.length)return;const g=c=>JSON.stringify([D.top[c.ti].id,c.x,c.c,V[c.id]]),o=new Map(C.map(c=>[c.id,g(c)])),id=sel?.id,y=$('tx').scrollTop;to.push(cur);cur=from.pop();[D.top,V]=JSON.parse(cur);index();store();save();
+function hop(from,to){if(!from.length)return;const g=c=>JSON.stringify([D.top[c.ti].id,c.x,c.c,V[c.id]]),o=new Map(C.map(c=>[c.id,g(c)])),id=sel?.id,y=$('tx').scrollTop;to.push(cur);cur=from.pop();[D.top,V]=JSON.parse(cur);index();store();save();meta();
   sel=C.find(c=>c.id===id)||null;qs=false;ts=null;qi=0;linking(false);$('ud').hidden=true;const d=C.find(c=>o.get(c.id)!==g(c));if(d)open.add(D.top[d.ti].id);stay(()=>{list();segs()});$('tx').scrollTop=y;if(d)$('c'+d.id)?.scrollIntoView({block:'nearest'});draw()}
 document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey||dg||e.target.closest?.('input:not([type=range]),textarea'))return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?hop(next,past):hop(past,next)}else if(k==='y'){e.preventDefault();hop(next,past)}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.repeat||e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('button,input,textarea,label,[role=button]'))return;const ti=D.top.findIndex(t=>t.id===ts);if(ti>=0){e.preventDefault();rename(ti)}else if(sel){e.preventDefault();startEdit()}});
@@ -285,7 +290,7 @@ document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return
   e.preventDefault();if(e.key==='ArrowUp'||e.key==='ArrowDown'){$('tx').scrollTop+=e.key==='ArrowDown'?80:-80;return}
   const p=$('player');if(p.src&&D.timed){pin=null;p.currentTime=Math.max(0,Math.min(p.duration||1e9,p.currentTime+(e.key==='ArrowRight'?5:-5)))}});
 $('sk').onpointerup=e=>e.target.blur();
-$('seg').onclick=e=>{const r=e.target.closest('.s');if(!r||moved||e.target.closest('.sg'))return;const tb=e.target.closest('[data-play]');if(link&&sel&&!tb){cite(r);return}if(!tb&&String(getSelection()))return;play(by[r.dataset.s]);if(tb)return;
+$('seg').onclick=e=>{const r=e.target.closest('.s');if(!r||moved)return;const tb=e.target.closest('[data-play]');if(link&&sel&&!tb){cite(r);return}if(!tb&&String(getSelection()))return;play(by[r.dataset.s]);if(tb)return;
   const s=e.target.closest('.s.c');if(!s)return;const l=back[s.dataset.s],c=l[(l.indexOf(sel)+1)%l.length];if(flag&&!c.f)flag=false;const y=s.getBoundingClientRect().top;
   pick(c,c.c.findIndex(([i])=>i==s.dataset.s),true);const n=$('s'+s.dataset.s);$('tx').scrollTop+=n.getBoundingClientRect().top-y;tab(0);draw()};
 $('links').onclick=e=>{const l=e.target.closest('[data-l]'),c=l&&C.find(c=>c.id==l.dataset.l);if(c)pick(c,+l.dataset.k,true)};
@@ -304,17 +309,32 @@ $('aud').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('player')
   const menu=o=>{sm.hidden=!o;$('sb').setAttribute('aria-expanded',o)},pos=()=>{$('sk').value=p.currentTime;$('now').textContent=T(p.currentTime|0);$('sk').setAttribute('aria-valuetext',T(p.currentTime|0))};
   const speeds=()=>{sm.innerHTML=R.map(r=>`<button data-r="${r}" aria-pressed="${r===rate}">${r}×</button>`).join('');$('sb').textContent=`速度 ${rate}×`};speeds();
   p.ondurationchange=()=>{if(isFinite(p.duration)){$('sk').max=Math.floor(p.duration);$('dur').textContent=T(p.duration|0)}};
-  p.onloadedmetadata=()=>{p.playbackRate=rate;pos()};p.ontimeupdate=()=>{pos();track()};p.onplay=()=>$('pp').textContent='暫停';p.onpause=()=>$('pp').textContent='播放';
+  p.onloadedmetadata=()=>{p.playbackRate=rate;pos()};p.ontimeupdate=()=>{pos();track()};
+  const face=()=>{const l=p.paused?'播放':'暫停';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+'（空白鍵），← → 倒退／快轉 5 秒'};p.onplay=p.onpause=face;face();
   p.onerror=()=>$('dur').textContent='無法播放這個檔案';
   const flip=()=>p.paused?p.play().catch(()=>{}):p.pause();$('pp').onclick=flip;
   /* 空白鍵一律是播放／暫停，不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
-  for(const k of['keydown','keyup'])document.addEventListener(k,e=>{if(e.code!=='Space'||e.isComposing||!p.src||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn'))return;e.preventDefault();e.stopPropagation();if(k==='keydown'&&!e.repeat)flip()},true);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;$('now').textContent=T(+e.target.value)};
+  for(const k of['keydown','keyup'])document.addEventListener(k,e=>{if(e.code!=='Space'||e.isComposing||!p.src||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#pe input'))return;e.preventDefault();e.stopPropagation();if(k==='keydown'&&!e.repeat)flip()},true);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;$('now').textContent=T(+e.target.value)};
   $('sb').onclick=()=>menu(sm.hidden);sm.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rate=+b.dataset.r;p.playbackRate=rate;speeds();menu(false);$('sb').focus()};
   document.addEventListener('click',e=>{if(!e.target.closest('#sp'))menu(false)});$('sp').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('sb').focus()}}}
+/* 時間和與會人員（選填）：點圖示或點兩下文字就能改，清空等於拿掉。值存在 V，和其他修改一樣可以復原 */
+const F={w:{k:'@when',d:D.when||'',n:'時間',i:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>'},p:{k:'@people',d:D.people||'',n:'與會人員',i:'<circle cx="9" cy="8" r="4"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.3a4 4 0 0 1 0 7.4M18.3 14.6a6.5 6.5 0 0 1 3.2 5.9"/>'}};
+let fe=null;const val=f=>V[F[f].k]??F[f].d;
+function meta(){$('pe').innerHTML=Object.keys(F).map(f=>{const w=val(f),l=(w?'':'新增')+F[f].n,[d,h]=w.split(' ');
+    return`<div class="mf" data-f="${f}"><button class="mi" aria-label="${l}" data-tip="${l}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${F[f].i}</svg></button>`+(fe!==f?`<span class="mv">${E(w)}</span>`:f==='p'?`<input id="pi" aria-label="與會人員" value="${E(w)}">`:`<input id="wd" type="date" max="9999-12-31" aria-label="日期" value="${E(d||'')}"><input id="wt" type="time" aria-label="幾點（可不填）" value="${E(h||'')}">`)+'</div>'}).join('');draw()}
+function mopen(f,pop){fe=f;meta();const x=$(f==='p'?'pi':'wd');x.focus();if(f==='p')x.setSelectionRange(x.value.length,x.value.length);else if(pop)try{x.showPicker()}catch(e){}}
+function mdone(ok){const f=fe;if(!f)return;let v;if(f==='p')v=$('pi').value.trim();else{const d=$('wd'),h=$('wt');v=d.value&&d.value+(h.value?' '+h.value:'');if(d.validity.badInput||h.validity.badInput)ok=false}
+  fe=null;if(ok){if(v===F[f].d)delete V[F[f].k];else V[F[f].k]=v;save();commit()}meta()}
+const mf=e=>e.target.closest('.mf')?.dataset.f;
+$('pe').onmousedown=e=>{if(fe&&e.target.closest('.mi'))e.preventDefault()};
+$('pe').onclick=e=>{if(!e.target.closest('.mi'))return;const f=mf(e);if(fe!==f){mdone(true);mopen(f,true)}else if(f==='w')try{$('wd').showPicker()}catch(e){}};
+$('pe').ondblclick=e=>{if(e.target.className==='mv'){getSelection().removeAllRanges();mopen(mf(e))}};
+$('pe').addEventListener('focusout',e=>{if(fe&&e.target.matches('input')&&document.activeElement!==e.target&&!(e.relatedTarget?.matches('input')&&$('pe').contains(e.relatedTarget)))mdone(true)});
+$('pe').addEventListener('keydown',e=>{if(!e.target.matches('input'))return;e.stopPropagation();if(e.isComposing||e.keyCode===229||e.repeat)return;if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();const f=fe;mdone(e.key==='Enter');$('pe').querySelector(`[data-f=${f}] .mi`).focus()}});meta();
 $('copy').onclick=async()=>{
   const top=D.top.map(t=>({topic:t.topic,claims:t.claims.filter(c=>say(c).trim())})).filter(t=>t.claims.length);
-  const txt=D.title+'\n\n'+top.map(t=>t.topic+'\n'+t.claims.map(c=>'• '+say(c)).join('\n')).join('\n\n');
-  const htm=`<h2>${E(D.title)}</h2>`+top.map(t=>`<h3>${E(t.topic)}</h3><ul>${t.claims.map(c=>`<li>${E(say(c))}</li>`).join('')}</ul>`).join('');
+  const pw=Object.keys(F).filter(val).map(f=>F[f].n+'：'+val(f)),txt=D.title+'\n'+pw.map(l=>l+'\n').join('')+'\n'+top.map(t=>t.topic+'\n'+t.claims.map(c=>'• '+say(c)).join('\n')).join('\n\n');
+  const htm=`<h2>${E(D.title)}</h2>`+(pw.length?`<p>${pw.map(E).join('<br>')}</p>`:'')+top.map(t=>`<h3>${E(t.topic)}</h3><ul>${t.claims.map(c=>`<li>${E(say(c))}</li>`).join('')}</ul>`).join('');
   let ok=false;try{await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([txt],{type:'text/plain'}),'text/html':new Blob([htm],{type:'text/html'})})]);ok=true}
   catch(e){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();const f=e=>{e.preventDefault();e.clipboardData.setData('text/plain',txt);e.clipboardData.setData('text/html',htm)};document.addEventListener('copy',f);try{ok=document.execCommand('copy')}catch(e){}document.removeEventListener('copy',f);a.remove()}
   $('copy').textContent=ok?'已複製':'無法複製';setTimeout(()=>$('copy').textContent='複製會議記錄',1800)};
