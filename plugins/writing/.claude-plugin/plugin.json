@@ -1,7 +1,7 @@
 {
   "name": "writing",
-  "version": "0.2.1",
-  "description": "Writing skills: /writing:experiment backs an article's claims with experiments you run yourself, putting the commands into the article as evidence blocks and captioning your screenshots; /writing:resume rewrites resume bullets around the evidence you already have, without inventing any.",
+  "version": "0.3.0",
+  "description": "Writing skills: /writing:experiment backs an article's claims with experiments you run yourself, putting the commands into the article as evidence blocks and captioning your screenshots; /writing:resume rewrites resume bullets around the evidence you already have, without inventing any; /writing:meeting turns a meeting transcript into a summary page where every point links back to the sentence it came from.",
   "author": {
     "name": "june-in-exile",
     "url": "https://github.com/june-in-exile"
