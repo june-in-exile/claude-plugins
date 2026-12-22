@@ -40,32 +40,45 @@ Read it in parts through to the last line. Don't stop at the opening or search i
 ## 3. Write claims.json
 
 ```json
-[{"topic": "Launch", "claims": [
-  {"text": "Move the launch to March 14 so the payment tests can finish.",
-   "cites": [[42, "let's push it to the fourteenth"]],
-   "flag": "Nobody was named as the owner."}
-]}]
+{"conclusion": [
+   {"text": "The launch moves to March 14.", "cites": [[42, "let's push it to the fourteenth"]]}],
+ "actions": [
+   {"topic": "Engineering", "claims": [
+     {"text": "Ann", "children": [
+       {"text": "Finish the payment tests by March 7", "cites": [[57, "payment tests done a week before"]]}]}]}],
+ "summary": [
+   {"topic": "Ann - Launch", "claims": [
+     {"text": "Why it moved: a third of the payment tests still fail", "cites": [[31, "like a third are still failing"]],
+      "flag": "No source was given for the number."}]}]}
 ```
 
-- `text`: one thing per sentence, clear to someone who hasn't read the transcript. Include the owner and the deadline when they were said. The page shows no category labels, so the sentence itself must make clear whether something is a task, a decision, still open, or only one person's view. Never write an opinion up as a decision.
-- `cites`: `[sentence number, a short excerpt copied verbatim from that sentence]`. Pick the part that directly supports the point, about 6 to 30 characters in Chinese or a short phrase in English, and keep the original typos, script and punctuation. Most points need 1 to 4. When a conclusion is pieced together from several places, cite each one.
+The page and the copied minutes both follow this order: **conclusion → actions → summary**. A busy reader learns what was decided and what to do from the first two alone.
+
+- `conclusion`: 2 to 4 sentences, one point each, about 50 to 100 characters in Chinese or 40 to 70 words in English altogether. Give the meeting's direction and its most important decisions, not how it got there. Copying joins them into one paragraph, so they should read on from each other and end with punctuation.
+- `actions`: what happens next, each starting with a verb, with the deadline if one was said. `topic` is who it is for (everyone, a team, other). When one person has several tasks, use the name as a point and put the tasks in its `children`; the name itself needs no source. For a single task, write "Name: task". If nobody was named, add "(no owner yet)" and never assign one yourself. Something only suggested, with no decision to do it, stays in the summary.
+- `summary`: the content and details, by topic. When it is clear who presented or owns a topic, title it "Name - topic". Don't repeat what is already an action; keep the background, reasons and approach.
+
+Write the summary first, move the tasks in it to the actions, and write the conclusion last, so that it covers the whole meeting. If there are no actions, leave the list empty rather than invent some.
+
+- `text`: one thing per sentence, clear to someone who hasn't read the transcript. Include the owner and the deadline when they were said. The sentence itself must make clear whether something is decided, still open, or only one person's view. Never write an opinion up as a decision.
+- `cites`: `[sentence number, a short excerpt copied verbatim from that sentence]`. Pick the part that directly supports the point, about 6 to 30 characters in Chinese or a short phrase in English, and keep the original typos, script and punctuation. Most points need 1 to 4. When a sentence is pieced together from several places, cite each one.
 - `children` (optional): sub-points, in the same format as points, nested as deep as needed. When a point only explains another one (its reason, a detail, a step, an example), put it in that point's `children`; keep independent points side by side. Each sub-point needs its own `cites` and must make sense on its own. One level is usually enough, so don't nest for the sake of it.
 - `flag` (optional): why the reader should check this point themselves. Name the specific doubt, such as two tracks that differ, a contradiction, an implausible amount, an unclear name, or a number with no source. Leave it out when there is no doubt; flagging too much is the same as flagging nothing.
 
-**Give every topic a thread to follow**, not just a list of points. Answer these in order:
+**Give every summary topic a thread to follow**, not just a list of points. Answer these in order:
 
 1. **What**: the topic's position, goal or decision. From the first sentence alone, the reader knows what the topic is about.
 2. **Why**: the reason behind it, or the problem it answers.
 3. **How**: strategy, approach, owners and timing, most relevant first.
 4. Questions still open come last.
 
-Follow the logic, not the order in which things were said. Split a sentence that mixes what, why and how. Reasons often come up in another part of the meeting, so go back and look for them; if none was given, leave it out and never supply one yourself. Don't prefix sentences with labels like "Why:"; the order and the sentences should make it clear.
+Follow the logic, not the order in which things were said. Split a sentence that mixes what, why and how. Reasons often come up in another part of the meeting, so go back and look for them; if none was given, leave it out and never supply one yourself. A short, specific label at the start helps skimming, such as "Positioning:" or "Pricing:"; avoid empty ones like "What:".
 
 For example, "Support revamp": move all support to live chat → because callers wait 20 minutes on average → open it to members first → a bot takes over at night → who handles night-time handoffs is still open.
 
-Group the points into 3 to 7 topics. Let the content decide how many points there are; a one-hour meeting usually gives 25 to 50.
+Group the summary into 3 to 7 topics. Let the content decide how many points there are; a one-hour meeting usually gives 25 to 50 across all three blocks.
 
-**When the user wants an existing summary checked**: use each of its points as `text`, keep the meaning, and don't quietly fix it. Look for its sources, and keep the summary's own order. If the transcript says something different, explain the difference in `flag`. If there is no source, use `"cites": []` and say so in `flag`.
+**When the user wants an existing summary checked**: make `claims.json` a plain list of topics, `[{"topic": …, "claims": […]}]`, so the page shows only that summary with no extra blocks. Use each of its points as `text`, keep the meaning, and don't quietly fix it. Look for its sources, and keep the summary's own order. If the transcript says something different, explain the difference in `flag`. If there is no source, use `"cites": []` and say so in `flag`.
 
 ## 4. Build the page
 
@@ -77,7 +90,7 @@ Add `--when "2026-01-05 09:30"` (the date alone is fine) and `--people "Ann, Bob
 
 The script compares every excerpt with the transcript, character by character. If one doesn't match, it builds nothing and prints the original sentence. Go back and fix the excerpt; never swap in an unrelated sentence to get past the check. When rebuilding the page for the same meeting, pass the same `--key` so the user's ticks survive.
 
-A match only proves that the words were said, not that you read them correctly. So before building, go over every point once more: from its cited sentences alone, does the conclusion follow? If not, add a source, reword it, or add a `flag`. Then read each topic from the top: does the first sentence say what it is, then why, then how? Finally, skim the passages nothing cites for a missed decision, task or risk.
+A match only proves that the words were said, not that you read them correctly. So before building, go over every point once more: from its cited sentences alone, does the conclusion follow? If not, add a source, reword it, or add a `flag`. Then look at the conclusion and actions alone: would someone who wasn't there understand them, and did the transcript really say each action would be done? Then read each summary topic from the top: does the first sentence say what it is, then why, then how? Finally, skim the passages nothing cites for a missed decision, task or risk.
 
 ## 5. Hand it over
 
@@ -85,9 +98,9 @@ Give the user the HTML file and briefly say:
 
 - How many points there are, how many are flagged, and the one or two doubts most worth checking first.
 - **Checking**: click a point to see its sources in time order, click a source to jump to the sentence; ↑ ↓ move between points. Opening a point doesn't count as checking it; tick the box on its right (/) when it is right.
-- **Editing**: double-click a point or a topic title to edit it (or select it and press Enter); Delete removes the selected one. Delete also removes a selected source or connecting line. Ctrl+Z (⌘Z on a Mac) undoes any step, and ↺ restores a point to the original. Drag the handle on the left to reorder; drop a point onto another to make it a sub-point, or drag it to the left to move it back out (Tab and Shift+Tab do the same). Sub-points move and are deleted together with their point. To add a source, press on a sentence in the transcript and drag it onto a point; for only a few words, select them first, then drag. Opening the point first is fine too: while the recording plays the transcript stays put, and otherwise a ↩ button at the top of the transcript goes back to the sentence you were on; dragging a source from one point to another copies it; a point the user adds can also have none. The meeting's own title is edited the same way. Under it, the calendar icon sets the meeting time (pick or type it) and the + after the attendees adds one name at a time; a pasted list is split at commas. Each name can be edited, deleted or dragged into a new order. Both can stay blank.
+- **Editing**: double-click a point or a topic title to edit it (or select it and press Enter); Delete removes the selected one. Delete also removes a selected source or connecting line. Ctrl+Z (⌘Z on a Mac) undoes any step, and ↺ restores a point to the original. Drag the handle on the left to reorder; drop a point onto another to make it a sub-point, or drag it to the left to move it back out (Tab and Shift+Tab do the same). Sub-points move and are deleted together with their point. Topics and points can also be dragged into another block, such as from the summary into the actions. To add a source, press on a sentence in the transcript and drag it onto a point; for only a few words, select them first, then drag. Opening the point first is fine too: while the recording plays the transcript stays put, and otherwise a ↩ button at the top of the transcript goes back to the sentence you were on; dragging a source from one point to another copies it; a point the user adds can also have none. The meeting's own title is edited the same way. Under it, the calendar icon sets the meeting time (pick or type it) and the + after the attendees adds one name at a time; a pasted list is split at commas. Each name can be edited, deleted or dragged into a new order. Both can stay blank.
 - **Playback**, when there are timestamps: load the recording with the waveform icon at the top right, then click any source or sentence to play from there. Space plays and pauses (hold it for double speed), ← → skip 5 seconds, and the timeline in the middle can be dragged. Playing before a recording is loaded opens a window that asks for it. If times were estimated, warn that playback may land off the sentence; if they are whole seconds, it can be about half a second off. Yogurt keeps two files per meeting, `me` (microphone) and `them` (computer audio); for an in-person meeting, choose the clearer one.
-- **Copying**: the copy icon at the top right copies clean minutes (title, time, attendees, topics and points, with corrections applied) without times, ticks or doubts, so remind the user to look at the unresolved doubts first. Edits live in that browser and are not written back to the HTML file, so what they send to others is the copied text.
+- **Copying**: the copy icon at the top right copies clean minutes (title, time, attendees, conclusion, actions and summary, with corrections applied) without times, ticks or doubts, so remind the user to look at the unresolved doubts first. Edits live in that browser and are not written back to the HTML file, so what they send to others is the copied text.
 - **Reading aloud**: hover over any topic or point and press the speaker icon on its left to have the summary read out from there; a pause button follows the line being read, and Space pauses and resumes whatever is playing, recording or reading. When nothing is playing, picking a topic or point and pressing Space reads from there; Shift+Space does so even while the recording plays. The speed menu at the top right applies to both the recording and the reading. It only uses voices built into the device, so nothing goes to the cloud; without one for the language, it can't read.
 - The keyboard icon at the top right (or ?) lists every shortcut.
 - The file contains the whole transcript, so they should think before sharing it. Never upload or publish it yourself.
