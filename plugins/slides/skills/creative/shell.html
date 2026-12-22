@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Untitled deck</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;overflow:hidden;background:#000;font:16px/1.5 system-ui,sans-serif}
+#stage,.scene{position:fixed;inset:0;overflow:hidden}#stage{touch-action:pan-y;outline:none}
+[hidden]{display:none!important}
+.ui{position:fixed;z-index:10;background:rgba(14,15,19,.94);color:#f3f4f7}
+#notes{left:0;right:0;bottom:0;padding:18px 24px calc(18px + env(safe-area-inset-bottom,0px));font-size:18px;white-space:pre-line}
+#notes small{display:block;color:#a9afbb;font-size:14px}
+#overview{inset:0;overflow:auto;padding:32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;align-content:start}
+#overview button{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;min-height:88px;border:1px solid #444a57}
+#overview button:hover,#overview button:focus-visible,#overview button[aria-current]{border-color:#fff}
+#overview small{display:block;color:#a9afbb}
+#help{right:20px;bottom:20px;padding:14px 18px;white-space:pre-line}
+#live{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* NARRATION: one place and one voice through the whole deck. Restyle it here; set --say per scene for its color. */
+#say{position:fixed;z-index:5;left:max(5vw,20px);right:max(5vw,20px);top:max(5vh,20px);pointer-events:none;color:var(--say,#111);text-wrap:pretty}
+#say b{display:block;font-size:clamp(23px,min(3vw,5.4vh),80px);line-height:1.3;font-weight:700}
+#say span{display:block;margin-top:.45em;font-size:clamp(16px,min(1.55vw,2.8vh),40px);line-height:1.55;max-width:46em}
+/* SCENE STYLES: scope each rule to its scene, e.g. .scene[data-name="Opening"] h1 */
+.placeholder{display:grid;place-content:center;height:100%;background:#fff;color:#222;font-size:28px}
+</style></head><body>
+<main id="stage" tabindex="0" aria-label="Presentation"></main><div id="say" aria-live="polite"></div><div id="live" aria-live="polite"></div>
+<div id="notes" class="ui" hidden></div><div id="overview" class="ui" hidden></div>
+<div id="help" class="ui" hidden>→ or click: next
+←: back
+O: overview
+N: speaker notes
+F: full screen
+Esc: close</div>
+<script>
+{
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+
+/* ================= SCENES: replace all of them =================
+{
+  name:    shown in the overview, read out by screen readers
+  beats:   [seconds, ...]   one entry per press; how long that beat's change takes
+  says:    [['The point, as a full sentence.', 'Why, or what the picture shows.'], ...]
+           the narration on screen, one entry per beat. Read alone, in order, it is the whole argument.
+  say:     its color on this scene, e.g. '#fff'
+  notes:   ['...', ...]     extra detail for a speaker, one entry per beat; nothing the viewer needs
+  overlap: seconds the previous scene stays visible underneath while this one arrives (default 0, a cut)
+  make(el, deck){ ... return {frame(s), start(), stop()} }
+}
+make runs once, before the scene is first shown, with el an empty full-window <section>. Fill it with anything.
+el may be hidden then, so take sizes from s.w and s.h.
+frame(s) runs every frame while the scene is visible:
+  s.p      progress of each beat, 0 to 1, linear. Beats not reached yet are 0.
+  s.beat   the current beat
+  s.t      seconds since the scene arrived, for idle motion. Fixed in still frames.
+  s.enter  0 to 1 while arriving, s.exit 0 to 1 while leaving (both over the overlap)
+  s.top    where the narration ends, in px, the same for all beats of a scene. Draw below it.
+  s.w s.h  window size.   s.mouse  {x,y}, -1 to 1
+start() and stop() are optional: called when the scene arrives and after it is gone.
+deck.shared is an object all scenes can use, for one WebGL renderer for example.
+Pressing a button, link or input inside a scene does not advance the deck. Add data-hold to anything else the viewer clicks or drags.
+*/
+const SCENES=[
+{name:'Placeholder, HTML',beats:[.5,1],says:[['The first point.','What it means.'],['The second point.']],notes:['First beat.','Second beat.'],
+ make(el){el.innerHTML='<div class="placeholder"><div>Replace this scene</div></div>';const d=el.querySelector('.placeholder div');
+  return{frame(s){d.style.opacity=s.p[0];d.style.transform=`translateY(${-80*ease(s.p[1])}px)`}}}},
+{name:'Placeholder, canvas',beats:[.5,1],overlap:.6,says:[['The next point follows from it.'],['And its consequence.']],notes:['Arrives over the previous scene.','Second beat.'],
+ make(el){const c=document.createElement('canvas'),g=c.getContext('2d');c.style.cssText='width:100%;height:100%;display:block';el.append(c);
+  return{frame(s){const r=Math.min(devicePixelRatio||1,2),W=Math.round(s.w*r),H=Math.round(s.h*r);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+   g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,s.w,s.h);g.fillStyle='#ddd';g.fillRect(0,0,s.w*ease(s.enter),s.h);
+   g.fillStyle='#222';g.fillRect(s.w/2-40,s.h/2-40-80*ease(s.p[1]),80*s.p[0],80)}}}}
+];
+
+/* ================= SHELL: navigation and timing, no look of its own ================= */
+const $=q=>document.querySelector(q),stage=$('#stage');
+const still=new URLSearchParams(location.search).has('still')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+// One frame per beat, numbered through the whole deck. The address #5 opens the fifth.
+const FRAMES=SCENES.flatMap((s,i)=>s.beats.map((_,b)=>[i,b]));
+const deck=window.deck={total:FRAMES.length,shared:{},go,next:()=>go(cur+1),back:()=>go(cur-1)};
+const made=[],mouse={x:0,y:0};
+let cur=-1,began=[],arrived=0,leaving=null,preload;
+const clock=()=>performance.now()/1000;
+function open(i){if(!made[i]){const el=document.createElement('section');el.className='scene';el.dataset.name=SCENES[i].name;el.hidden=true;stage.append(el);made[i]={el,...SCENES[i].make(el,deck)}}return made[i]}
+// Narration: s.top comes from the tallest entry of a scene, so the picture stays put between beats.
+const say=$('#say'),write=([a,b]=[])=>{const h=document.createElement('b'),p=document.createElement('span');h.textContent=a||'';p.textContent=b||'';say.replaceChildren(...(b?[h,p]:a?[h]:[]))};
+let tops={},topKey='';
+function top(i){const k=innerWidth+'x'+innerHeight;if(k!==topKey){topKey=k;tops={}}
+ if(!(i in tops)){const keep=[...say.childNodes];tops[i]=0;for(const x of SCENES[i].says||[]){write(x);tops[i]=Math.max(tops[i],say.offsetTop+say.offsetHeight)}say.replaceChildren(...keep)}return tops[i]}
+function gone(){if(!leaving)return;const m=made[leaving.i];m.el.hidden=true;m.stop?.();leaving=null}
+function go(k){k=clamp(k,0,FRAMES.length-1);if(k===cur)return;const[i,b]=FRAMES[k],prev=cur<0?null:FRAMES[cur],back=k<cur,now=clock();
+ if(!prev||prev[0]!==i){gone();if(prev)leaving={i:prev[0],began,arrived,beat:prev[1]};
+  const m=open(i);arrived=now;began=SCENES[i].beats.map((_,j)=>j<b?-1e9:Infinity);m.el.hidden=false;m.el.style.zIndex=2;if(leaving)made[leaving.i].el.style.zIndex=1;m.start?.();
+  $('#live').textContent=SCENES[i].name;clearTimeout(preload);if(!still&&i+1<SCENES.length)preload=setTimeout(()=>open(i+1),400)}
+ // Going back lands on the finished beat; anything else plays it.
+ began=began.map((t,j)=>j>b?Infinity:j===b?(back?-1e9:now):Math.min(t,now));
+ top(i);say.style.setProperty('--say',SCENES[i].say||'#111');write(SCENES[i].says?.[b]);
+ cur=k;history.replaceState(null,'','#'+(k+1));panels()}
+function state(i,began,arrived,beat,now,enter,exit){return{p:SCENES[i].beats.map((d,j)=>began[j]===Infinity?0:still?1:clamp((now-began[j])/Math.max(d,.001))),beat,t:still?2:now-arrived,enter,exit,top:top(i),w:innerWidth,h:innerHeight,mouse,still}}
+function tick(){requestAnimationFrame(tick);const now=clock(),[i,b]=FRAMES[cur],over=still?0:SCENES[i].overlap||0,k=over?clamp((now-arrived)/over):1;
+ if(leaving&&k>=1)gone();
+ if(leaving)made[leaving.i].frame?.(state(leaving.i,leaving.began,leaving.arrived,leaving.beat,now,1,k));
+ made[i].frame?.(state(i,began,arrived,b,now,k,0))}
+function panels(){const[i,b]=FRAMES[cur],n=$('#notes');n.textContent=SCENES[i].notes?.[b]||'';const m=document.createElement('small');m.textContent=`${SCENES[i].name}, ${cur+1} of ${FRAMES.length}`;n.prepend(m);
+ [...$('#overview').children].forEach((e,j)=>j===i?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'))}
+SCENES.forEach((s,i)=>{const e=document.createElement('button'),n=document.createElement('small');n.textContent=i+1;e.append(n,s.name);e.onclick=()=>{$('#overview').hidden=true;stage.focus();go(FRAMES.findIndex(f=>f[0]===i))};$('#overview').append(e)});
+const toggle=q=>{const e=$(q);e.hidden=!e.hidden;if(q==='#overview')e.hidden?stage.focus():e.children[FRAMES[cur][0]].focus()};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target,k=e.key;
+ if(k==='Escape'){for(const q of['#overview','#notes','#help'])$(q).hidden=true;stage.focus();return}
+ if(t.closest?.('input,textarea,select,[contenteditable]'))return;
+ if(k==='o'||k==='O')return toggle('#overview');
+ if(!$('#overview').hidden||(t.closest?.('button,a')&&(k===' '||k==='Enter')))return;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();deck.next()}
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();deck.back()}
+ else if(k==='Home')go(0);else if(k==='End')go(FRAMES.length-1);
+ else if(k==='n'||k==='N')toggle('#notes');else if(k==='?')toggle('#help');
+ else if(k==='f'||k==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()});
+let down=null;
+stage.addEventListener('pointerdown',e=>{down=e.button||e.target.closest('button,a,input,textarea,select,label,[data-hold]')?null:[e.clientX,e.clientY]});
+stage.addEventListener('pointerup',e=>{if(!down)return;const dx=e.clientX-down[0],dy=e.clientY-down[1];down=null;
+ if(Math.hypot(dx,dy)<8)deck.next();else if(e.pointerType==='touch'&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))dx<0?deck.next():deck.back()});
+stage.addEventListener('pointercancel',()=>down=null);
+addEventListener('pointermove',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=e.clientY/innerHeight*2-1});
+const hash=()=>(parseInt(location.hash.slice(1))||1)-1;addEventListener('hashchange',()=>go(hash()));
+go(hash());stage.focus();requestAnimationFrame(tick);
+}
+</script></body></html>
