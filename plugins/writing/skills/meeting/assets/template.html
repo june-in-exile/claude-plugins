@@ -111,7 +111,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(V))}catch(e){}};
 let ed=false,ren=null;const state=()=>JSON.stringify([D.top,V]);let cur=state(),past=[],next=[];
 const commit=()=>{if(ed||ren||C.some(c=>c.me&&!c.x.trim()&&!c.c.length))return;const s=state();if(s===cur)return;past.push(cur);if(past.length>100)past.shift();next=[];cur=s;$('ud').hidden=true};
 const changed=c=>!c.me&&(!!fix(c)||JSON.stringify(c.c)!==ORIG[c.id]);
-const badge=c=>(!done(c)&&(c.f||old[V[c.id]])?'<span class="dot" role="img" aria-label="To confirm"></span>':'')+(changed(c)?'<button class="rst" data-rst="1" aria-label="Restore original" title="Restore original"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+`<button class="ck" role="checkbox" data-ok="1" aria-checked="${done(c)}" aria-label="Looks right" title="Looks right (X)"></button>`,bk=c=>[done(c),changed(c)].join();
+const badge=c=>(!done(c)&&(c.f||old[V[c.id]])?'<span class="dot" role="img" aria-label="To confirm"></span>':'')+(changed(c)?'<button class="rst" data-rst="1" aria-label="Restore original" title="Restore original"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+`<button class="ck" role="checkbox" data-ok="1" aria-checked="${done(c)}" aria-label="Looks right" title="Looks right (/)"></button>`,bk=c=>[done(c),changed(c)].join();
 const prog=()=>{$('prog').textContent=`Checked ${C.filter(done).length} / ${C.length}`;$('fF').textContent=`To confirm (${C.filter(c=>c.f&&!done(c)).length})`};
 let rk=null,fast=false,rd=null,ts=null,open=new Set([D.top[0]?.id]),link=false,qs=false,sel=null,qi=0,flag=false,unc=false,find='';
 
@@ -180,8 +180,10 @@ let raf=0;const later=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})
 /* ↑ ↓：切到上一個／下一個重點，跳過標題，收合的標題會自動展開；正在挑出處時改成捲動逐字稿 */
 function step(down){if(link){$('tx').scrollTop+=down?80:-80;return}const L=C.filter(c=>!flag||c.f),b=$('list'),at=sel?C.indexOf(sel):ts?C.findIndex(c=>c.ti>=D.top.findIndex(t=>t.id===ts))-.5:null;
   let c;if(at===null){const e=[...b.querySelectorAll('.cl')].find(e=>mid(e,b)>=50);c=L.find(c=>'c'+c.id===e?.id)||L[0]}else c=down?L.find(c=>C.indexOf(c)>at):L.findLast(c=>C.indexOf(c)<at);
-  if(!c)return;pick(c);cue='c:'+c.id;$('c'+c.id).querySelector('.h').focus({preventScroll:true})}
-function show(){const b=$('list'),e=sel&&$('c'+sel.id);if(!e)return;const a=mid(e,b),z=a+e.offsetHeight;if(a<54||z>b.clientHeight-16)b.scrollTop+=a<54?a-60:Math.min(a-60,z-b.clientHeight+16)}
+  if(!c)return;pick(c);show(down?1:-1);draw();cue='c:'+c.id;$('c'+c.id).querySelector('.h').focus({preventScroll:true})}
+/* 把選中的重點捲進畫面。用 ↑ ↓ 時（go=-1／1）往那個方向多露出一個重點，看得出後面還有 */
+function show(go=0){const b=$('list'),e=sel&&$('c'+sel.id);if(!e)return;const a=mid(e,b),z=a+e.offsetHeight,H=b.clientHeight-16,L=go?[...b.querySelectorAll('.cl,.top[aria-expanded=false]')]:[],n=L[L.indexOf(e)+go],lo=go<0&&n?mid(n,b):a,hi=go>0&&n?mid(n,b)+n.offsetHeight:z;
+  if(lo<54)b.scrollTop+=Math.max(lo-60,Math.min(a-60,z-H));else if(hi>H)b.scrollTop+=Math.min(a-60,hi-H)}
 /* 沒寫字也沒選出處的新重點，離開時自動拿掉 */
 const prune=c=>{const o=sel;if(!o||o===c||!o.me||o.x.trim()||o.c.length)return;const l=D.top[o.ti].claims,k=l.indexOf(o);if(k>=0){l.splice(k,1);keep()}};
 const linking=o=>{link=o;$('lk').hidden=!o;$('seg').classList.toggle('lkg',o)};
@@ -307,7 +309,7 @@ function hop(from,to){if(!from.length)return;const g=c=>JSON.stringify([D.top[c.
 document.addEventListener('keydown',e=>{if(!(e.metaKey||e.ctrlKey)||e.altKey||dg||e.target.closest?.('input:not([type=range]),textarea'))return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?hop(next,past):hop(past,next)}else if(k==='y'){e.preventDefault();hop(next,past)}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.repeat||e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('button,input,textarea,label,[role=button]'))return;const ti=D.top.findIndex(t=>t.id===ts);if(ti>=0){e.preventDefault();rename(ti)}else if(sel){e.preventDefault();startEdit()}});
 const tick=c=>{const v=V[c.id];if(v?.fix)v.k=v.k?0:1;else if(v==='ok')delete V[c.id];else V[c.id]='ok';mark(c)};
-document.addEventListener('keydown',e=>{if((e.code!=='KeyX'&&e.key.toLowerCase()!=='x')||e.repeat||e.metaKey||e.ctrlKey||e.altKey||dg||e.target.closest?.('input,textarea'))return;const a=sel&&$('c'+sel.id)?sel:C.find(c=>'c'+c.id===e.target.closest?.('.cl')?.id);if(a){e.preventDefault();tick(a)}});
+document.addEventListener('keydown',e=>{if(!(e.key==='/'||e.code==='Slash'&&!e.shiftKey&&e.key>'\x7f')||e.repeat||e.metaKey||e.ctrlKey||e.altKey||dg||e.target.closest?.('input,textarea'))return;const a=sel&&$('c'+sel.id)?sel:C.find(c=>'c'+c.id===e.target.closest?.('.cl')?.id);if(a){e.preventDefault();tick(a)}});
 $('list').oninput=e=>{if(e.target.id!=='fx')return;if(sel.me){sel.x=e.target.value;store();mark();return}const v=e.target.value.trim();const k=done(sel);if(v&&v!==sel.x)V[sel.id]={fix:v,k:+k};else if(k)V[sel.id]='ok';else delete V[sel.id];mark()};
 document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;
   if(e.target.id==='fx'){if(e.key==='Escape')finish('no');else if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!e.repeat)finish('ok')}return}
@@ -354,10 +356,10 @@ let rate=1;
   document.addEventListener('click',e=>{if(!e.target.closest('#sp'))menu(false)});$('sp').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('sb').focus()}}}
 /* 快捷鍵清單：按圖示或 ? 打開。開著時其他快捷鍵照常能用，點別處或 Esc 關閉 */
 {const kl=$('kl'),show=o=>{kl.hidden=!o;$('kb').setAttribute('aria-expanded',o)},K=s=>s.split(' ').map(k=>`<kbd>${k}</kbd>`).join(' '),m=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl';
-  kl.innerHTML=[[K('Space'),'Play or pause. If nothing is playing, read the point you picked'],[K('Space')+' <small>hold</small>','Play at 2×'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('X'),'Tick the selected point'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
+  kl.innerHTML=[[K('Space'),'Play or pause. If nothing is playing, read the point you picked'],[K('Space')+' <small>hold</small>','Play at 2×'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('/'),'Tick the selected point'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
   $('kb').onmousedown=e=>e.preventDefault();$('kb').onclick=()=>show(kl.hidden);
   document.addEventListener('click',e=>{if(!e.target.closest('#kp'))show(false)});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kl.hidden){e.preventDefault();e.stopPropagation();show(false)}else if(e.key==='?'&&!e.isComposing&&!e.repeat&&!e.target.closest?.('input:not([type=range]),textarea')){e.preventDefault();show(kl.hidden)}},true)}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kl.hidden){e.preventDefault();e.stopPropagation();show(false)}else if((e.key==='?'||e.key==='？')&&!e.isComposing&&!e.repeat&&!e.target.closest?.('input:not([type=range]),textarea')){e.preventDefault();show(kl.hidden)}},true)}
 /* 標題、時間、與會人員：值存在 V，和其他修改一樣可以復原。標題和名字點兩下或按 Enter 改；與會人員一個名字一格，選到按 Delete 刪除 */
 const SEP=/[,，、;；\n\t]+/,cut=s=>[...new Set(s.split(SEP).map(x=>x.trim()).filter(Boolean))];
 const F={t:{k:'@title',d:D.title,n:'標題'},w:{k:'@when',d:D.when||'',n:'時間',i:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.8V6.5M16 2.8V6.5"/>'},p:{k:'@people',d:cut(D.people||'').join(', '),n:'與會人員',i:'<circle cx="9" cy="8" r="4"/><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0M16 4.3a4 4 0 0 1 0 7.4M18.3 14.6a6.5 6.5 0 0 1 3.2 5.9"/>'}};
@@ -403,7 +405,7 @@ H.addEventListener('input',split);H.addEventListener('compositionend',split);
 H.addEventListener('paste',e=>{const x=e.target,s=e.clipboardData.getData('text/plain');if(x.id!=='pi'||!/[\n\t]/.test(s))return;e.preventDefault();x.setRangeText(s.replace(/\s*[\n\t]+\s*/g,', '),x.selectionStart,x.selectionEnd,'end');split(e)});
 H.addEventListener('keydown',e=>{const t=e.target,k=e.key;
   if(!t.matches('input')){const nt=near(e,'.nt'),tv=near(e,'.tv');if(!nt&&!tv||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
-    if(k==='Enter'||k==='Delete'||k==='Backspace'||k.toLowerCase()==='x'){e.stopPropagation();if(e.repeat)return;if(k==='Enter'){e.preventDefault();mopen(nt?+nt.dataset.n:'t')}else if(nt&&k.length>1){e.preventDefault();unname(+nt.dataset.n)}}return}
+    if(k==='Enter'||k==='Delete'||k==='Backspace'||k==='/'){e.stopPropagation();if(e.repeat)return;if(k==='Enter'){e.preventDefault();mopen(nt?+nt.dataset.n:'t')}else if(nt&&k.length>1){e.preventDefault();unname(+nt.dataset.n)}}return}
   e.stopPropagation();if(e.isComposing||e.keyCode===229||e.repeat)return;
   if(k==='Backspace'&&fe==='add'&&!t.value){e.preventDefault();unname(names().length-1,'#pi');return}
   if(k!=='Enter'&&k!=='Escape')return;e.preventDefault();const f=fe,ok=k==='Enter';if(f==='add'&&ok&&t.value.trim()){mdone(true);mopen('add');return}
