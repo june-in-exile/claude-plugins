@@ -347,18 +347,18 @@ let rate=1;
   const face=()=>{const l=p.paused?'Play':'Pause';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+' (Space, hold for 2×). ← → skip 5 seconds'};p.onpause=()=>{if(!p.ended)cue=null;face()};p.onseeking=()=>{cue=null};p.onplay=()=>{cue=null;hush();face()};face();
   p.onerror=()=>{$('tm').textContent='Can’t play this file'};
   const flip=()=>p.paused?p.play().catch(()=>{}):p.pause();$('pp').onclick=flip;
-  /* 空白鍵：按一下播放／暫停（有東西在播就管那個；沒有的話，念暫停後才點的重點或標題，沒點就接著播），按住變兩倍速、放開恢復（錄音和朗讀都一樣）。不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
+  /* 空白鍵：按一下播放／暫停（有東西在播就管那個；沒有的話，念暫停後才點的重點或標題，沒點就接著播；加 Shift 一律念選中的那個），按住變兩倍速、放開恢復（錄音和朗讀都一樣）。不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
   let dn=false,was=false,held=false,ht=0;const going=()=>rk?on2:!p.paused,sw=()=>rk?talk():flip(),
     boost=on=>{fast=on;p.playbackRate=on?2:rate;label(on?2:rate);refast()},lift=()=>{clearTimeout(ht);dn=false;if(held){held=false;boost(false)}};
-  document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.isComposing||!p.src&&!rk&&!cue||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#hd input'))return;e.preventDefault();e.stopPropagation();
-    if(e.repeat||dn)return;dn=true;was=going();if(!was){if(cue&&cue!==rk)readAt(cue);else sw()}ht=setTimeout(()=>{if(going()){held=true;boost(true)}},300)},true);
+  document.addEventListener('keydown',e=>{const S=e.shiftKey,at=S?sel?'c:'+sel.id:ts?'t:'+ts:cue:cue;if(e.code!=='Space'||e.isComposing||!p.src&&!rk&&!at||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#hd input'))return;e.preventDefault();e.stopPropagation();
+    if(e.repeat||dn||S&&!at)return;dn=true;was=going()&&!(S&&at!==rk);if(!was){if(at&&at!==rk)readAt(at);else sw()}ht=setTimeout(()=>{if(going()){held=true;boost(true)}},300)},true);
   document.addEventListener('keyup',e=>{if(e.code!=='Space'||!dn)return;e.preventDefault();e.stopPropagation();const h=held;lift();if(!h&&was&&going())sw()},true);
   addEventListener('blur',lift);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;clock(+e.target.value)};
   $('sb').onclick=()=>menu(sm.hidden);sm.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rate=+b.dataset.r;p.playbackRate=rate;speeds();refast();menu(false);$('sb').focus()};
   document.addEventListener('click',e=>{if(!e.target.closest('#sp'))menu(false)});$('sp').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('sb').focus()}}}
 /* 快捷鍵清單：按圖示或 ? 打開。開著時其他快捷鍵照常能用，點別處或 Esc 關閉 */
 {const kl=$('kl'),show=o=>{kl.hidden=!o;$('kb').setAttribute('aria-expanded',o)},K=s=>s.split(' ').map(k=>`<kbd>${k}</kbd>`).join(' '),m=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl';
-  kl.innerHTML=[[K('Space'),'Play or pause. If nothing is playing, read the point you picked'],[K('Space')+' <small>hold</small>','Play at 2×'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('/'),'Tick the selected point'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo'],[K('Shift ?'),'Show or hide this list']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
+  kl.innerHTML=[[K('Space'),'Play or pause. If nothing is playing, read the point you picked'],[K('Space')+' <small>hold</small>','Play at 2×'],[K('Shift Space'),'Read the selected point aloud, even while the recording plays'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('/'),'Tick the selected point'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo'],[K('Shift ?'),'Show or hide this list']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
   $('kb').onmousedown=e=>e.preventDefault();$('kb').onclick=()=>show(kl.hidden);
   document.addEventListener('click',e=>{if(!e.target.closest('#kp'))show(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kl.hidden){e.preventDefault();e.stopPropagation();show(false)}else if((e.key==='?'||e.key==='？')&&!e.isComposing&&!e.repeat&&!e.target.closest?.('input:not([type=range]),textarea')){e.preventDefault();show(kl.hidden)}},true)}
