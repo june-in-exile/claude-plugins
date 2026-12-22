@@ -76,7 +76,8 @@ Either one can go into a Heptabase card as an image.
 
 Skills that make presentations people want to click through.
 
-- `/slides:webgl` — turn an article, paper or topic into an interactive deck: one offline HTML file with a WebGL stage where a single set of 3D objects acts out the whole story, and the viewer clicks, drags and slides to find the answer (for example, `/slides:webgl` with a link to a paper). Claude picks a question, a cast and a world that fit the subject, storyboards 6 to 9 scenes, builds them on a dependency-free engine, then checks every scene at desktop and phone sizes. For a single still picture, use `diagram`.
+- `/slides:standard` — turn an article, paper or topic into an interactive deck: one offline HTML file with a WebGL stage where a single set of 3D objects acts out the whole story, and the viewer clicks, drags and slides to find the answer (for example, `/slides:standard` with a link to a paper). Claude picks a question, a cast and a world that fit the subject, storyboards 6 to 9 scenes, builds them on a dependency-free engine, then checks every scene at desktop and phone sizes. For a single still picture, use `diagram`.
+- `/slides:creative` — turn an article, paper or topic into a free-form, cinematic deck: one offline HTML file where a narrator's sentences on screen carry one argument from start to end and every scene is its own full-window picture, in whatever medium makes that sentence clearest (for example, `/slides:creative` with a talk outline). Claude writes the narration first, so the deck can be followed without a speaker, finds a picture for each step in it, then builds them on a shell that handles narration, beats, transitions, overview, speaker notes and phones and has no look of its own. Scenes are made one by one, so it takes longer than `standard`.
 
 ## License
 

@@ -1,9 +1,9 @@
 ---
-name: webgl
-description: Make a lively, interactive slide deck as one offline HTML file, a WebGL stage where a single set of 3D objects acts out the whole story and the viewer clicks, drags and slides to find the answer. Use when the user types /slides:webgl, asks for interactive, animated, 3D or WebGL slides, or wants an article, paper or topic turned into a presentation people will want to open. For a single still picture use the diagram plugin; for an editable PowerPoint file use a pptx skill.
+name: standard
+description: Make a lively, interactive slide deck as one offline HTML file, a WebGL stage where a single set of 3D objects acts out the whole story and the viewer clicks, drags and slides to find the answer. Use when the user types /slides:standard, asks for interactive, animated, 3D or WebGL slides, or wants an article, paper or topic turned into a presentation people will want to open. For a deck where every scene is its own picture, use slides:creative; for a single still picture use the diagram plugin; for an editable PowerPoint file use a pptx skill.
 ---
 
-# WebGL slides
+# Standard slides
 
 A deck is a **stage play**: one cast of objects, on stage from the first scene to the last, acting out one idea. Pages of text with decoration behind them are the thing this skill replaces. Write the deck in the user's language.
 
