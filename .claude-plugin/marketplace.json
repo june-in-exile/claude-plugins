@@ -34,7 +34,7 @@
       "name": "slides",
       "source": "./plugins/slides",
       "description": "Slide skills: turn an article, paper or topic into a lively interactive deck, one offline HTML file with a WebGL stage where a single set of 3D objects acts out the story (webgl).",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }
