@@ -73,7 +73,7 @@ mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;paddin
 [data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 7px);right:0;background:var(--ink);color:#fff;font-size:14px;font-weight:500;line-height:1.4;border-radius:6px;padding:5px 10px;white-space:nowrap;pointer-events:none;visibility:hidden;z-index:5}[data-tip]:hover::after,[data-tip]:focus-visible::after,[data-tip]:has(:focus-visible)::after{visibility:visible}@media(hover:none){[data-tip]::after{display:none}}
 .tabs{display:none}
 #ask{width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:30px 26px 26px;border:0;border-radius:14px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 18px 60px #22211d40}#ask::backdrop{background:#22211d73}#ask p{margin:4px 24px 20px;font-size:18px;font-weight:650;line-height:1.5}#ask .file{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;background:var(--g);border-color:var(--g);color:#fff;font-weight:600;position:relative}#ask .file:focus-within{outline-offset:2px}#ask .x{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center}#ask .x:hover{color:var(--ink)}#ask .x svg{width:20px;height:20px}
-#rs{margin-right:auto;color:var(--mut)}.top{box-shadow:-24px 0 var(--bg)}.cl{--p:24px;--d:24px;padding-left:calc(var(--p) + min(var(--l,0)*var(--d),45%))!important}.cl[data-l]::before{content:'';position:absolute;left:calc(var(--p) + min(var(--l)*var(--d),45%) - 14px);top:21px;width:5px;height:5px;border-radius:50%;background:var(--mut);opacity:.7}@media(hover:none){.cl{--p:26px;--d:18px}}.cl.on .h:focus-visible{outline:none}.rp{position:absolute;left:0;top:11px;width:22px;height:26px;min-height:0;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;opacity:0}.rp svg{width:17px;height:17px}.cl>.grip{left:-20px}.cl:hover>.rp,.top:hover>.rp,.rp.me{opacity:1}.rp:hover,.rp.me{color:var(--g)}.top{padding-left:24px}.top .rp{top:12px}.rd .say,.top.rd>span:first-of-type{color:var(--g)}
+#bt{position:absolute;right:0;top:calc(100% + 8px);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card);border:1px solid var(--gfill);border-radius:99px;padding:6px 16px;min-height:0;font-size:15px;box-shadow:0 4px 16px #343a3e26}#bt b{color:var(--g);margin-right:6px}#rs{margin-right:auto;color:var(--mut)}.top{box-shadow:-24px 0 var(--bg)}.cl{--p:24px;--d:24px;padding-left:calc(var(--p) + min(var(--l,0)*var(--d),45%))!important}.cl[data-l]::before{content:'';position:absolute;left:calc(var(--p) + min(var(--l)*var(--d),45%) - 14px);top:21px;width:5px;height:5px;border-radius:50%;background:var(--mut);opacity:.7}@media(hover:none){.cl{--p:26px;--d:18px}}.cl.on .h:focus-visible{outline:none}.rp{position:absolute;left:0;top:11px;width:22px;height:26px;min-height:0;padding:0;border:0;background:none;color:var(--mut);display:grid;place-items:center;opacity:0}.rp svg{width:17px;height:17px}.cl>.grip{left:-20px}.cl:hover>.rp,.top:hover>.rp,.rp.me{opacity:1}.rp:hover,.rp.me{color:var(--g)}.top{padding-left:24px}.top .rp{top:12px}.rd .say,.top.rd>span:first-of-type{color:var(--g)}
 @media(hover:none){.cl>.grip{left:-24px}.rp{width:26px;height:34px;top:7px}.cl.on>.rp{opacity:1}.top{padding-left:26px}.top>.rp{opacity:.55;top:7px}.top>.rp.me{opacity:1}}
 @media(max-width:1000px){header{padding:10px 14px 10px 34px}#tx{padding:0 10px 40vh 8px}main{grid-template-columns:minmax(0,1fr) 54px 46px minmax(0,1fr)}.s{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:640px){header{padding-left:14px}#list{padding-left:24px}.bar.lb{margin-left:24px}#pb{flex-wrap:wrap;padding:8px 14px;gap:8px}#sk{order:5;flex:1 0 100%}.tabs{display:flex;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line)}.tabs button{flex:1;min-height:44px}main{grid-template-columns:minmax(0,1fr) 40px 44px}#tx{display:none;grid-column:1}main.tx{grid-template-columns:minmax(0,1fr) 44px}main.tx #lw,main.tx #links{display:none}main.tx #tx{display:block;order:-1}.tools{margin:0}}
@@ -85,7 +85,7 @@ mark{background:var(--mk);color:inherit;font-weight:650;border-radius:3px;paddin
 <div id="pb" hidden><button id="pp"></button><button id="tm"></button><input id="sk" type="range" min="0" max="1" step="1" value="0" aria-label="Playback position"><audio id="player"></audio></div>
 <div class="tabs"><button id="t1" aria-pressed="true">Summary</button><button id="t2" aria-pressed="false">Transcript</button></div>
 <main id="m"><section id="lw" aria-label="Summary"><div class="bar lb"><span id="rs" role="status"></span><span id="prog" role="status"></span><button id="fF" aria-pressed="false" title="Show only points to confirm"></button></div><div id="list"></div></section><svg id="links" aria-hidden="true"></svg><svg id="map" role="img" aria-label="Meeting timeline. Click or drag to move the transcript and recording"></svg>
-<section id="tx" aria-label="Transcript"><div class="bar"><input id="find" type="search" placeholder="Search transcript" aria-label="Search transcript"><button id="fU" class="ic" aria-pressed="false" aria-label="Only what the summary left out" data-tip="Only what the summary left out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="lk" hidden><span>Click a sentence to add it as a source, click again to remove it. To use only some words, select them first.</span><button id="lo">Done</button></div></div><div id="seg"></div></section></main>
+<section id="tx" aria-label="Transcript"><div class="bar"><input id="find" type="search" placeholder="Search transcript" aria-label="Search transcript"><button id="fU" class="ic" aria-pressed="false" aria-label="Only what the summary left out" data-tip="Only what the summary left out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.3V19l-3.6-2v-4.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button><div id="lk" hidden><span>Click a sentence to add it as a source, click again to remove it. To use only some words, select them first.</span><button id="lo">Done</button></div><button id="bt" hidden></button></div><div id="seg"></div></section></main>
 <div id="dl" hidden></div><div id="dg" hidden></div>
 <div id="ud" role="status" hidden><span id="um"></span><button id="ub">Undo</button></div>
 <script>{
@@ -192,7 +192,16 @@ function show(go=0){const b=$('list'),e=sel&&$('c'+sel.id);if(!e)return;const a=
 const prune=c=>{const o=sel;if(!o||o===c||!o.me||o.x.trim()||o.c.length)return;const l=D.top[o.ti].claims,k=l.indexOf(o);if(k>=0){l.splice(k,1);keep()}};
 const linking=o=>{link=o;$('lk').hidden=!o;$('seg').classList.toggle('lkg',o)};
 const unf=()=>{$('fU').setAttribute('aria-pressed',unc);$('fU').dataset.tip=unc?'Showing only what the summary left out. Click to show all':'Only what the summary left out'};
-function pick(c,n=0,s=false){prune(c);qs=s;ts=null;if(c!==sel)linking(false);sel=c;qi=n;if(c)open.add(D.top[c.ti].id);if(c&&(unc||find)){unc=false;find='';$('find').value='';unf()}list();segs();show();if(c&&c.c[n])goto(c.c[n][0]);draw()}
+function pick(c,n=0,s=false){prune(c);qs=s;ts=null;if(c!==sel)linking(false);sel=c;qi=n;if(c)open.add(D.top[c.ti].id);/* 錄音播放中點開重點，右邊不動：正在聽的那段可能就是要拖過去的。點出處或連線才會過去 */
+  const p=$('player'),go=c&&c.c[n]&&(s||!p.src||p.paused),b=$('tx'),y=b.scrollTop;if(go){leave();if(unc||find)filter(false,'')}list();segs();if(!go)b.scrollTop=y;show();if(go){goto(c.c[n][0]);nearby()}draw()}
+/* 自己捲到、點到或搜尋到的地方（mine）被跳走時，留一個按鈕可以回去 */
+let mine=false,gone=null;const filter=(u,f)=>{unc=u;find=f;$('find').value=f;unf()},off=id=>{const e=$('s'+id);return e?mid(e,$('tx')):null},
+ inside=id=>{const a=off(id),b=$('tx');return a!==null&&a>=40&&a<b.clientHeight-20},forget=()=>{gone=null;$('bt').hidden=true},nearby=()=>{if(gone&&inside(gone.id))forget()};
+function leave(){const b=$('tx');if(!mine||!b.clientHeight)return;mine=false;const e=now&&inside(now)?$('s'+now):[...$('seg').querySelectorAll('.s')].find(e=>mid(e,b)>=b.clientHeight*.25);if(!e)return;const s=by[e.dataset.s];
+  gone={id:s.id,y:mid(e,b),unc,find};$('bt').innerHTML=`<b>↩ ${D.timed?tl(s):''}</b>${E(short(s.x))}`;$('bt').title='Back to where you were';$('bt').hidden=false}
+$('bt').onclick=()=>{const g=gone;if(!g)return;forget();filter(g.unc,g.find);segs();const a=off(g.id);if(a!==null)$('tx').scrollTop+=a-g.y;mine=true;draw()};
+for(const k of['wheel','touchmove','pointerdown'])$('tx').addEventListener(k,e=>{if(e.target.closest('#bt'))return;mine=true;if(k==='pointerdown')forget()},{passive:true});
+$('map').addEventListener('pointerdown',()=>{mine=true;forget()});
 let pin=null,now=null;
 const lit=()=>{for(const e of $('seg').querySelectorAll('.now'))e.classList.remove('now');if(now)$('s'+now)?.classList.add('now')};
 /* 正在播放哪一句：剛點的那句優先，直到播到更後面的句子 */
@@ -336,8 +345,8 @@ document.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return
   const p=$('player');if(p.src&&D.timed){pin=null;p.currentTime=Math.max(0,Math.min(p.duration||1e9,p.currentTime+(e.key==='ArrowRight'?5:-5)))}});
 $('sk').onpointerup=e=>e.target.blur();
 $('seg').onclick=e=>{const r=e.target.closest('.s');if(!r||moved)return;const tb=e.target.closest('[data-play]');if(link&&sel&&!tb){cite(r);return}if(!tb&&String(getSelection()))return;play(by[r.dataset.s],tb);if(tb)return;
-  const s=e.target.closest('.s.c');if(!s)return;const l=back[s.dataset.s],c=l[(l.indexOf(sel)+1)%l.length];if(flag&&!c.f)flag=false;const y=s.getBoundingClientRect().top;
-  pick(c,c.c.findIndex(([i])=>i==s.dataset.s),true);const n=$('s'+s.dataset.s);$('tx').scrollTop+=n.getBoundingClientRect().top-y;tab(0);draw()};
+  const s=e.target.closest('.s.c');if(!s)return;const l=back[s.dataset.s],c=l[(l.indexOf(sel)+1)%l.length];if(flag&&!c.f)flag=false;const y=s.getBoundingClientRect().top;mine=false;
+  pick(c,c.c.findIndex(([i])=>i==s.dataset.s),true);const n=$('s'+s.dataset.s);$('tx').scrollTop+=n.getBoundingClientRect().top-y;mine=true;tab(0);draw()};
 $('links').onclick=e=>{const l=e.target.closest('[data-l]'),c=l&&C.find(c=>c.id==l.dataset.l);if(c)pick(c,+l.dataset.k,true)};
 /* 時間軸可以拖：框貼著滑鼠走，逐字稿同步捲動；放開後錄音也移到那裡 */
 {const M=$('map'),L=.3,tOf=e=>{const r=M.getBoundingClientRect();return Math.max(0,Math.min(D.end,(e.clientY-r.top-P)/(r.height-2*P)*D.end))},here=()=>timeAt($('tx').scrollTop+$('tx').clientHeight*L);
@@ -347,8 +356,8 @@ $('links').onclick=e=>{const l=e.target.closest('[data-l]'),c=l&&C.find(c=>c.id=
   M.onpointermove=e=>{if(rd&&(rd.on||Math.abs(e.clientY-rd.y)>2)){rd.on=true;to(e)}};
   const end=e=>{if(!rd)return;if(!rd.on&&rd.d){rd.d=0;to(e)}const t=rd.at;rd=null;$('dg').hidden=true;rail();const p=$('player');if(D.timed&&p.src&&e.type==='pointerup'){pin=null;p.currentTime=Math.min(t,p.duration||t)}};M.onpointerup=end;M.onpointercancel=end}
 $('fF').onclick=()=>{flag=!flag;if(flag&&sel&&!sel.f)pick(null);else{list();show();draw()}};
-$('fU').onclick=e=>{unc=!unc;unf();segs();$('tx').scrollTop=0;draw()};
-$('find').oninput=e=>{find=e.target.value.trim();segs();$('tx').scrollTop=0;draw()};
+$('fU').onclick=e=>{mine=true;forget();unc=!unc;unf();segs();$('tx').scrollTop=0;draw()};
+$('find').oninput=e=>{mine=true;forget();find=e.target.value.trim();segs();$('tx').scrollTop=0;draw()};
 $('aud').onchange=$('aud2').onchange=e=>{const f=e.target.files[0];if(!f)return;const p=$('player');if(p.src)URL.revokeObjectURL(p.src);p.src=URL.createObjectURL(f);$('pb').hidden=false;$('fl').dataset.tip='Change recording';$('aud').setAttribute('aria-label','Change recording');draw();if($('ask').open){const s=want;$('ask').close();play(s)}};
 $('ask').onclose=()=>{want=null;no=true};$('ask').querySelector('.x').onclick=()=>$('ask').close();
 addEventListener('keydown',e=>{if($('ask').open)e.stopImmediatePropagation()},true);
@@ -360,7 +369,7 @@ let rate=1;
   const label=r=>{$('sb').textContent=r+'×';$('sb').setAttribute('aria-label',`Speed ${r}×`)},speeds=()=>{sm.innerHTML=R.map(r=>`<button data-r="${r}" aria-pressed="${r===rate}">${r}×</button>`).join('');label(rate)};speeds();
   p.ondurationchange=()=>{if(isFinite(p.duration)){$('sk').max=Math.floor(p.duration);clock()}};
   p.onloadedmetadata=()=>{p.playbackRate=fast?2:rate;pos()};p.ontimeupdate=()=>{pos();track()};
-  const face=()=>{const l=p.paused?'Play':'Pause';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+' (Space, hold for 2×). ← → skip 5 seconds'};p.onpause=()=>{if(!p.ended)cue=null;face()};p.onseeking=()=>{cue=null};p.onplay=()=>{cue=null;hush();face()};face();
+  const face=()=>{const l=p.paused?'Play':'Pause';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+' (Space, hold for 2×). ← → skip 5 seconds'};p.onpause=()=>{if(!p.ended)cue=null;if(!pin)mine=true;face()};p.onseeking=()=>{cue=null};p.onplay=()=>{cue=null;hush();face()};face();
   p.onerror=()=>{$('tm').textContent='Can’t play this file'};
   const flip=()=>p.paused?p.play().catch(()=>{}):p.pause();$('pp').onclick=flip;
   /* 空白鍵：按一下播放／暫停（有東西在播就管那個；沒有的話，念暫停後才點的重點或標題，沒點就接著播；加 Shift 一律念選中的那個），按住變兩倍速、放開恢復（錄音和朗讀都一樣）。不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
@@ -464,7 +473,7 @@ $('copy').onclick=async()=>{
   cp=setTimeout(()=>{path.innerHTML=COPY;b.dataset.tip='Copy minutes';b.setAttribute('aria-label','Copy minutes')},1800)};
 function tab(i){$('m').classList.toggle('tx',!!i);$('t1').setAttribute('aria-pressed',!i);$('t2').setAttribute('aria-pressed',!!i);if(i&&sel&&sel.c[qi]&&matchMedia('(max-width:640px)').matches)goto(sel.c[qi][0]);draw()}
 $('t1').onclick=()=>tab(0);$('t2').onclick=()=>tab(1);
-$('list').onscroll=later;$('tx').onscroll=railLater;const ro=new ResizeObserver(()=>{rows=null;later()});ro.observe($('m'));ro.observe($('seg'));
+$('list').onscroll=later;$('tx').onscroll=()=>{railLater();nearby()};const ro=new ResizeObserver(()=>{rows=null;later()});ro.observe($('m'));ro.observe($('seg'));
 $('seg').classList.toggle('pl',D.timed);if(!D.timed){$('fl').hidden=true;$('map').setAttribute('aria-label','Transcript order. Click to jump there')}
 pick(null);
 }</script></body></html>
