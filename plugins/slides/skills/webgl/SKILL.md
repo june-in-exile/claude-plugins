@@ -46,7 +46,8 @@ If the premise needs something the engine can't show (water, cloth, a landscape,
 
 1. Run `shoot.sh <deck.html> <scene count> <scratch dir>` ([shoot.sh](shoot.sh)) and look at `sheet.png`, then again with `500 900` for a phone. It prints console errors.
 2. Open the deck in a browser and use **every** control and one real scene change. The screenshots are taken with `?still`, which skips all motion, so they prove nothing about the animation.
-3. Go through the list:
+3. Measure the frame time of the heaviest scene, at the largest state its controls allow. Time the drawing itself with the GPU's work included, in a normal browser window: an embedded preview pane can throttle the page, so its frame rate says little about the deck. Aim for under 16 ms; over that, make the drawing cheaper before cutting what the scene shows.
+4. Go through the list:
    - Covering the text, each scene still shows its claim.
    - Text and labels never overlap each other or the objects, at both sizes.
    - Titles break between phrases (put a `<br>` in long Chinese titles).
