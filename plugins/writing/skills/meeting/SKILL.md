@@ -16,7 +16,7 @@ This skill is not tied to any meeting tool. All it needs is a transcript in orde
 1. **A file or text from the user**: use it as is. Save pasted text unchanged to a file first. It reads Yogurt's Markdown export, SRT and VTT subtitles, `[mm:ss] Name: text`, "Name time" on its own line, and plain text with no times at all.
    - **With times**: the page has a meeting timeline, and once a recording is loaded, clicking a source plays it.
    - **Without times**: sources are located by sentence number. Clicking a point still jumps to the sentence, but nothing plays. Never make up times.
-   - Yogurt's export merges one person's consecutive lines under a single time, so times inside long blocks are estimates, marked 約 on the page.
+   - Yogurt's export merges one person's consecutive lines under a single time, so times inside long blocks are estimates, marked ~ on the page.
    - Convert Word, PDF and similar files to plain text first, without rewording.
 2. **A Yogurt meeting, when the Yogurt MCP is available** (tools named `list_meetings`, `get_transcript`, `get_audio`): find the meeting, call `get_transcript` with `format: "lines"`, and save the result unchanged as `transcript.json`. If the tool result was already saved to a file, use that file instead of retyping it. Then call `get_audio` for the recording's path and give it to the user at the end. This route has a time for every line, so playback is the most accurate.
 
@@ -34,7 +34,7 @@ This writes `segments.json` and, for you to read, `numbered.txt` (one `number|ti
 
 Read it in parts through to the last line. Don't stop at the opening or search instead: the reader has no easy way to notice what you missed. Watch for:
 
-- **The script reports that two tracks repeat each other** (兩軌重複): the microphone and the computer audio recorded the same speech. Speaker labels can't be trusted, so don't write who said what. The two versions can be compared, though, and where their meanings differ, that is a doubt to flag.
+- **The script reports that two tracks repeat each other** (it prints "Two overlapping tracks"): the microphone and the computer audio recorded the same speech. Speaker labels can't be trusted, so don't write who said what. The two versions can be compared, though, and where their meanings differ, that is a doubt to flag.
 - Speech recognition often mishears people's names, product names and numbers. Flag any name you worked out from context.
 
 ## 3. Write claims.json

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""逐字稿 -> segments.json + numbered.txt（只用標準函式庫）"""
+"""Transcript -> segments.json + numbered.txt (standard library only)"""
 import argparse, json, math, os, re, sys
 
-LONG = 400  # 一段超過這個字數就切句，並估算時間
+LONG = 400  # a turn longer than this many characters is split into sentences with estimated times
 
 def sec(x):
     r = 0
@@ -10,7 +10,7 @@ def sec(x):
     return r
 
 def fsec(x):
-    """含毫秒的字幕時間 00:00:01,250"""
+    """Subtitle time with milliseconds, 00:00:01,250"""
     a, _, f = x.replace(',', '.').partition('.')
     return sec(a) + float('0.' + (f or '0'))
 
@@ -19,14 +19,14 @@ def clock(t):
     return f'{h}:{m:02d}:{s:02d}' if h else f'{m}:{s:02d}'
 
 def unwrap(j):
-    """接受行陣列、{"lines": [...]}，或 MCP 的 [{"type":"text","text":"..."}] 外層"""
+    """Accept an array of lines, {"lines": [...]}, or the MCP wrapper [{"type":"text","text":"..."}]"""
     if isinstance(j, str): return unwrap(json.loads(j))
     if isinstance(j, dict):
         for k in ('lines', 'content', 'result', 'text'):
             if k in j and 'start_ms' not in j: return unwrap(j[k])
     if isinstance(j, list) and j and isinstance(j[0], dict) and j[0].get('type') == 'text' and 'start_ms' not in j[0]:
         return unwrap(''.join(x.get('text', '') for x in j))
-    if not isinstance(j, list): raise ValueError('看不懂這個 JSON 的結構')
+    if not isinstance(j, list): raise ValueError('Unrecognized JSON structure')
     return j
 
 def read(path):
@@ -57,11 +57,11 @@ def subtitles(raw):
     return out
 
 def timed_lines(raw):
-    """[mm:ss] 名字: 內容、mm:ss 內容，或「名字 mm:ss」自成一行、內容在下面"""
+    """"[mm:ss] Name: text", "mm:ss text", or "Name mm:ss" on its own line with the text below"""
     L = [x.strip() for x in raw.splitlines()]
     head = lambda x: re.fullmatch(rf'\**{NAME}\**\s*[\[(（]?{TS}[\])）]?\**', x)
     lead = lambda x: re.match(rf'[\[(（]?{TS}[\])）]?\s*[-–]?\s*(?:{NAME}[:：]\s*)?(.*)', x)
-    # 內容裡也可能提到時刻，所以至少一半的非空行（或段落標頭）符合，且時間大致遞增，才當成時間戳
+    # Speech can mention times too, so treat them as timestamps only if enough lines match and the times mostly increase
     for f, kind in ((lead, 'lead'), (head, 'head')):
         hit = [(i, m) for i, m in ((i, f(x)) for i, x in enumerate(L) if x) if m]
         ts = [sec(m[1 if kind == 'lead' else 2]) for _, m in hit]
@@ -76,16 +76,16 @@ def timed_lines(raw):
     return []
 
 def untimed(raw):
-    """沒有時間：只保留先後順序"""
+    """No times: keep only the order"""
     out = []; who = '?'
     lines = [re.sub(r'^\s*(?:#+|[-*>])\s+', '', x).replace('**', '').strip() for x in raw.splitlines()]
     named = [re.match(NAME + r'[:：]\s*(.*)', x) for x in lines]
-    # 名字會重複出現；只出現一次的「某某：」多半是內容
+    # Speaker names repeat; a "Something:" seen only once is usually part of the text
     seen = {}
     for m in named:
         if m: seen[m[1].strip()] = seen.get(m[1].strip(), 0) + 1
     speakers = {k for k, v in seen.items() if v > 1} or (set(seen) if sum(seen.values()) >= sum(bool(x) for x in lines) * .8 else set())
-    # 名字自成一行、內容在下面
+    # A name on its own line with the text below
     solo = {x for x in lines if x and lines.count(x) > 2 and len(x) <= 20 and not re.search(r'[。，,?？!！]', x)} if not speakers else set()
     if sum(x in solo for x in lines) < sum(bool(x) for x in lines) * .3: solo = set()
     for x, m in zip(lines, named):
@@ -105,7 +105,7 @@ norm = lambda x: re.sub(r'[\W_]', '', x).lower()
 bg = lambda x: {x[i:i + 2] for i in range(len(x) - 1)}
 
 def twins(S):
-    """兩軌錄到同一段話時，找出每句在另一軌的對應句"""
+    """When two tracks recorded the same speech, find each sentence's match on the other track"""
     G = [bg(norm(s['text'])) for s in S]; res = [None] * len(S); turns = {}
     for i, s in enumerate(S): turns.setdefault(s['turn'], []).append(i)
     for i, s in enumerate(S):
@@ -123,12 +123,12 @@ def twins(S):
 def main():
     a = argparse.ArgumentParser(); a.add_argument('transcript'); a.add_argument('-o', '--out', required=True); a = a.parse_args()
     L = read(a.transcript)
-    if not L: sys.exit('檔案裡沒有可用的文字')
+    if not L: sys.exit('No usable text in the file')
     timed = L[0][1] is not None
     if timed: L.sort(key=lambda x: x[1])
     S = []; end = 0
     for i, (who, t, x, e) in enumerate(L):
-        if not timed:  # 沒有時間：位置就是第幾句
+        if not timed:  # no times: the position is the sentence number
             for c in (chunks(x) if len(x) > 90 else [x]):
                 if c.strip(): S.append(dict(id=len(S) + 1, who=who, t=len(S) + 1, play=0, approx=False, turn=i, text=c.strip()))
             end = len(S); continue
@@ -137,7 +137,7 @@ def main():
         end = max(end, math.ceil(b), int(t)); long = e is None and len(x) > LONG; pos = 0
         for c in (chunks(x) if long else [x]):
             if c.strip(): S.append(dict(id=len(S) + 1, who=who, t=round(t + (b - t) * pos / len(x)) if long else int(t),
-                                       # 只到整秒的時間是捨去小數的結果，真正的開頭平均晚半秒；從整秒播會先聽到上一句的尾巴
+                                       # Whole-second times are rounded down, so speech really starts about half a second later; playing from the whole second would catch the end of the previous sentence
                                        play=round(t + (b - t) * pos / len(x), 2) if long else t if isinstance(t, float) else t + .5, approx=long, turn=i, text=c.strip()))
             pos += len(c)
     tw = twins(S); exact = sum(not s['approx'] for s in S); dup = sum(x is not None for x in tw) / max(1, exact)
@@ -148,8 +148,8 @@ def main():
     json.dump(dict(timed=timed, end=end, dual=dual, estimated=est, segments=S), open(os.path.join(a.out, 'segments.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     with open(os.path.join(a.out, 'numbered.txt'), 'w', encoding='utf-8') as f:
         for s in S: f.write(f"{s['id']}|{(clock(s['t']) + ('~' if s['approx'] else '') + ' ') if timed else ''}{s['who']}: {' '.join(s['text'].split())}\n")
-    print(f'{len(S)} 句，{"長度 " + clock(end) if timed else "沒有時間戳，以句子順序定位"}，講者：{"、".join(sorted({s["who"] for s in S}))}')
-    if est: print(f'時間為估算的區段：{"、".join(clock(x) + "–" + clock(y) for x, y in est)}（占 {sum(y - x for x, y in est) / max(1, end):.0%}）')
-    if dual: print(f'兩軌重複：{dup:.0%} 的句子在另一軌有對應內容，講者標籤不可信。')
+    print(f'{len(S)} sentences, {"length " + clock(end) if timed else "no timestamps, located by sentence order"}, speakers: {", ".join(sorted({s["who"] for s in S}))}')
+    if est: print(f'Estimated times: {", ".join(clock(x) + "–" + clock(y) for x, y in est)} ({sum(y - x for x, y in est) / max(1, end):.0%} of the meeting)')
+    if dual: print(f'Two overlapping tracks: {dup:.0%} of the sentences also appear on the other track, so the speaker labels are unreliable.')
 
 main()
