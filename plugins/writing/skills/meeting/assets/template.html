@@ -192,7 +192,7 @@ const lit=()=>{for(const e of $('seg').querySelectorAll('.now'))e.classList.remo
 /* 正在播放哪一句：剛點的那句優先，直到播到更後面的句子 */
 const track=()=>{const p=$('player');if(!D.timed||!p.src)return;const t=p.currentTime+.05;let a=null;for(const s of S)if(s.p<=t&&(!a||s.p>=a.p))a=s;if(pin){if(a&&(a.p>pin.p||a.p<pin.p))pin=a.p>pin.p?null:pin;if(pin)a=pin}if(a?.id!==now){now=a?.id;lit()}};
 /* 還沒載入錄音就按播放：跳出視窗，載入後從剛才按的那一句開始播。按過叉叉後，點句子只是看或選取，不再跳；點時間才會再問 */
-/* cue：最後點到的重點或標題，下一次按空白鍵就從那裡念；開始播別的就作廢 */
+/* cue：沒有東西在播時點到的重點或標題，下一次按空白鍵就從那裡念；暫停或開始播別的就作廢 */
 let want=null,no=false,cue=null;function play(s,hard){cue=null;const p=$('player');if(!D.timed)return;if(!p.src){if(no&&!hard)return;want=s;if(!$('ask').open)$('ask').showModal();return}pin=s;p.currentTime=s.p;now=s.id;lit();p.play().catch(()=>{})}
 /* 左邊的文字要能選取複製：有選到字就不當成點擊；連點選字時不收合 */
 let ct=0;$('list').addEventListener('keydown',e=>{const b=!e.target.closest('button,input,textarea')&&e.target.closest('[role=button]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();if(e.repeat)return;if(e.key==='Enter'&&b.dataset.top)rename(+b.dataset.top);else if(e.key==='Enter'&&sel&&b.matches('#c'+sel.id+' .h'))startEdit();else b.click()}});
@@ -340,21 +340,21 @@ let rate=1;
   const label=r=>{$('sb').textContent=r+'×';$('sb').setAttribute('aria-label',`Speed ${r}×`)},speeds=()=>{sm.innerHTML=R.map(r=>`<button data-r="${r}" aria-pressed="${r===rate}">${r}×</button>`).join('');label(rate)};speeds();
   p.ondurationchange=()=>{if(isFinite(p.duration)){$('sk').max=Math.floor(p.duration);$('dur').textContent=T(p.duration|0)}};
   p.onloadedmetadata=()=>{p.playbackRate=fast?2:rate;pos()};p.ontimeupdate=()=>{pos();track()};
-  const face=()=>{const l=p.paused?'Play':'Pause';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+' (Space, hold for 2×). ← → skip 5 seconds'};p.onpause=face;p.onseeking=()=>{cue=null};p.onplay=()=>{cue=null;hush();face()};face();
+  const face=()=>{const l=p.paused?'Play':'Pause';$('pp').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p.paused?'M8 5.2v13.6L19 12z':'M7.5 5.5v13M16.5 5.5v13'}" fill="${p.paused?'currentColor':'none'}" stroke="currentColor" stroke-width="${p.paused?2:4}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;$('pp').setAttribute('aria-label',l);$('pp').title=l+' (Space, hold for 2×). ← → skip 5 seconds'};p.onpause=()=>{if(!p.ended)cue=null;face()};p.onseeking=()=>{cue=null};p.onplay=()=>{cue=null;hush();face()};face();
   p.onerror=()=>$('dur').textContent='Can’t play this file';
   const flip=()=>p.paused?p.play().catch(()=>{}):p.pause();$('pp').onclick=flip;
-  /* 空白鍵：按一下播放／暫停（剛點過重點或標題就念那一個），按住變兩倍速、放開恢復（錄音和朗讀都一樣）。不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
+  /* 空白鍵：按一下播放／暫停（有東西在播就管那個；沒有的話，念暫停後才點的重點或標題，沒點就接著播），按住變兩倍速、放開恢復（錄音和朗讀都一樣）。不觸發目前焦點所在的按鈕（按鈕用 Enter）；打字時除外 */
   let dn=false,was=false,held=false,ht=0;const going=()=>rk?on2:!p.paused,sw=()=>rk?talk():flip(),
     boost=on=>{fast=on;p.playbackRate=on?2:rate;label(on?2:rate);refast()},lift=()=>{clearTimeout(ht);dn=false;if(held){held=false;boost(false)}};
   document.addEventListener('keydown',e=>{if(e.code!=='Space'||e.isComposing||!p.src&&!rk&&!cue||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.('#fx,#find,#tn,#hd input'))return;e.preventDefault();e.stopPropagation();
-    if(e.repeat||dn)return;dn=true;if(cue&&cue!==rk){was=false;readAt(cue)}else{cue=null;was=going();if(!was)sw()}ht=setTimeout(()=>{if(going()){held=true;boost(true)}},300)},true);
+    if(e.repeat||dn)return;dn=true;was=going();if(!was){if(cue&&cue!==rk)readAt(cue);else sw()}ht=setTimeout(()=>{if(going()){held=true;boost(true)}},300)},true);
   document.addEventListener('keyup',e=>{if(e.code!=='Space'||!dn)return;e.preventDefault();e.stopPropagation();const h=held;lift();if(!h&&was&&going())sw()},true);
   addEventListener('blur',lift);$('sk').oninput=e=>{pin=null;p.currentTime=+e.target.value;$('now').textContent=T(+e.target.value)};
   $('sb').onclick=()=>menu(sm.hidden);sm.onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;rate=+b.dataset.r;p.playbackRate=rate;speeds();refast();menu(false);$('sb').focus()};
   document.addEventListener('click',e=>{if(!e.target.closest('#sp'))menu(false)});$('sp').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('sb').focus()}}}
 /* 快捷鍵清單：按圖示或 ? 打開。開著時其他快捷鍵照常能用，點別處或 Esc 關閉 */
 {const kl=$('kl'),show=o=>{kl.hidden=!o;$('kb').setAttribute('aria-expanded',o)},K=s=>s.split(' ').map(k=>`<kbd>${k}</kbd>`).join(' '),m=/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl';
-  kl.innerHTML=[[K('Space'),'Play or pause. Just picked a point or topic? Read it aloud'],[K('Space')+' <small>hold</small>','Play at 2×'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('X'),'Tick the selected point'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
+  kl.innerHTML=[[K('Space'),'Play or pause. If nothing is playing, read the point you picked'],[K('Space')+' <small>hold</small>','Play at 2×'],D.timed&&[K('← →'),'Skip 5 seconds in the recording'],[K('↑ ↓'),'Previous or next point'],[K('X'),'Tick the selected point'],[K('Enter'),'Edit the selected point or topic'],[K('Delete'),'Remove what is selected'],[K('Esc'),'Cancel or deselect'],[K(m+' Z'),'Undo'],[K(m+' Shift Z'),'Redo']].filter(Boolean).map(([k,x])=>`<span>${k}</span><span>${x}</span>`).join('');
   $('kb').onmousedown=e=>e.preventDefault();$('kb').onclick=()=>show(kl.hidden);
   document.addEventListener('click',e=>{if(!e.target.closest('#kp'))show(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!kl.hidden){e.preventDefault();e.stopPropagation();show(false)}else if(e.key==='?'&&!e.isComposing&&!e.repeat&&!e.target.closest?.('input:not([type=range]),textarea')){e.preventDefault();show(kl.hidden)}},true)}
@@ -428,7 +428,7 @@ function speak(k,at=0){cue=null;if(!SY){tell('This browser can’t read aloud');
   const u=ut2=new SpeechSynthesisUtterance(l.x.slice(at));u.rate=fast?2:rate;pos2=at;u.onboundary=e=>{if(ut2===u){heard=true;pos2=at+e.charIndex}};u.voice=v;u.lang=v.lang;
   u.onend=()=>{if(ut2!==u)return;const a=spoken(),i=a.findIndex(l=>l.k===k),n=a[i+1];i>=0&&n?speak(n.k):hush()};
   u.onerror=()=>{if(ut2===u){hush();tell('Couldn’t read aloud')}};SY.speak(u)}
-const talk=()=>on2?quiet():speak(rk);
+const talk=()=>{if(on2){cue=null;quiet()}else speak(rk)};
 /* 內建語音不能中途換速度，所以從念到的字重新開始；語音沒回報位置時，等下一點再換 */
 function refast(){if(rk&&on2&&heard&&ut2.rate!==(fast?2:rate)){const a=pos2;ut2=null;SY.cancel();speak(rk,a)}}
 addEventListener('pagehide',()=>SY?.cancel());
