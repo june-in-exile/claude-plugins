@@ -21,7 +21,7 @@
     {
       "name": "writing",
       "source": "./plugins/writing",
-      "description": "Writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment), rewrite resume bullets around real evidence (resume), and turn a meeting transcript into a summary page whose every point links to its source (meeting).",
+      "description": "Writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment), rewrite resume bullets around real evidence (resume), and turn a meeting transcript into a summary page whose every point links to its source (meeting-trace).",
       "version": "0.3.0"
     },
     {
