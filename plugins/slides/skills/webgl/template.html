@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A billion seconds</title>
+<style>
+/* WORLD: --ground must equal WORLD.ground in the script. */
+:root{color-scheme:light;--ground:#f2b632;--ink:#2b1706;--soft:#5c3a10;--accent:#a3123f;--on-accent:#fff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--ground);color:var(--ink);font:17px/1.65 "Inter","PingFang TC","Noto Sans TC",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}canvas.pick{cursor:pointer}
+#copy{position:fixed;left:max(5vw,20px);top:50%;transform:translateY(-54%);width:min(35vw,470px);pointer-events:none;transition:opacity .3s}
+#copy.out{opacity:0}#copy :is(button,a,input,label){pointer-events:auto}
+h1{font-size:clamp(30px,3.3vw,50px);line-height:1.2;margin:0 0 18px;font-weight:700}
+p{margin:0 0 14px}.small{font-size:14px;color:var(--soft);line-height:1.6}.accent{color:var(--accent)}a{color:inherit}
+.big{font-size:clamp(44px,6vw,84px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.ui{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1;min-height:46px;padding:0 20px;border-radius:23px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+button.go,button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent)}
+.label{position:fixed;left:0;top:0;pointer-events:none;font-size:15px;line-height:1.35;font-weight:600;text-align:center;white-space:nowrap;transition:opacity .4s;text-shadow:0 0 6px var(--ground),0 0 2px var(--ground)}
+.label strong{display:block;font-size:24px}
+nav{position:fixed;left:max(5vw,20px);right:max(5vw,20px);bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:14px}
+#dots{display:flex;flex:1;gap:6px}#dots button{flex:1;color:var(--ink);min-height:44px;padding:0;border:0;background:none;display:flex;align-items:center}
+#dots button::before{content:"";width:100%;height:4px;border-radius:2px;background:currentColor;opacity:.25}#dots button.on::before{opacity:1}
+@media(max-width:820px){#copy{top:20px;transform:none;width:auto;right:20px;left:20px}h1{font-size:29px;margin-bottom:10px}body{font-size:16px;line-height:1.55}p{margin-bottom:8px}.ui{margin:10px 0}.label{font-size:13px}.label strong{font-size:18px}.big{font-size:44px}#prev{display:none}}
+body.still *{transition:none!important}
+body.plain{overflow:auto;padding:24px}body.plain :is(nav,canvas,.ui,input,#labels){display:none}body.plain #copy{position:static;transform:none;width:auto;max-width:65ch}
+</style></head><body>
+<canvas id="stage" tabindex="0" aria-label="3D scene, drag to rotate"></canvas><div id="labels"></div>
+<main id="copy" aria-live="polite"></main>
+<nav><button id="prev">Back</button><div id="dots"></div><button id="next" class="go">Next</button></nav>
+<script>
+{
+const $=q=>document.querySelector(q);
+const rgb=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,2.2));
+
+/* ================= DECK: replace everything down to ENGINE ================= */
+
+// The one kind of object the whole deck is built from.
+// shape: 'box' | 'ball' | 'coin', or an array of triangles [x,y,z, nx,ny,nz, ...] inside a unit cube, counter-clockwise.
+// put(i, x, y, z, size, color, stretch): x y z is the center; stretch scales the height only (a flat coin is about .15).
+// count: the most objects any scene shows (16,384 boxes run smoothly; balls and coins cost more triangles, keep them under 6,000).
+const WORLD={ground:'#f2b632',shape:'ball',count:2560};
+const PLAIN=rgb('#fff6e0'),ACCENT=rgb('#d0184f'),QUIET=rgb('#c98a1c');
+const TEXT={next:'Next',again:'Start over'};
+
+// One ball = one million seconds. 1,000 balls = one billion.
+const PER_YEAR=365.25*86400/1e6;
+const crate=i=>[(i%10)-4.5,((i/100)|0)+.5,(((i/10)|0)%10)-4.5];
+const wall=i=>[(i%64)-31.5,((i>>6)|0)+.5,0];
+let age=30;
+const life=(put,hide)=>{const n=Math.round(age*PER_YEAR);for(let i=0;i<2560;i++){const[x,y]=wall(i);put(i,x,y,i<n?0:-.6,i<n?.96:.5,i<n?ACCENT:PLAIN)}};
+
+const SCENES=[
+{name:'Opening',cam:[0,5,0,9,-.6,.25],sway:true,
+ title:'How long is a billion seconds?',
+ body:`<p>Every ball here is <b>one million seconds</b>. Guess before you go on: weeks, years or centuries?</p><p class="small">Drag to rotate. Use the arrow keys or Next.</p>`,
+ fill(put,hide){for(let i=0;i<1000;i++)put(i,...crate(i),.96,PLAIN);hide(1000)}},
+
+{name:'Compare',cam:[2,5,0,11,-.45,.18],
+ title:'A million is a holiday. A billion is a career.',
+ body:`<p>One ball is 12 days. A thousand of them is <b>32 years</b>.</p>`,
+ fill(put,hide){put(0,10,.5,3,.96,ACCENT);for(let i=1;i<=1000;i++)put(i,...crate(i-1),.96,PLAIN);hide(1001)},
+ labels:[{at:[10,2.6,3],html:'a million<strong>12 days</strong>'},{at:[0,11.8,0],html:'a billion<strong>32 years</strong>'}]},
+
+{name:'Your life',cam:[0,20,0,34,-.25,.12],
+ title:'Now fill in your own.',
+ body:`<label for="age">Age <b id="years">30</b></label><input id="age" type="range" min="1" max="80" value="30"><div class="big accent" id="lived"></div><p>million seconds lived. Click any ball to see how old you were.</p><p id="say" class="small">The wall holds 81 years.</p>`,
+ fill:life,
+ enter(){const show=()=>{$('#years').textContent=age;$('#lived').textContent=Math.round(age*PER_YEAR).toLocaleString()};
+  $('#age').value=age;show();$('#age').oninput=e=>{age=+e.target.value;show();morph(life,{time:.5,spread:.3})}},
+ click(i){$('#say').textContent=`Ball ${(i+1).toLocaleString()}: you were ${(i/PER_YEAR).toFixed(1)}.`;morph(()=>paint(i,QUIET),{time:.3})}}
+];
+
+/* ================= ENGINE: leave as it is ================= */
+const N=WORLD.count,cv=$('#stage'),gl=cv.getContext('webgl2',{antialias:true});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches||new URLSearchParams(location.search).has('still');
+document.body.classList.toggle('still',still);
+if(!gl){document.body.className='plain';$('#copy').innerHTML=SCENES.map(s=>`<h1>${s.title}</h1>${s.body}`).join('');throw Error('WebGL2 is not available, showing the text only')}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+// Per object: x y z size r g b stretch. FROM and TO are the two ends of the current morph.
+const FROM=new Float32Array(N*8),TO=new Float32Array(N*8),delay=Float32Array.from({length:N},Math.random);
+for(let i=0;i<N;i++)FROM[i*8+7]=TO[i*8+7]=1;
+let now=performance.now()/1000,t0=-1e9,time=1,spread=0,lift=0,dirty=true,awake=0,scene=-1,yaw=0,pitch=0,labels=[],timers=[],swayA=0;
+const wake=(s=4)=>{awake=Math.max(awake,performance.now()/1000+s)};
+const progress=()=>still?1:clamp((now-t0)/time,0,1);
+function current(i,o){const t=ease(clamp(progress()*(1+spread)-delay[i]*spread,0,1)),k=i*8;for(let j=0;j<8;j++)o[j]=FROM[k+j]+(TO[k+j]-FROM[k+j])*t;o[1]+=Math.sin(Math.PI*t)*lift;return o}
+// Move every object from where it is now to where fill() puts it. time: seconds. spread: how staggered. lift: how high they arc.
+function morph(fill,o={}){const v=new Float32Array(8),n=new Float32Array(N*8);now=performance.now()/1000;for(let i=0;i<N;i++){current(i,v);n.set(v,i*8)}
+ FROM.set(n);TO.set(n);time=o.time??1.5;spread=o.spread??0;lift=o.lift??0;t0=now;
+ fill((i,x,y,z,size,c,stretch=1)=>{const k=i*8;TO[k]=x;TO[k+1]=y;TO[k+2]=z;TO[k+3]=size;TO[k+4]=c[0];TO[k+5]=c[1];TO[k+6]=c[2];TO[k+7]=stretch},n=>{for(let i=n;i<N;i++)TO[i*8+3]=0});dirty=true;wake(time+4)}
+const paint=(i,c)=>{TO[i*8+4]=c[0];TO[i*8+5]=c[1];TO[i*8+6]=c[2]};           // recolour one object, inside a morph fill
+const later=(f,ms)=>timers.push(setTimeout(f,still?0:ms));                    // step in a sequence; cancelled when the scene changes
+const setLabels=a=>{$('#labels').innerHTML=a.map(l=>`<div class="label" style="opacity:0">${l.html}</div>`).join('');labels=a.map((l,i)=>({at:l.at,el:$('#labels').children[i]}));wake()};
+
+function mesh(kind){if(Array.isArray(kind))return kind;const T=[];
+ const quad=(a,b,c,d)=>T.push([a,b,c],[a,c,d]);
+ if(kind=='box')for(let a=0;a<3;a++)for(const s of[-1,1]){const P=(x,y)=>{const p=[0,0,0],n=[0,0,0];p[a]=s/2;p[(a+1)%3]=x/2;p[(a+2)%3]=y/2;n[a]=s;return[p,n]};quad(P(-1,-1),P(1,-1),P(1,1),P(-1,1))}
+ if(kind=='ball'){const P=(u,v)=>{const a=u/16*Math.PI*2,b=v/10*Math.PI,n=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];return[n.map(x=>x/2),n]};for(let u=0;u<16;u++)for(let v=0;v<10;v++)quad(P(u,v),P(u+1,v),P(u+1,v+1),P(u,v+1))}
+ if(kind=='coin'){const P=(u,y,n)=>{const a=u/24*Math.PI*2;return[[Math.cos(a)/2,y,Math.sin(a)/2],n||[Math.cos(a),0,Math.sin(a)]]};for(let u=0;u<24;u++){quad(P(u,-.5),P(u+1,-.5),P(u+1,.5),P(u,.5));for(const s of[-1,1])T.push([[[0,s/2,0],[0,s,0]],P(u,s/2,[0,s,0]),P(u+1,s/2,[0,s,0])])}}
+ return T.flatMap(([a,b,c])=>{const u=b[0].map((x,i)=>x-a[0][i]),v=c[0].map((x,i)=>x-a[0][i]),m=a[1].map((x,i)=>x+b[1][i]+c[1][i]);const out=dot(cross(u,v),m)>=0;return(out?[a,b,c]:[a,c,b]).flatMap(p=>[...p[0],...p[1]])})}
+const norm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+
+const MOVE=`uniform float uP,uS,uL,uW,uT;layout(location=0)in vec3 v;layout(location=1)in vec3 nn;layout(location=2)in vec4 a0;layout(location=3)in vec4 a1;layout(location=4)in vec4 b0;layout(location=5)in vec4 b1;layout(location=6)in float dl;
+vec3 col;vec3 pos(){float t=clamp(uP*(1.+uS)-dl*uS,0.,1.);t=t<.5?4.*t*t*t:1.-pow(-2.*t+2.,3.)/2.;vec4 q=mix(a0,b0,t),k=mix(a1,b1,t);q.y+=sin(3.14159265*t)*uL;col=k.rgb;
+q.z+=uW*sin(q.x*.4+uT*1.1)*sin(q.y*.35-uT*.8);return q.xyz+v*vec3(1.,k.a,1.)*q.w;}`;
+const LIGHT=`precision highp sampler2DShadow;uniform sampler2DShadow uSh;uniform vec3 uSun,uEye,uG;uniform float uR,uBox;
+float lit(vec4 l,float b){vec3 q=l.xyz/l.w*.5+.5;if(any(greaterThan(abs(q-.5),vec3(.499))))return 1.;float s=0.;for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++)s+=texture(uSh,vec3(q.xy+vec2(i,j)*1.1/2048.,q.z-b));return s/25.;}
+vec3 fin(vec3 c){return pow(c/(1.+max(max(c.r,max(c.g,c.b))-.9,0.)),vec3(1./2.2));}`;
+const shader=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+const program=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,v));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}};
+const objects=program(MOVE+`uniform mat4 uM,uLM;out vec3 w,l,n,c;out vec4 s;void main(){w=pos();l=v;n=nn;c=col;s=uLM*vec4(w,1.);gl_Position=uM*vec4(w,1.);}`,
+LIGHT+`in vec3 w,l,n,c;in vec4 s;out vec4 o;void main(){vec3 m=normalize(n);float edge=1.;
+if(uBox>.5){vec3 e=sign(l)*max(abs(l)-.41,0.),a=abs(l);float fw=max(fwidth(l.x),max(fwidth(l.y),fwidth(l.z))),q=1.-smoothstep(.05,.22,fw);m=normalize(e*q+n*.02);edge=1.-.3*mix(.25,1.,q)*smoothstep(.43,.5,max(max(min(a.x,a.y),min(a.y,a.z)),min(a.x,a.z)));}
+float d=max(dot(m,uSun),0.),k=lit(s,.0016)*step(0.,dot(normalize(n),uSun)+.01);vec3 V=normalize(uEye-w);float sp=pow(max(dot(m,normalize(uSun+V)),0.),40.)*.25;
+vec3 amb=mix(uG*.5+.06,uG*.25+.34,m.y*.5+.5)*(.72+.28*smoothstep(0.,uR*.5,w.y));o=vec4(fin(c*edge*(amb+vec3(1.,.96,.86)*d*k*.85)+sp*k),1.);}`);
+const depth=program(MOVE+`uniform mat4 uLM;void main(){gl_Position=uLM*vec4(pos(),1.);}`,`void main(){}`);
+const floor=program(`layout(location=0)in vec3 v;uniform mat4 uM,uLM;uniform float uR;out vec3 w;out vec4 s;void main(){w=vec3(v.x*uR*40.,0.,v.z*uR*40.);s=uLM*vec4(w,1.);gl_Position=uM*vec4(w,1.);}`,
+LIGHT+`in vec3 w;in vec4 s;out vec4 o;void main(){float r=length(w.xz)/uR;o=vec4(fin(uG*(1.+.3*exp(-r*r*.35))*mix(.5,1.,lit(s,.001))),1.);}`);
+const buffer=(d,u)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,u);return b};
+const attr=(l,n,st,of,dv)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,st,of);gl.vertexAttribDivisor(l,dv)};
+const verts=new Float32Array(mesh(WORLD.shape)),VN=verts.length/6,va=gl.createVertexArray();gl.bindVertexArray(va);
+buffer(verts,gl.STATIC_DRAW);attr(0,3,24,0,0);attr(1,3,24,12,0);
+const bFrom=buffer(FROM,gl.DYNAMIC_DRAW);attr(2,4,32,0,1);attr(3,4,32,16,1);const bTo=buffer(TO,gl.DYNAMIC_DRAW);attr(4,4,32,0,1);attr(5,4,32,16,1);buffer(delay,gl.STATIC_DRAW);attr(6,1,0,0,1);
+const vf=gl.createVertexArray();gl.bindVertexArray(vf);buffer(new Float32Array([-1,0,-1,-1,0,1,1,0,1,-1,0,-1,1,0,1,1,0,-1]),gl.STATIC_DRAW);attr(0,3,0,0,0);
+const shadow=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadow);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,2048,2048);
+for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadow,0);gl.drawBuffers([gl.NONE]);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s}return o};
+const lookAt=(e,c)=>{const z=norm(e.map((v,i)=>v-c[i])),x=norm(cross([0,1,0],z)),y=cross(z,x);return{m:new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]),x,y,z}};
+const SUN=norm([-.55,.95,.6]),GROUND=rgb(WORLD.ground);
+let cam,view={},last=0;
+function frame(ms){requestAnimationFrame(frame);now=ms/1000;const s=SCENES[scene],dt=Math.min(.1,now-last);last=now;if(now>awake&&!(s.sway&&!still))return;
+ const W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2),w=W*dpr|0,h=H*dpr|0;if(cv.width!=w||cv.height!=h){cv.width=w;cv.height=h}
+ const k=still?1:1-Math.exp(-dt*3.5);for(let i=0;i<6;i++)cam[i]+=(s.cam[i]-cam[i])*k;
+ // Fit a sphere of radius cam[3] into the part of the screen the text leaves free.
+ const th=Math.tan(.26),asp=W/H;let ox=0,oy,fx=1,fy;
+ if(W<=820){const top=Math.min(.68,($('#copy').offsetHeight+20)/H),bot=80/H;fy=Math.max(.2,1-top-bot);oy=bot-top}else{ox=Math.min(.46,(W*.05+Math.min(W*.35,470)+10)/W);fx=1-ox;fy=.86;oy=.05}
+ const R=cam[3],dist=R/Math.min(th*fy,th*asp*fx),ya=cam[4]+yaw,pi=clamp(cam[5]+pitch,.04,1.45),c=cam.slice(0,3);
+ const eye=[c[0]+Math.sin(ya)*Math.cos(pi)*dist,Math.max(1,c[1]+Math.sin(pi)*dist),c[2]+Math.cos(ya)*Math.cos(pi)*dist];
+ const v=lookAt(eye,c),n=Math.max(.5,dist*.1),f=dist*6+R*20,M=mul(new Float32Array([1/(th*asp),0,0,0,0,1/th,0,0,-ox,-oy,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]),v.m);
+ const lr=R*1.75,LM=mul(new Float32Array([1/lr,0,0,0,0,1/lr,0,0,0,0,-2/(lr*4),0,0,0,-1,1]),lookAt(SUN.map((x,i)=>c[i]+x*lr*2),c).m);
+ view={eye,v,th,asp,ox,oy};
+ if(dirty){gl.bindBuffer(gl.ARRAY_BUFFER,bFrom);gl.bufferSubData(gl.ARRAY_BUFFER,0,FROM);gl.bindBuffer(gl.ARRAY_BUFFER,bTo);gl.bufferSubData(gl.ARRAY_BUFFER,0,TO);dirty=false}
+ swayA+=((s.sway&&!still?.5:0)-swayA)*k;const p=progress();
+ const move=g=>{gl.useProgram(g.p);gl.uniform1f(g.u.uP,p);gl.uniform1f(g.u.uS,spread);gl.uniform1f(g.u.uL,lift);gl.uniform1f(g.u.uW,swayA);gl.uniform1f(g.u.uT,now);gl.uniformMatrix4fv(g.u.uLM,false,LM)};
+ const common=g=>{gl.uniformMatrix4fv(g.u.uM,false,M);gl.uniform3fv(g.u.uSun,SUN);gl.uniform3fv(g.u.uEye,eye);gl.uniform3fv(g.u.uG,GROUND);gl.uniform1f(g.u.uR,R);gl.uniform1f(g.u.uBox,WORLD.shape=='box'?1:0)};
+ gl.bindTexture(gl.TEXTURE_2D,null);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);move(depth);gl.bindVertexArray(va);gl.drawArraysInstanced(gl.TRIANGLES,0,VN,N);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);gl.clearColor(...GROUND.map(x=>Math.pow(x,1/2.2)),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bindTexture(gl.TEXTURE_2D,shadow);
+ move(objects);common(objects);gl.drawArraysInstanced(gl.TRIANGLES,0,VN,N);
+ gl.useProgram(floor.p);common(floor);gl.uniformMatrix4fv(floor.u.uLM,false,LM);gl.bindVertexArray(vf);gl.drawArrays(gl.TRIANGLES,0,6);
+ for(const l of labels){const q=l.at,cw=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/cw,y=(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/cw;
+  l.el.style.transform=`translate(-50%,-50%) translate(${((x+1)/2*W).toFixed(1)}px,${((1-y)/2*H).toFixed(1)}px)`;if(still||now-t0>time*.6)l.el.style.opacity=1}}
+function pick(ex,ey){const{eye,v,th,asp,ox,oy}=view,nx=ex/innerWidth*2-1-ox,ny=1-ey/innerHeight*2-oy,d=norm([0,1,2].map(i=>v.x[i]*nx*th*asp+v.y[i]*ny*th-v.z[i])),o=new Float32Array(8);let best=1e9,hit=-1;
+ for(let i=0;i<N;i++){if(TO[i*8+3]<.05)continue;current(i,o);let a=0,b=1e9;for(let j=0;j<3;j++){const r=o[3]/2*(j==1?o[7]:1),u=(o[j]-r-eye[j])/d[j],w=(o[j]+r-eye[j])/d[j];a=Math.max(a,Math.min(u,w));b=Math.min(b,Math.max(u,w))}if(a<=b&&a<best){best=a;hit=i}}return hit}
+let drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch,false];cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!drag){cv.classList.toggle('pick',!!SCENES[scene].click&&e.pointerType=='mouse'&&pick(e.clientX,e.clientY)>=0);return}const x=e.clientX-drag[0],y=e.clientY-drag[1];if(Math.hypot(x,y)>6)drag[4]=true;if(drag[4]){yaw=drag[2]-x*.006;pitch=drag[3]+y*.005;wake()}};
+cv.onpointerup=e=>{if(drag&&!drag[4]&&SCENES[scene].click){const i=pick(e.clientX,e.clientY);if(i>=0)SCENES[scene].click(i)}drag=null};cv.onpointercancel=()=>drag=null;
+$('#dots').innerHTML=SCENES.map((s,i)=>`<button aria-label="${i+1}. ${s.name}" title="${s.name}"></button>`).join('');[...$('#dots').children].forEach((b,i)=>b.onclick=()=>go(i));
+let swap;function go(i){i=clamp(i,0,SCENES.length-1);if(i==scene)return;const first=scene<0,s=SCENES[i];timers.forEach(clearTimeout);timers=[];scene=i;yaw=pitch=0;history.replaceState(null,'','#'+(i+1));if(first)cam=s.cam.slice();
+ const show=()=>{$('#copy').innerHTML=`<h1>${s.title}</h1>${s.body}`;$('#copy').classList.remove('out');setLabels(s.labels||[]);s.enter&&s.enter()};
+ setLabels([]);morph(s.fill,first?{time:.01}:{time:1.7,spread:.8,lift:s.cam[3]*.13});clearTimeout(swap);if(first||still)show();else{$('#copy').classList.add('out');swap=setTimeout(show,300)}
+ [...$('#dots').children].forEach((b,j)=>{b.classList.toggle('on',j<=i);j==i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});$('#prev').style.visibility=i?'':'hidden';$('#next').textContent=i==SCENES.length-1?TEXT.again:TEXT.next}
+$('#prev').onclick=()=>go(scene-1);$('#next').onclick=()=>go(scene==SCENES.length-1?0:scene+1);
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight'||e.key=='PageDown')go(scene+1);if(e.key=='ArrowLeft'||e.key=='PageUp')go(scene-1)});
+const hash=()=>(parseInt(location.hash.slice(1))||1)-1;addEventListener('hashchange',()=>go(hash()));addEventListener('resize',()=>wake());
+go(hash());requestAnimationFrame(frame);
+}
+</script></body></html>

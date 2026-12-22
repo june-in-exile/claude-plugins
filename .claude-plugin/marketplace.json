@@ -29,6 +29,12 @@
       "source": "./plugins/diagram",
       "description": "Diagram skills: draw how a system works with each component's insides and one real example walking through them, in a polished dark HTML style (html) or an editable hand-drawn style (excalidraw).",
       "version": "0.1.1"
+    },
+    {
+      "name": "slides",
+      "source": "./plugins/slides",
+      "description": "Slide skills: turn an article, paper or topic into a lively interactive deck, one offline HTML file with a WebGL stage where a single set of 3D objects acts out the story (webgl).",
+      "version": "0.1.0"
     }
   ]
 }

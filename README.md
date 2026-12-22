@@ -10,6 +10,7 @@ claude plugin install heptabase@june-in-exile
 claude plugin install develop@june-in-exile
 claude plugin install writing@june-in-exile
 claude plugin install diagram@june-in-exile
+claude plugin install slides@june-in-exile
 ```
 
 Install only the plugins you want. Inside Claude Code you can run the same commands as `/plugin marketplace add june-in-exile/claude-plugins` and `/plugin install heptabase@june-in-exile`.
@@ -22,6 +23,7 @@ claude plugin update heptabase@june-in-exile
 claude plugin update develop@june-in-exile
 claude plugin update writing@june-in-exile
 claude plugin update diagram@june-in-exile
+claude plugin update slides@june-in-exile
 ```
 
 ## Plugins
@@ -69,6 +71,12 @@ Skills that draw how a system works. Every component shows its insides (a B+ tre
 - `/diagram:excalidraw` — an Excalidraw scene you can keep editing at excalidraw.com, plus a PNG preview.
 
 Either one can go into a Heptabase card as an image.
+
+### slides
+
+Skills that make presentations people want to click through.
+
+- `/slides:webgl` — turn an article, paper or topic into an interactive deck: one offline HTML file with a WebGL stage where a single set of 3D objects acts out the whole story, and the viewer clicks, drags and slides to find the answer (for example, `/slides:webgl` with a link to a paper). Claude picks a question, a cast and a world that fit the subject, storyboards 6 to 9 scenes, builds them on a dependency-free engine, then checks every scene at desktop and phone sizes. For a single still picture, use `diagram`.
 
 ## License
 
