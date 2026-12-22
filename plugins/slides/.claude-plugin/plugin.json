@@ -1,0 +1,12 @@
+{
+  "name": "slides",
+  "version": "0.1.0",
+  "description": "Slide skills: turn an article, paper or topic into a lively interactive deck, one offline HTML file with a WebGL stage where a single set of 3D objects acts out the story (webgl).",
+  "author": {
+    "name": "june-in-exile",
+    "url": "https://github.com/june-in-exile"
+  },
+  "homepage": "https://github.com/june-in-exile/claude-plugins",
+  "repository": "https://github.com/june-in-exile/claude-plugins",
+  "license": "MIT"
+}
