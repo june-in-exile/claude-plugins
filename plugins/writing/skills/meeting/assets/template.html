@@ -14,8 +14,8 @@ header{background:var(--card);padding:14px 20px 12px;border-bottom:1px solid var
 h1{font-size:22px;line-height:1.2;margin:0;font-weight:750}
 .hd{flex:1 1 300px;min-width:0}#pe{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:15px;line-height:28px;color:var(--mut)}.mf{display:flex;align-items:flex-start;gap:4px;min-width:0;max-width:100%}.ps{flex-wrap:wrap;align-items:center;gap:4px 6px}.mv{overflow-wrap:anywhere;min-width:0;cursor:text;border-radius:6px;padding:0 4px;margin:0 -4px}.mv:hover{background:var(--soft);color:var(--ink)}.mv:empty{display:none}
 #pe input{min-width:0;height:28px;border:1px solid var(--gfill);border-radius:6px;background:var(--card);color:var(--ink);padding:0 8px;font:inherit}#pe #pi{width:130px;height:28px;border-radius:14px;padding:0 12px}h1 input{width:100%;max-width:640px;font:inherit;border:1px solid var(--gfill);border-radius:6px;background:var(--card);color:var(--ink);padding:0 8px;margin:-1px 0 -1px -9px}
-.tv{overflow-wrap:anywhere;border-radius:6px;cursor:default;padding:1px 6px;margin-left:-6px}.tv:hover,.tv:focus{background:var(--soft)}.nm{position:relative;display:inline-flex;max-width:100%}.nt{line-height:26px;height:28px;border:1px solid var(--line);border-radius:14px;padding:0 11px;color:var(--ink);background:var(--bg);cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt:hover{border-color:var(--g)}.nt:focus{background:var(--gbg);border-color:var(--gfill)}
-.nx{position:absolute;top:-7px;right:-7px;width:18px;height:18px;min-height:0;border-radius:50%;padding:0;font-size:13px;line-height:1;color:var(--mut);visibility:hidden}.nm:hover .nx{visibility:visible}.nx:hover{color:var(--ink)}@media(hover:none){.nx{display:none}}
+.tv{overflow-wrap:anywhere;border-radius:6px;cursor:default;padding:1px 6px;margin-left:-6px}.tv:hover,.tv:focus{background:var(--soft)}.nm{position:relative;display:inline-flex;max-width:100%}.nt{user-select:none;-webkit-user-select:none;touch-action:none;line-height:26px;height:28px;border:1px solid var(--line);border-radius:14px;padding:0 11px;color:var(--ink);background:var(--bg);cursor:default;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt:hover{border-color:var(--g)}.nt:focus{background:var(--gbg);border-color:var(--gfill)}
+.np{flex:none;width:28px;height:28px;min-height:0;padding:0;border:1px dashed var(--mut);border-radius:50%;background:none;color:var(--ink);font-size:19px;line-height:1;display:grid;place-items:center}.np:hover{color:var(--g)}.nx{position:absolute;top:-7px;right:-7px;width:18px;height:18px;min-height:0;border-radius:50%;padding:0;font-size:13px;line-height:1;color:var(--mut);visibility:hidden}.nm:hover .nx{visibility:visible}.nx:hover{color:var(--ink)}.drag .nx{visibility:hidden!important}@media(hover:none){.nx{display:none}}
 .mi{position:relative;flex:none;border:0;background:none;color:var(--mut);width:28px;min-height:28px;height:28px;padding:0;margin-left:-4px;display:grid;place-items:center}.mi:hover{color:var(--g);background:var(--soft)}.mi svg{width:19px;height:19px}.mi[data-tip]::after{left:0;right:auto}@media(max-width:640px){.mi[data-tip]::after{display:none}}@media(hover:none){.mi{width:40px;height:40px;margin-left:-10px}#pe{line-height:40px}#pe input{height:40px}}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto;align-items:center;font-size:14px}
 .file{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 11px;min-height:36px;cursor:pointer}.file:hover{border-color:var(--g)}.file:focus-within{outline:3px solid var(--g)}
@@ -335,7 +335,7 @@ function meta(to){const ico=(f,l)=>`<button class="mi" aria-label="${l}" data-ti
   busy=true;document.title=val('t');
   $('tt').innerHTML=fe==='t'?`<input id="ti" aria-label="標題" value="${E(val('t'))}">`:`<span class="tv" role="button" tabindex="0" title="點兩下或按 Enter 修改">${E(val('t'))}</span>`;
   $('pe').innerHTML=`<div class="mf" data-f="w">${ico('w',(w?'':'新增')+'時間')}`+(fe==='w'?`<input id="wd" type="date" max="9999-12-31" aria-label="日期" value="${E(d||'')}"><input id="wt" type="time" aria-label="幾點（可不填）" value="${E(h||'')}">`:`<span class="mv">${E(w)}</span>`)+`</div><div class="mf ps" data-f="p">${ico('p','新增與會人員')}`+
-    names().map((n,i)=>fe===i?box(n):`<span class="nm"><span class="nt" role="button" tabindex="0" data-n="${i}" title="點兩下或按 Enter 修改，Delete 刪除">${E(n)}</span><button class="nx" tabindex="-1" data-nx="${i}" aria-label="刪除 ${E(n)}">×</button></span>`).join('')+(fe==='add'?box(''):'')+'</div>';
+    names().map((n,i)=>fe===i?box(n):`<span class="nm"><span class="nt" role="button" tabindex="0" data-n="${i}" title="拖曳換順序，點兩下或按 Enter 修改，Delete 刪除">${E(n)}</span><button class="nx" tabindex="-1" data-nx="${i}" aria-label="刪除 ${E(n)}">×</button></span>`).join('')+(fe==='add'?box(''):'<button class="np" aria-label="新增與會人員" title="新增與會人員">+</button>')+'</div>';
   busy=false;draw();if(to)$('hd').querySelector(to)?.focus()}
 function mopen(f,pop){fe=f;meta();const x=$(f==='t'?'ti':f==='w'?'wd':'pi');x.focus();if(f!=='w')x.setSelectionRange(x.value.length,x.value.length);else if(pop)try{x.showPicker()}catch(e){}}
 function mdone(ok,to){const f=fe;if(f===null)return;fe=null;
@@ -343,17 +343,28 @@ function mdone(ok,to){const f=fe;if(f===null)return;fe=null;
   else if(f==='w'){const d=$('wd'),h=$('wt');if(ok&&!d.validity.badInput&&!h.validity.badInput)put('w',d.value&&d.value+(h.value?' '+h.value:''))}
   else if(ok){const l=names(),n=cut($('pi').value);if(f==='add')l.push(...n);else l.splice(f,1,...n);put('p',cut(l.join()).join(', '))}
   meta(to)}
-function unname(i,to){const l=names(),[n]=l.splice(i,1);if(n===undefined)return;put('p',l.join(', '));meta(to??(l.length?`[data-n="${Math.min(i,l.length-1)}"]`:'[data-f=p] .mi'));if(fe===null)undo(`已刪除「${short(n)}」`)}
+function unname(i,to){const l=names(),[n]=l.splice(i,1);if(n===undefined)return;put('p',l.join(', '));meta(to??(l.length?`[data-n="${Math.min(i,l.length-1)}"]`:'.np'));if(fe===null)undo(`已刪除「${short(n)}」`)}
 const H=$('hd'),near=(e,s)=>e.target.closest(s);
 /* 正在改時點標題列的其他地方：先不要失焦，由 click 收尾，才不會點了沒反應 */
-H.onmousedown=e=>{if(e.detail===2&&e.target.id==='wd'||fe!==null&&near(e,'.mi,.nm,.tv,.mv'))e.preventDefault()};
-H.onclick=e=>{const mi=near(e,'.mi'),nx=near(e,'.nx'),nt=near(e,'.nt'),tv=near(e,'.tv'),mv=near(e,'.mv'),tap=e.pointerType==='touch';if(near(e,'input')||!nx&&!mi&&String(getSelection()))return;
+H.onmousedown=e=>{if(e.detail===2&&e.target.id==='wd'||fe!==null&&near(e,'.mi,.np,.nm,.tv,.mv'))e.preventDefault()};
+H.onclick=e=>{const mi=near(e,'.mi,.np'),nx=near(e,'.nx'),nt=near(e,'.nt'),tv=near(e,'.tv'),mv=near(e,'.mv'),tap=e.pointerType==='touch';if(moved||near(e,'input')||!nx&&!mi&&!nt&&String(getSelection()))return;
   if(nx){const i=+nx.dataset.nx;mdone(true);unname(i);return}
   if(mi){const f=near(e,'.mf').dataset.f;if(f==='w'&&fe==='w'){try{$('wd').showPicker()}catch(e){}return}mdone(true);mopen(f==='p'?'add':'w',true);return}
   if(mv){mdone(true);mopen('w');return}
   if(nt||tv){const i=nt&&+nt.dataset.n,s=nt?`[data-n="${i}"]`:'.tv';mdone(true,s);if(tap&&$('hd').querySelector(s))mopen(nt?i:'t')}};
 H.ondblclick=e=>{const nt=near(e,'.nt'),tv=near(e,'.tv');if(!nt&&!tv)return;getSelection().removeAllRanges();mdone(true);mopen(nt?+nt.dataset.n:'t')};
 H.addEventListener('focusout',e=>{if(busy||fe===null||!e.target.matches('input')||document.activeElement===e.target||fe==='w'&&e.relatedTarget?.matches('#wd,#wt'))return;mdone(true)});
+/* 按住名字拖曳換順序：其他名字不動，直線標出會插入的位置；離名單太遠放開就不變 */
+{let nd=null;const end=ok=>{const d=nd;nd=null;if(!d?.on)return;moved=true;setTimeout(()=>moved=false);document.body.classList.remove('drag');$('dg').hidden=$('dl').hidden=true;H.querySelector('.nm.src')?.classList.remove('src');
+    const l=names(),k=d.k>d.i?d.k-1:d.k;if(!ok||d.k===null||k===d.i)return;l.splice(k,0,...l.splice(d.i,1));put('p',l.join(', '));meta(`[data-n="${k}"]`)};
+  H.addEventListener('pointerdown',e=>{const n=near(e,'.nt');if(n&&!e.button&&fe===null)nd={i:+n.dataset.n,k:null,x:e.clientX,y:e.clientY,p:e.pointerId}});
+  document.addEventListener('pointermove',e=>{if(e.pointerId!==nd?.p)return;const x=e.clientX,y=e.clientY,g=$('dg'),l=$('dl'),a=[...H.querySelectorAll('.nt')];
+    if(!nd.on){if(Math.hypot(x-nd.x,y-nd.y)<4)return;nd.on=true;getSelection().removeAllRanges();document.body.classList.add('drag');a[nd.i].parentNode.classList.add('src');g.textContent=a[nd.i].textContent;g.hidden=false}
+    g.style.transform=`translate(${Math.min(x+12,innerWidth-g.offsetWidth-8)}px,${y+12}px)`;
+    let m=null,b=0;a.forEach((n,i)=>{const r=n.getBoundingClientRect(),v=Math.max(r.top-y,y-r.bottom,0),h=Math.max(r.left-x,x-r.right,0),s=v*1e4+h;if(v<50&&(!m||s<b)){b=s;m={r,i}}});
+    l.hidden=!m;if(!m){nd.k=null;return}const f=x>(m.r.left+m.r.right)/2;nd.k=m.i+f;l.style.cssText=`left:${f?m.r.right+1.5:m.r.left-4.5}px;top:${m.r.top}px;width:3px;height:${m.r.height}px`});
+  document.addEventListener('pointerup',e=>{if(e.pointerId===nd?.p)end(true)});document.addEventListener('pointercancel',e=>{if(e.pointerId===nd?.p)end(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nd?.on){e.preventDefault();e.stopPropagation();end(false)}},true)}
 /* 打逗號或頓號、貼上一串名字，都會拆成一個一個 */
 const split=e=>{if(e.target.id!=='pi'||e.isComposing||!SEP.test(e.target.value))return;const add=fe==='add';mdone(true);if(add)mopen('add')};
 H.addEventListener('input',split);H.addEventListener('compositionend',split);
@@ -364,7 +375,7 @@ H.addEventListener('keydown',e=>{const t=e.target,k=e.key;
   e.stopPropagation();if(e.isComposing||e.keyCode===229||e.repeat)return;
   if(k==='Backspace'&&fe==='add'&&!t.value){e.preventDefault();unname(names().length-1,'#pi');return}
   if(k!=='Enter'&&k!=='Escape')return;e.preventDefault();const f=fe,ok=k==='Enter';if(f==='add'&&ok&&t.value.trim()){mdone(true);mopen('add');return}
-  mdone(ok,f==='t'?'.tv':f==='w'?'[data-f=w] .mi':f==='add'?'[data-f=p] .mi':`[data-n="${f}"]`)});meta();
+  mdone(ok,f==='t'?'.tv':f==='w'?'[data-f=w] .mi':f==='add'?'.np':`[data-n="${f}"]`)});meta();
 $('copy').onclick=async()=>{
   const top=D.top.map(t=>({topic:t.topic,claims:t.claims.filter(c=>say(c).trim())})).filter(t=>t.claims.length);
   const pw=['w','p'].filter(val).map(f=>F[f].n+'：'+val(f)),txt=val('t')+'\n'+pw.map(l=>l+'\n').join('')+'\n'+top.map(t=>t.topic+'\n'+t.claims.map(c=>'• '+say(c)).join('\n')).join('\n\n');
