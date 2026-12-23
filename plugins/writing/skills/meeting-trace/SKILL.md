@@ -1,6 +1,6 @@
 ---
 name: meeting-trace
-description: Turn a meeting transcript into a source-linked summary page, one offline HTML file where every point links back to the exact sentence and time in the transcript, so the reader can check an AI summary in seconds, correct it, and copy out clean minutes. Use when the user types /writing:meeting-trace, gives a meeting transcript in any form (a text file, subtitles or pasted text, with or without timestamps) or names a Yogurt meeting, and wants a summary, minutes or key points, asks which sentence a point came from, or wants an existing meeting summary checked, even if they never say "traceable".
+description: Turn a meeting transcript into a source-linked summary page, one offline HTML file where every point links back to the exact sentence and time in the transcript, so the reader can check an AI summary in seconds, correct it, and copy out clean minutes. Use when the user types /writing:meeting-trace, gives a meeting transcript in any form (a text file, subtitles or pasted text, with or without timestamps), only a recording of a meeting, or names a Yogurt meeting, and wants a summary, minutes or key points, asks which sentence a point came from, or wants an existing meeting summary checked, even if they never say "traceable".
 ---
 
 # Traceable meeting summary
@@ -11,7 +11,7 @@ Write the title, topics and points in the transcript's language unless the user 
 
 ## 1. Get the transcript
 
-This skill is not tied to any meeting tool. All it needs is a transcript in order; timestamps and a recording are extras.
+This skill is not tied to any meeting tool. All it needs is a transcript in order; timestamps and a recording are extras. When there is only a recording, make the transcript from it first (3).
 
 1. **A file or text from the user**: use it as is. Save pasted text unchanged to a file first. It reads Yogurt's Markdown export, SRT and VTT subtitles, `[mm:ss] Name: text`, "Name time" on its own line, and plain text with no times at all.
    - **With times**: the page has a meeting timeline, and once a recording is loaded, clicking a source plays it.
@@ -19,6 +19,23 @@ This skill is not tied to any meeting tool. All it needs is a transcript in orde
    - Yogurt's export merges one person's consecutive lines under a single time, so times inside long blocks are estimates, marked ~ on the page.
    - Convert Word, PDF and similar files to plain text first, without rewording.
 2. **A Yogurt meeting, when the Yogurt MCP is available** (tools named `list_meetings`, `get_transcript`, `get_audio`): find the meeting, call `get_transcript` with `format: "lines"`, and save the result unchanged as `transcript.json`. If the tool result was already saved to a file, use that file instead of retyping it. Then call `get_audio` for the recording's path and give it to the user at the end. This route has a time for every line, so playback is the most accurate.
+3. **Only a recording** (audio or video): you can't listen to it yourself, so a speech-to-text program on the user's computer turns it into subtitles first. If the meeting tool can export a transcript, prefer that: it usually has the speakers' names, which these programs don't add. Not everyone has such a program, so take the first of these that works:
+   1. One that is already there: `whisper`, `mlx_whisper` or `whisper-cli` on the path, or a Whisper program and model that came with another app, such as a meeting recorder.
+   2. `uvx --from openai-whisper whisper`, when `uv` is there. It installs nothing on the system, only fills the cache of `uv`.
+   3. Installing one: `brew install openai-whisper` on a Mac, `pip install -U openai-whisper` plus `ffmpeg` elsewhere.
+   4. None of these, or the user would rather not: ask for a transcript from their meeting tool or any transcription service they trust, and go on from 1.
+
+   **Ask before you download or install anything**, once for all of it, and say how large it is: a model such as `turbo` is about 1.6 GB, and the first run fetches it. Never send the recording to an online service on your own.
+
+   ```bash
+   whisper <recording> --model turbo --language <code> --output_format srt --output_dir <working folder>
+   ```
+
+   - Run a long recording in the background, and don't promise how long it takes before you have timed a short piece.
+   - Name the language, but give no initial prompt: with one, Whisper tends to put half a minute into one line, and a source then points at a whole paragraph. If the lines still come out long (many over 15 seconds), look for an option that limits the length of a line.
+   - Check the result before going on: it reaches the end of the recording, it is in the right language and script, and it has no invented parts, such as a credit line at the start or one sentence repeated many times where nobody speaks. Remove only those.
+   - It doesn't say who is speaking. Don't guess: write who said or will do something only when the words themselves make it clear, and tell the user the speakers are missing. Expect more misheard names and numbers than in a meeting tool's transcript, and flag the ones that matter.
+   - The recording is what the user loads in the page, so give its path at the end.
 
 **Meeting time and attendees (both optional)**: pass them in step 4 when the user gives them, the meeting tool provides them, or they are in the file name or header, and use the attendee list to spot misheard names. Also pass the time when someone in the transcript says when this meeting is taking place; a date mentioned for something else, such as a deadline, is not it. With no time given, the page shows when it was built, so tell the user to correct it if the meeting was at another time. Without `--people`, everyone named as a speaker in the transcript is filled in (not labels such as "Speaker 1", nor speakers from overlapping tracks). When you do pass a list, include the speakers. Never add someone only because they were mentioned: they weren't necessarily there. The user can change both on the page, so don't stop to ask.
 
