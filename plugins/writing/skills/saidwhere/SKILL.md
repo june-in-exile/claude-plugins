@@ -1,6 +1,6 @@
 ---
-name: meeting-trace
-description: Turn a meeting transcript into a source-linked summary page, one offline HTML file where every point links back to the exact sentence and time in the transcript, so the reader can check an AI summary in seconds, correct it, and copy out clean minutes. Use when the user types /writing:meeting-trace, gives a meeting transcript in any form (a text file, subtitles or pasted text, with or without timestamps), only a recording of a meeting, or names a Yogurt meeting, and wants a summary, minutes or key points, asks which sentence a point came from, or wants an existing meeting summary checked, even if they never say "traceable".
+name: saidwhere
+description: Turn a meeting transcript into a source-linked summary page, one offline HTML file where every point links back to the exact sentence and time in the transcript, so the reader can check an AI summary in seconds, correct it, and copy out clean minutes. Use when the user types /writing:saidwhere, gives a meeting transcript in any form (a text file, subtitles or pasted text, with or without timestamps), only a recording of a meeting, or names a Yogurt meeting, and wants a summary, minutes or key points, asks which sentence a point came from, or wants an existing meeting summary checked, even if they never say "traceable".
 ---
 
 # Traceable meeting summary
