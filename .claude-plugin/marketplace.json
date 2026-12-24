@@ -21,8 +21,17 @@
     {
       "name": "writing",
       "source": "./plugins/writing",
-      "description": "Writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment), rewrite resume bullets around real evidence (resume), and turn a meeting transcript into a summary page whose every point links to its source (saidwhere).",
-      "version": "0.6.0"
+      "description": "Writing skills: back an article's claims with runnable experiments and screenshot evidence (experiment), and rewrite resume bullets around real evidence (resume).",
+      "version": "0.7.0"
+    },
+    {
+      "name": "saidwhere",
+      "source": {
+        "source": "github",
+        "repo": "june-in-exile/saidwhere"
+      },
+      "description": "Turn a meeting transcript into a summary page whose every point links to the sentence and time it came from, so it can be checked in seconds (saidwhere). Lives in the Saidwhere repository.",
+      "version": "1.0.0"
     },
     {
       "name": "diagram",
