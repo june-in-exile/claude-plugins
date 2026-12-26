@@ -1,7 +1,7 @@
 {
   "name": "diagram",
-  "version": "0.1.1",
-  "description": "Diagram skills that draw how a system works: every component shows its insides (a B+ tree in the index, memory slots in the cache) and one real example walks through them. Pick the style by command: /diagram:html for a polished dark page, /diagram:excalidraw for an editable hand-drawn scene.",
+  "version": "0.2.0",
+  "description": "Diagram skills that draw how a system works: every component shows its insides (a B+ tree in the index, memory slots in the cache) and one real example walks through them. Pick the style by command: /diagram:html for a polished dark page, /diagram:excalidraw for an editable hand-drawn scene, /diagram:animation for a short animated video.",
   "author": {
     "name": "june-in-exile",
     "url": "https://github.com/june-in-exile"

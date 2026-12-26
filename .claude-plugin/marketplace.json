@@ -36,8 +36,8 @@
     {
       "name": "diagram",
       "source": "./plugins/diagram",
-      "description": "Diagram skills: draw how a system works with each component's insides and one real example walking through them, in a polished dark HTML style (html) or an editable hand-drawn style (excalidraw).",
-      "version": "0.1.1"
+      "description": "Diagram skills: draw how a system works with each component's insides and one real example walking through them, in a polished dark HTML style (html) an editable hand-drawn style (excalidraw), or a short animated video (animation).",
+      "version": "0.2.0"
     },
     {
       "name": "slides",

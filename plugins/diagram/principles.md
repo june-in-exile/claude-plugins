@@ -1,6 +1,6 @@
 # Explain-diagram principles
 
-Shared by every style in this plugin (`/diagram:html`, `/diagram:excalidraw`). The style's own SKILL.md says how to render; this file says what to draw.
+Shared by every style in this plugin (`/diagram:html`, `/diagram:excalidraw`, `/diagram:animation`). The style's own SKILL.md says how to render; this file says what to draw.
 
 A component drawn as a labeled box leaves the reader to imagine the concept from its name. Draw its **insides** instead, so the reader sees the mechanism: the index is a B+ tree with the path to the row lit up, the cache is a grid of memory slots with one slot lit, the database holds rows with one locked.
 
