@@ -77,6 +77,7 @@ Skills that draw how a system works. Every component shows its insides (a B+ tre
 
 - `/diagram:html` — a polished dark HTML page with a glowing lit path, ring gauges and slot grids (for example, `/diagram:html why memcached is faster than MySQL`). The default when you ask how something works without naming a style.
 - `/diagram:excalidraw` — an Excalidraw scene you can keep editing at excalidraw.com, plus a PNG preview.
+- `/diagram:animation` — a short MP4 in which one example moves through the parts, splitting, merging and changing value on screen.
 
 Either one can go into a Heptabase card as an image.
 
