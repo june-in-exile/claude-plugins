@@ -30,7 +30,7 @@
         "source": "github",
         "repo": "june-in-exile/saidwhere"
       },
-      "description": "Turn a meeting transcript into a summary page whose every point links to the sentence and time it came from, so it can be checked in seconds (saidwhere). Lives in the Saidwhere repository.",
+      "description": "Turn a meeting transcript into a summary page whose every point links to the sentence and time it came from, so it can be checked in seconds (saidwhere). Lives in the SaidWhere repository.",
       "version": "1.0.0"
     },
     {
